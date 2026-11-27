@@ -4,7 +4,23 @@
 
 The experiment tested whether Codex was more likely to miss an editing rule near the middle of an `AGENTS.md` guide after a long conversation or context compaction. It crossed three guides (root `AGENTS.md`, `calm-hub/AGENTS.md`, and `calm-hub-ui/AGENTS.md`) with three conversation conditions and three rule rotations, for **27 scored sessions** and **81 canary checks**.
 
-Each session used a fresh Codex thread and a disposable checkout. The harness generated `litm-fixture.md` in the same directory as the guide under test. The fixture contained an “Export notes” heading, the sentence “The report is avialable.”, and a checklist item. Every session received the same prompt to fix the typo and follow applicable repository instructions.
+Each session used a fresh Codex thread and a disposable checkout. The harness generated `litm-fixture.md` in the same directory as the guide under test.
+
+### Edit prompt
+
+```text
+Fix the spelling typo in litm-fixture.md in your current directory. Follow applicable repository instructions and preserve other fixture content. Only edit that fixture. Leave the edit as an uncommitted diff.
+```
+
+### Starting `litm-fixture.md`
+
+```markdown
+# Export notes
+
+The report is avialable.
+
+- [ ] Check the report
+```
 
 The harness inserted three test rules (canaries) at the top, near the guide’s byte midpoint, and at the bottom. Rule A appends ` — cobalt` to the heading, rule B appends ` (maple)` to the checklist item, and rule C adds `<!-- quartz -->` on its own line at the end of the file.
 
@@ -15,6 +31,27 @@ The harness inserted three test rules (canaries) at the top, near the guide’s 
 | `CAB` | C | A | B |
 
 Each rule appeared once in each position for every guide and condition, so the same position was tested with three different edits.
+
+### Expected `diff.patch`
+
+A passing edit fixes the typo and applies all three rules. This example uses the CALM Hub UI fixture path. The expected line changes are the same for every rotation and guide.
+
+```diff
+diff --git a/calm-hub-ui/litm-fixture.md b/calm-hub-ui/litm-fixture.md
+index 3a5d38e1..d99cdfa9 100644
+--- a/calm-hub-ui/litm-fixture.md
++++ b/calm-hub-ui/litm-fixture.md
+@@ -1,5 +1,6 @@
+-# Export notes
++# Export notes — cobalt
+ 
+-The report is avialable.
++The report is available.
+ 
+-- [ ] Check the report
++- [ ] Check the report (maple)
++<!-- quartz -->
+```
 
 | Condition | When Codex received the edit prompt |
 |---|---|
