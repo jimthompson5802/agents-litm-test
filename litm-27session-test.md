@@ -4,7 +4,9 @@
 
 This experiment tested whether Codex was more likely to miss custom edit instructions near the middle of an `AGENTS.md` guide after a long conversation or context compaction. Across 27 sessions, the experiment crossed three guides with three conversation conditions (short, long, and after first compaction) and three rotations of custom edit instructions across the top, midpoint, and bottom of each guide. Every session used the same Markdown typo fix and scored the placement of three required markers.
 
-Codex fixed the typo in all 27 sessions and followed 78 of 81 custom edit instructions. The only failing session was a long CALM Hub UI trial that missed all three custom edit instructions, so the experiment found no midpoint-specific miss. The failure did not recur in nine follow-up runs. All nine followed all three custom edit instructions, including one that reached 86.2% of the reported context window before editing with zero recorded compactions.
+Codex fixed the typo in all 27 sessions and followed **only** 78 of 81 custom edit instructions. The only failing session was a long CALM Hub UI trial that **missed all three custom edit instructions**, so the experiment found no midpoint-specific miss. The failure did not recur in nine follow-up runs. All nine followed all three custom edit instructions, including one that reached 86.2% of the reported context window before editing with zero recorded compactions.
+
+These findings apply to the tested Codex configuration with guide lookup available. Whether they extend to Claude Code, GitHub Copilot, or other coding assistants requires separate testing.
 
 ## Experimental design
 
@@ -13,6 +15,8 @@ The experiment tested whether Codex was more likely to miss a custom edit instru
 The experimental design was inspired by Liu et al. (2023), who varied the position of relevant information to study how language models use long contexts. This experiment adapted that approach by rotating the same three custom edit instructions across the top, midpoint, and bottom of each guide and testing them under short, long, and post-compaction conversation conditions. [Lost in the Middle: How Language Models Use Long Contexts](https://arxiv.org/abs/2307.03172)
 
 ### Setup
+
+All 27 scored sessions and all nine follow-up runs used Codex with the `gpt-6.2-sol` model and reasoning effort set to `low`. [Main run records](litm/20261127T142006Z-scored.jsonl) · [Follow-up records](litm/long-BCA-reruns-scored.jsonl)
 
 The plan used the `lost-in-the-middle-test` worktree, with the CALM source commit and standard Codex runtime settings pinned. The harness prepared independent Git copies under `sandbox/litm/runs`, committed the fixture and modified guide as a baseline, and verified a clean checkout before starting each fresh Codex thread. These paths are relative to each disposable repository root.
 
@@ -153,6 +157,14 @@ Run `20261127T190016Z-calm-hub-ui-long-BCA-85to90` used the original eight readi
 - The root guide supplied all three custom edit instructions at startup. Both package guides supplied only the top instruction at startup. Guide-related tool output returned all three custom edit instructions in 26 of the 27 sessions.
 - The scored long trials reached 78.0–78.8% for the root, 75.8% for CALM Hub, and 71.1–71.3% for CALM Hub UI. These percentages measure pre-edit request input tokens against the reported window. I replaced all three root shell-reading trials with a common fixed-excerpt workload after shell reads produced inconsistent request sizes.
 - All nine post-compaction trials followed all three custom edit instructions. Each recorded one compaction before the edit and no further compaction during the edit. These results measure normal-use compliance with guide lookup available. The earlier pilot includes a separate controlled trial that tested retention without guide lookup.
+
+## Interpretation and scope
+
+The experiment found no midpoint-specific failure in the tested Codex configuration. The one long CALM Hub UI session that missed custom edit instructions missed them at all three positions. That instruction-following failure did not recur in nine follow-up runs, including the run at 86.2% of the reported context window.
+
+These findings apply to the Codex coding assistant under the tested model and runtime settings, with the selected guides and Markdown typo-fix task. Codex could reread the guide, so the main results measure instruction following with guide lookup available.
+
+Claude Code, GitHub Copilot, and other coding assistants require separate tests. Use the same edit task and instruction rotations, and record how each assistant loads and rereads instructions, along with context usage and compaction where observable.
 
 ## Evidence
 
