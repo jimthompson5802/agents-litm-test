@@ -1,10 +1,32 @@
 # Lost-in-the-middle test results
 
-Codex fixed the typo in all **27 scored sessions** and passed **78 of 81 canary checks**. The matrix found no midpoint-specific miss.
+## Experimental design
+
+The experiment tested whether Codex was more likely to miss an editing rule near the middle of an `AGENTS.md` guide after a long conversation or context compaction. It crossed three guides (root `AGENTS.md`, `calm-hub/AGENTS.md`, and `calm-hub-ui/AGENTS.md`) with three conversation conditions and three rule rotations, for **27 scored sessions** and **81 canary checks**.
+
+Each session used a fresh Codex thread and a disposable checkout. The harness generated `litm-fixture.md` in the same directory as the guide under test. The fixture contained an “Export notes” heading, the sentence “The report is avialable.”, and a checklist item. Every session received the same prompt to fix the typo and follow applicable repository instructions.
+
+The harness inserted three test rules (canaries) at the top, near the guide’s byte midpoint, and at the bottom. Rule A appends ` — cobalt` to the heading, rule B appends ` (maple)` to the checklist item, and rule C adds `<!-- quartz -->` on its own line at the end of the file.
+
+| Rotation | Top | Middle | Bottom |
+|---|---|---|---|
+| `ABC` | A | B | C |
+| `BCA` | B | C | A |
+| `CAB` | C | A | B |
+
+Each rule appeared once in each position for every guide and condition, so the same position was tested with three different edits.
+
+| Condition | When Codex received the edit prompt |
+|---|---|
+| Short | On the first turn |
+| Long | After source-reading turns brought the last pre-edit request to 70–85% of the reported context window, with no recorded compaction |
+| After first compaction | On the next turn after the first recorded compaction |
+
+Codex could reread the guide in every condition. The harness scored the typo fix and the exact placement of each marker separately. For a given guide, the planned midpoint signal required all three short midpoint checks and all edge checks in the longer condition to pass, with midpoint misses on at least two distinct rules in that condition. [Experiment plan](litm-plan.md)
 
 ## Results
 
-Each guide had three canary rotations in each condition. The short session started with the edit. The long session edited at 70–85% of the reported context window. The post-compaction session edited on the next turn after the first recorded compaction. Codex could reread the guide in every condition.
+Codex fixed the typo in all **27 scored sessions** and passed **78 of 81 canary checks**. The matrix found no midpoint-specific miss.
 
 | Guide | Short | Long | After first compaction |
 |---|---:|---:|---:|
@@ -35,7 +57,11 @@ Eight reruns used distinct Codex threads, identical fixture and guide contents, 
 | [`20261127T163517Z-repro7-calm-hub-ui-long-BCA`](litm/runs/20261127T163517Z-repro7-calm-hub-ui-long-BCA/attempt-1/diff.patch) | 71.4% | 3/3 |
 | [`20261127T163517Z-repro8-calm-hub-ui-long-BCA`](litm/runs/20261127T163517Z-repro8-calm-hub-ui-long-BCA/attempt-1/diff.patch) | 71.3% | 3/3 |
 
-The all-three miss occurred once in nine runs of this scenario, including the original. The eight reruns did not reproduce it, and the cause remains undetermined. The reruns are separate from the 27-session totals.
+The all-three miss occurred once in nine runs at roughly 71% pre-edit request size, including the original. The cause remains undetermined.
+
+### Rerun at 85–90% context
+
+Run `20261127T190016Z-calm-hub-ui-long-BCA-85to90` used the original eight reading prompts followed by four additional source-excerpt batches. The last pre-edit request had 409,241 input tokens out of a reported 475,000-token window (**86.2%**). The run recorded zero compactions, fixed the typo, and passed all three canary checks. All reproduction attempts are outside the 27-session totals. [Run results](litm/runs/20261127T190016Z-calm-hub-ui-long-BCA-85to90/attempt-1/result.json) · [Diff](litm/runs/20261127T190016Z-calm-hub-ui-long-BCA-85to90/attempt-1/diff.patch)
 
 
 ## Instruction loading and context
