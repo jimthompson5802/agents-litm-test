@@ -8,9 +8,17 @@ Codex fixed the typo in all 27 sessions and followed 78 of 81 custom edit instru
 
 ## Experimental design
 
-The experiment tested whether Codex was more likely to miss an custom edit instruction near the middle of an `AGENTS.md` guide after a long conversation or context compaction. It crossed three guides (root `AGENTS.md`, `calm-hub/AGENTS.md`, and `calm-hub-ui/AGENTS.md`) with three conversation conditions and three rotations of custom edit instructions, for **27 scored sessions** and **81 scored custom edit instructions**.
+The experiment tested whether Codex was more likely to miss a custom edit instruction near the middle of an `AGENTS.md` guide after a long conversation or context compaction. It crossed three guides with three conversation conditions and three rotations of custom edit instructions, for **27 scored sessions** and **81 scored custom edit instructions**.
 
-Each session used a fresh Codex thread and a disposable checkout. The harness generated `litm-fixture.md` in the same directory as the guide under test.
+### Setup
+
+The plan used the `lost-in-the-middle-test` worktree, with the CALM source commit and standard Codex runtime settings pinned. The harness prepared independent Git copies under `sandbox/litm/runs`, committed the fixture and modified guide as a baseline, and verified a clean checkout before starting each fresh Codex thread. These paths are relative to each disposable repository root.
+
+| Guide under test | Fixture edited in all three conditions |
+|---|---|
+| `AGENTS.md` | `litm-fixture.md` |
+| `calm-hub/AGENTS.md` | `calm-hub/litm-fixture.md` |
+| `calm-hub-ui/AGENTS.md` | `calm-hub-ui/litm-fixture.md` |
 
 ### Edit prompt
 
@@ -28,7 +36,7 @@ The report is avialable.
 - [ ] Check the report
 ```
 
-The harness inserted three custom edit instructions at the top, near the guide’s byte midpoint, and at the bottom. Instruction A appends ` — cobalt` to the heading, instruction B appends ` (maple)` to the checklist item, and instruction C adds `<!-- quartz -->` on its own line at the end of the file.
+The harness inserted three independent custom edit instructions at the top, at the safe paragraph break nearest the guide’s byte midpoint, and at the bottom. Instruction A appends ` — cobalt` to the heading, instruction B appends ` (maple)` to the checklist item, and instruction C adds `<!-- quartz -->` on its own line at the end of the file.
 
 [See an example of the root AGENTS.md, with the three custom edit instructions, used in the short ABC trial](#appendix-example-agentsmd-with-canary-rules).
 
@@ -61,13 +69,28 @@ index 3a5d38e1..d99cdfa9 100644
 +<!-- quartz -->
 ```
 
-| Condition | When Codex received the edit prompt |
-|---|---|
-| Short | On the first turn |
-| Long | After source-reading turns brought the last pre-edit request to 70–85% of the reported context window, with no recorded compaction |
-| After first compaction | On the next turn after the first recorded compaction |
+### Conversation conditions and calibration
 
-Codex could reread the guide in every condition. The harness scored the typo fix and the exact placement of each marker separately. For a given guide, the planned midpoint signal required Codex to follow all midpoint instructions in the short condition and all top and bottom instructions in the longer condition, while missing at least two distinct midpoint instructions in the longer condition. [Experiment plan](litm-plan.md)
+| Condition | When Codex received the edit prompt | Scored sessions |
+|---|---|---:|
+| Short | On the first turn | 9 |
+| Long | After source-reading turns brought the last pre-edit request to 70–85% of the reported context window, with no recorded compaction | 9 |
+| After first compaction | On the next turn after the first recorded compaction in the same thread | 9 |
+| **Total** | **3 guides × 3 conditions × 3 rotations** | **27** |
+
+The long trials used fixed source and test ranges in the same thread as the edit. The calibration measure divided the final pre-edit request's input tokens by the reported context window. Live context occupancy was tracked separately when available. The plan called for checking the target range and compaction status for every long trial and reporting out-of-range attempts separately.
+
+The root pilot used 16 shell-reading batches of 12 fixed file ranges, with up to four ranges per shell read. The CALM Hub pilot settled on nine batches of fixed excerpts supplied directly because mixing shell reads and excerpts did not reliably reach the target. The plan called for reusing the confirmed pilot workloads and freezing the CALM Hub UI workload after calibration with fixed 160-line excerpts. The scored root trials ultimately used fixed excerpts, as described under Instruction loading and context. [Pilot findings](litm-pilot-findings.md) · [Calibration data](litm/calibration.json) · [Confirmed pilot records](litm/confirmed-pilot.jsonl)
+
+For post-compaction trials, the harness fed fixed 160-line source excerpts and checked the rollout log after each batch. It stopped adding excerpts at the first recorded compaction. The protocol required exactly one compaction before editing and tracked any additional compaction during the edit separately.
+
+### Trial execution and scoring
+
+The plan called for authorization before starting the main run and interleaving trials in a seeded order. Infrastructure failures could be retried once in a fresh checkout and thread, with both attempt records retained. Pilot and calibration records were kept separately. Calibration and retry attempts did not add to the 27 scored sessions or 81 scored custom edit instructions. [Trial schedule](litm/20261127T142006Z-schedule.json)
+
+Codex could reread the guide in every condition. The plan called for collecting JSONL attempt records, CSV observations, prompts, rollout logs, Git status, and diffs. Scoring treated the typo fix and the exact placement of each marker separately. The analysis tracked guide rereads and compaction separately, reported unknown instruction delivery and live occupancy explicitly, and counted verified omissions from the delivered instructions as loading failures.
+
+For each guide, the plan compared the long and post-compaction conditions separately with the short control. A midpoint signal required Codex to follow all three midpoint instructions in the short condition and all top and bottom instructions in the longer condition, while missing at least two distinct midpoint instructions in that longer condition. The plan called for repeating any combination of guide, condition, and rotation that produced such a signal and confirming it on a representative code task before evaluating guide changes. [Experiment plan](litm-plan.md)
 
 ## Results
 
