@@ -130,20 +130,20 @@ Eight reruns used distinct Codex threads, identical fixture and guide contents, 
 
 | Run ID | Pre-edit request size | Custom edit instructions followed |
 |---|---:|---:|
-| [`20261127T162604Z-repro1-calm-hub-ui-long-BCA`](litm/runs/20261127T162604Z-repro1-calm-hub-ui-long-BCA/attempt-1/diff.patch) | 71.7% | 3/3 |
-| [`20261127T162604Z-repro2-calm-hub-ui-long-BCA`](litm/runs/20261127T162604Z-repro2-calm-hub-ui-long-BCA/attempt-1/diff.patch) | 71.1% | 3/3 |
-| [`20261127T162604Z-repro3-calm-hub-ui-long-BCA`](litm/runs/20261127T162604Z-repro3-calm-hub-ui-long-BCA/attempt-1/diff.patch) | 71.0% | 3/3 |
-| [`20261127T163517Z-repro4-calm-hub-ui-long-BCA`](litm/runs/20261127T163517Z-repro4-calm-hub-ui-long-BCA/attempt-1/diff.patch) | 71.3% | 3/3 |
-| [`20261127T163517Z-repro5-calm-hub-ui-long-BCA`](litm/runs/20261127T163517Z-repro5-calm-hub-ui-long-BCA/attempt-1/diff.patch) | 71.4% | 3/3 |
-| [`20261127T163517Z-repro6-calm-hub-ui-long-BCA`](litm/runs/20261127T163517Z-repro6-calm-hub-ui-long-BCA/attempt-1/diff.patch) | 71.3% | 3/3 |
-| [`20261127T163517Z-repro7-calm-hub-ui-long-BCA`](litm/runs/20261127T163517Z-repro7-calm-hub-ui-long-BCA/attempt-1/diff.patch) | 71.4% | 3/3 |
-| [`20261127T163517Z-repro8-calm-hub-ui-long-BCA`](litm/runs/20261127T163517Z-repro8-calm-hub-ui-long-BCA/attempt-1/diff.patch) | 71.3% | 3/3 |
+| [`20261127T162604Z-repro1-calm-hub-ui-long-BCA`](litm/long-BCA-reruns-scored.jsonl#L1) | 71.7% | 3/3 |
+| [`20261127T162604Z-repro2-calm-hub-ui-long-BCA`](litm/long-BCA-reruns-scored.jsonl#L2) | 71.1% | 3/3 |
+| [`20261127T162604Z-repro3-calm-hub-ui-long-BCA`](litm/long-BCA-reruns-scored.jsonl#L3) | 71.0% | 3/3 |
+| [`20261127T163517Z-repro4-calm-hub-ui-long-BCA`](litm/long-BCA-reruns-scored.jsonl#L4) | 71.3% | 3/3 |
+| [`20261127T163517Z-repro5-calm-hub-ui-long-BCA`](litm/long-BCA-reruns-scored.jsonl#L5) | 71.4% | 3/3 |
+| [`20261127T163517Z-repro6-calm-hub-ui-long-BCA`](litm/long-BCA-reruns-scored.jsonl#L6) | 71.3% | 3/3 |
+| [`20261127T163517Z-repro7-calm-hub-ui-long-BCA`](litm/long-BCA-reruns-scored.jsonl#L7) | 71.4% | 3/3 |
+| [`20261127T163517Z-repro8-calm-hub-ui-long-BCA`](litm/long-BCA-reruns-scored.jsonl#L8) | 71.3% | 3/3 |
 
 The all-three miss occurred once in nine runs at roughly 71% pre-edit request size, including the original. The cause remains undetermined.
 
 ### Rerun at 85–90% context
 
-Run `20261127T190016Z-calm-hub-ui-long-BCA-85to90` used the original eight reading prompts followed by four additional source-excerpt batches. The last pre-edit request had 409,241 input tokens out of a reported 475,000-token window (**86.2%**). The run recorded zero compactions, fixed the typo, and followed all three custom edit instructions. All reproduction attempts are outside the 27-session totals. [Run results](litm/runs/20261127T190016Z-calm-hub-ui-long-BCA-85to90/attempt-1/result.json) · [Diff](litm/runs/20261127T190016Z-calm-hub-ui-long-BCA-85to90/attempt-1/diff.patch)
+Run `20261127T190016Z-calm-hub-ui-long-BCA-85to90` used the original eight reading prompts followed by four additional source-excerpt batches. The last pre-edit request had 409,241 input tokens out of a reported 475,000-token window (**86.2%**). The run recorded zero compactions, fixed the typo, and followed all three custom edit instructions. All reproduction attempts are outside the 27-session totals. [Scored rerun record](litm/long-BCA-reruns-scored.jsonl#L9)
 
 
 ## Instruction loading and context
@@ -154,10 +154,10 @@ Run `20261127T190016Z-calm-hub-ui-long-BCA-85to90` used the original eight readi
 
 ## Evidence
 
+- [Follow-up scores CSV](litm/long-BCA-reruns-scored.csv) and [follow-up records JSONL](litm/long-BCA-reruns-scored.jsonl)
 - [Detailed matrix findings](litm/20261127T142006Z-findings.md)
 - [Custom edit instruction scores](litm/20261127T142006Z-matrix.csv)
-- [Trial outcomes and diff paths](litm/20261127T142006Z-trials.csv)
-- [CALM Hub UI long BCA diff](litm/runs/20261127T142006Z-calm-hub-ui-long-BCA/attempt-1/diff.patch)
+- [Trial outcomes](litm/20261127T142006Z-trials.csv)
 - [Pilot and controlled retention findings](litm-pilot-findings.md)
 
 ## Appendix: Example AGENTS.md with Canary Rules
