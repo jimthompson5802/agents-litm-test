@@ -10,6 +10,8 @@ Codex fixed the typo in all 27 sessions and followed 78 of 81 custom edit instru
 
 The experiment tested whether Codex was more likely to miss a custom edit instruction near the middle of an `AGENTS.md` guide after a long conversation or context compaction. It crossed three guides with three conversation conditions and three rotations of custom edit instructions, for **27 scored sessions** and **81 scored custom edit instructions**.
 
+The experimental design was inspired by Liu et al. (2023), who varied the position of relevant information to study how language models use long contexts. This experiment adapted that approach by rotating the same three custom edit instructions across the top, midpoint, and bottom of each guide and testing them under short, long, and post-compaction conversation conditions. [Lost in the Middle: How Language Models Use Long Contexts](https://arxiv.org/abs/2307.03172)
+
 ### Setup
 
 The plan used the `lost-in-the-middle-test` worktree, with the CALM source commit and standard Codex runtime settings pinned. The harness prepared independent Git copies under `sandbox/litm/runs`, committed the fixture and modified guide as a baseline, and verified a clean checkout before starting each fresh Codex thread. These paths are relative to each disposable repository root.
