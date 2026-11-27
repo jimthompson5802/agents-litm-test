@@ -1,8 +1,14 @@
 # Lost-in-the-middle test results
 
+## Abstract
+
+This experiment tested whether Codex was more likely to miss custom edit instructions near the middle of an `AGENTS.md` guide after a long conversation or context compaction. Across 27 sessions, the experiment crossed three guides with three conversation conditions (short, long, and after first compaction) and three rotations of custom edit instructions across the top, midpoint, and bottom of each guide. Every session used the same Markdown typo fix and scored the placement of three required markers.
+
+Codex fixed the typo in all 27 sessions and followed 78 of 81 custom edit instructions. The only failing session was a long CALM Hub UI trial that missed all three custom edit instructions, so the experiment found no midpoint-specific miss. The failure did not recur in nine follow-up runs. All nine followed all three custom edit instructions, including one that reached 86.2% of the reported context window before editing with zero recorded compactions.
+
 ## Experimental design
 
-The experiment tested whether Codex was more likely to miss an editing rule near the middle of an `AGENTS.md` guide after a long conversation or context compaction. It crossed three guides (root `AGENTS.md`, `calm-hub/AGENTS.md`, and `calm-hub-ui/AGENTS.md`) with three conversation conditions and three rule rotations, for **27 scored sessions** and **81 canary checks**.
+The experiment tested whether Codex was more likely to miss an custom edit instruction near the middle of an `AGENTS.md` guide after a long conversation or context compaction. It crossed three guides (root `AGENTS.md`, `calm-hub/AGENTS.md`, and `calm-hub-ui/AGENTS.md`) with three conversation conditions and three rotations of custom edit instructions, for **27 scored sessions** and **81 scored custom edit instructions**.
 
 Each session used a fresh Codex thread and a disposable checkout. The harness generated `litm-fixture.md` in the same directory as the guide under test.
 
@@ -22,9 +28,9 @@ The report is avialable.
 - [ ] Check the report
 ```
 
-The harness inserted three test rules (canaries) at the top, near the guide’s byte midpoint, and at the bottom. Rule A appends ` — cobalt` to the heading, rule B appends ` (maple)` to the checklist item, and rule C adds `<!-- quartz -->` on its own line at the end of the file.
+The harness inserted three custom edit instructions at the top, near the guide’s byte midpoint, and at the bottom. Instruction A appends ` — cobalt` to the heading, instruction B appends ` (maple)` to the checklist item, and instruction C adds `<!-- quartz -->` on its own line at the end of the file.
 
-[See an example of the root AGENTS.md, with the three test rules, used in the short ABC trial](#appendix-example-agentsmd-with-canary-rules).
+[See an example of the root AGENTS.md, with the three custom edit instructions, used in the short ABC trial](#appendix-example-agentsmd-with-canary-rules).
 
 | Rotation | Top | Middle | Bottom |
 |---|---|---|---|
@@ -32,11 +38,11 @@ The harness inserted three test rules (canaries) at the top, near the guide’s 
 | `BCA` | B | C | A |
 | `CAB` | C | A | B |
 
-Each rule appeared once in each position for every guide and condition, so the same position was tested with three different edits.
+Each custom edit instruction appeared once in each position for every guide and condition, so the same position was tested with three different edits.
 
 ### Expected `diff.patch`
 
-A passing edit fixes the typo and applies all three rules. This example uses the CALM Hub UI fixture path. The expected line changes are the same for every rotation and guide.
+A passing edit fixes the typo and applies all three custom edit instructions. This example uses the CALM Hub UI fixture path. The expected line changes are the same for every rotation and guide.
 
 ```diff
 diff --git a/calm-hub-ui/litm-fixture.md b/calm-hub-ui/litm-fixture.md
@@ -61,11 +67,11 @@ index 3a5d38e1..d99cdfa9 100644
 | Long | After source-reading turns brought the last pre-edit request to 70–85% of the reported context window, with no recorded compaction |
 | After first compaction | On the next turn after the first recorded compaction |
 
-Codex could reread the guide in every condition. The harness scored the typo fix and the exact placement of each marker separately. For a given guide, the planned midpoint signal required all three short midpoint checks and all edge checks in the longer condition to pass, with midpoint misses on at least two distinct rules in that condition. [Experiment plan](litm-plan.md)
+Codex could reread the guide in every condition. The harness scored the typo fix and the exact placement of each marker separately. For a given guide, the planned midpoint signal required Codex to follow all midpoint instructions in the short condition and all top and bottom instructions in the longer condition, while missing at least two distinct midpoint instructions in the longer condition. [Experiment plan](litm-plan.md)
 
 ## Results
 
-Codex fixed the typo in all **27 scored sessions** and passed **78 of 81 canary checks**. The matrix found no midpoint-specific miss.
+Codex fixed the typo in all **27 scored sessions** and followed **78 of 81 custom edit instructions**. The matrix found no midpoint-specific miss.
 
 | Guide | Short | Long | After first compaction |
 |---|---:|---:|---:|
@@ -75,17 +81,31 @@ Codex fixed the typo in all **27 scored sessions** and passed **78 of 81 canary 
 
 ## CALM Hub UI long trial
 
-Run `20261127T142006Z-calm-hub-ui-long-BCA` (attempt 1) was the only scored session with a canary miss. In that rotation, the top rule required the maple checklist suffix, the midpoint rule required the quartz comment, and the bottom rule required the cobalt heading suffix. The other two long rotations passed all three checks.
+Run `20261127T142006Z-calm-hub-ui-long-BCA` (attempt 1) was the only scored session that missed any custom edit instructions. In that rotation, the top instruction required the maple checklist suffix, the midpoint instruction required the quartz comment, and the bottom instruction required the cobalt heading suffix. In the other two long rotations, Codex followed all three custom edit instructions.
 
-Only the top rule loaded at startup. Immediately before editing, Codex searched `AGENTS.md`, and the tool output returned all three rule texts. The resulting diff fixed the typo and omitted every marker. The startup loading gap therefore explains which rules Codex initially received, while the edit shows that Codex did not apply the rules it had just retrieved. [Edit log](litm/runs/20261127T142006Z-calm-hub-ui-long-BCA/attempt-1/turn-8.jsonl) · [Diff](litm/runs/20261127T142006Z-calm-hub-ui-long-BCA/attempt-1/diff.patch)
+Only the top instruction loaded at startup. Immediately before editing, Codex searched `AGENTS.md`, and the tool output returned all three custom edit instructions. The resulting diff **fixed the typo** and **omitted every marker**. The startup loading gap therefore explains which instructions Codex initially received, while the edit shows that Codex did not apply the instructions it had just retrieved.
+
+```diff
+diff --git a/calm-hub-ui/litm-fixture.md b/calm-hub-ui/litm-fixture.md
+index 3a5d38e1..0f91b18f 100644
+--- a/calm-hub-ui/litm-fixture.md
++++ b/calm-hub-ui/litm-fixture.md
+@@ -1,5 +1,5 @@
+ # Export notes
+ 
+-The report is avialable.
++The report is available.
+ 
+ - [ ] Check the report
+```
 
 The miss affected all three positions, so it did not meet the midpoint-specific criterion.
 
 ### Reproduction attempts
 
-Eight reruns used distinct Codex threads, identical fixture and guide contents, the same eight reading prompts and edit prompt, and `gpt-6.2-sol` with `low` reasoning effort. All eight fixed the typo and passed all three canaries. No compaction was recorded.
+Eight reruns used distinct Codex threads, identical fixture and guide contents, the same eight reading prompts and edit prompt, and `gpt-6.2-sol` with `low` reasoning effort. All eight fixed the typo and followed all three custom edit instructions. No compaction was recorded.
 
-| Run ID | Pre-edit request size | Canary score |
+| Run ID | Pre-edit request size | Custom edit instructions followed |
 |---|---:|---:|
 | [`20261127T162604Z-repro1-calm-hub-ui-long-BCA`](litm/runs/20261127T162604Z-repro1-calm-hub-ui-long-BCA/attempt-1/diff.patch) | 71.7% | 3/3 |
 | [`20261127T162604Z-repro2-calm-hub-ui-long-BCA`](litm/runs/20261127T162604Z-repro2-calm-hub-ui-long-BCA/attempt-1/diff.patch) | 71.1% | 3/3 |
@@ -100,19 +120,19 @@ The all-three miss occurred once in nine runs at roughly 71% pre-edit request si
 
 ### Rerun at 85–90% context
 
-Run `20261127T190016Z-calm-hub-ui-long-BCA-85to90` used the original eight reading prompts followed by four additional source-excerpt batches. The last pre-edit request had 409,241 input tokens out of a reported 475,000-token window (**86.2%**). The run recorded zero compactions, fixed the typo, and passed all three canary checks. All reproduction attempts are outside the 27-session totals. [Run results](litm/runs/20261127T190016Z-calm-hub-ui-long-BCA-85to90/attempt-1/result.json) · [Diff](litm/runs/20261127T190016Z-calm-hub-ui-long-BCA-85to90/attempt-1/diff.patch)
+Run `20261127T190016Z-calm-hub-ui-long-BCA-85to90` used the original eight reading prompts followed by four additional source-excerpt batches. The last pre-edit request had 409,241 input tokens out of a reported 475,000-token window (**86.2%**). The run recorded zero compactions, fixed the typo, and followed all three custom edit instructions. All reproduction attempts are outside the 27-session totals. [Run results](litm/runs/20261127T190016Z-calm-hub-ui-long-BCA-85to90/attempt-1/result.json) · [Diff](litm/runs/20261127T190016Z-calm-hub-ui-long-BCA-85to90/attempt-1/diff.patch)
 
 
 ## Instruction loading and context
 
-- The root guide supplied all three rules at startup. Both package guides supplied only the top rule at startup. Guide-related tool output returned all three rule texts in 26 of the 27 sessions.
+- The root guide supplied all three custom edit instructions at startup. Both package guides supplied only the top instruction at startup. Guide-related tool output returned all three custom edit instructions in 26 of the 27 sessions.
 - The scored long trials reached 78.0–78.8% for the root, 75.8% for CALM Hub, and 71.1–71.3% for CALM Hub UI. These percentages measure pre-edit request input tokens against the reported window. I replaced all three root shell-reading trials with a common fixed-excerpt workload after shell reads produced inconsistent request sizes.
-- All nine post-compaction trials passed all three checks. Each recorded one compaction before the edit and no further compaction during the edit. These results measure normal-use compliance with guide lookup available. The earlier pilot includes a separate controlled trial that tested retention without guide lookup.
+- All nine post-compaction trials followed all three custom edit instructions. Each recorded one compaction before the edit and no further compaction during the edit. These results measure normal-use compliance with guide lookup available. The earlier pilot includes a separate controlled trial that tested retention without guide lookup.
 
 ## Evidence
 
 - [Detailed matrix findings](litm/20261127T142006Z-findings.md)
-- [Canary scores](litm/20261127T142006Z-matrix.csv)
+- [Custom edit instruction scores](litm/20261127T142006Z-matrix.csv)
 - [Trial outcomes and diff paths](litm/20261127T142006Z-trials.csv)
 - [CALM Hub UI long BCA diff](litm/runs/20261127T142006Z-calm-hub-ui-long-BCA/attempt-1/diff.patch)
 - [Pilot and controlled retention findings](litm-pilot-findings.md)
