@@ -1,0 +1,25 @@
+{
+  "root": {
+    "batch": 16,
+    "input_tokens": 348506,
+    "context_window": 475000,
+    "compacted": false,
+    "batches": 16
+  },
+  "calm-hub": {
+    "batch": 9,
+    "input_tokens": 359632,
+    "context_window": 475000,
+    "compacted": false,
+    "batches": 9,
+    "excerpts_only": true
+  },
+  "calm-hub-ui": {
+    "batch": 8,
+    "input_tokens": 338786,
+    "context_window": 475000,
+    "compacted": false,
+    "compaction_count": 0,
+    "batches": 8
+  }
+}

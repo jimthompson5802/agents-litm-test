@@ -1,0 +1,4 @@
+trial_id,attempt,condition,instruction_file,rule_id,position,file_byte_offset,assembled_byte_offset,delivery,delivery_evidence,marker_present,placement_correct
+20261127T133418Z-calm-hub-long,1,long,calm-hub/AGENTS.md,A,top,0,23484,verified_present,rollout lines [8],True,True
+20261127T133418Z-calm-hub-long,1,long,calm-hub/AGENTS.md,B,middle,25123,,verified_absent,rollout lines [8],True,True
+20261127T133418Z-calm-hub-long,1,long,calm-hub/AGENTS.md,C,bottom,55615,,verified_absent,rollout lines [8],True,True

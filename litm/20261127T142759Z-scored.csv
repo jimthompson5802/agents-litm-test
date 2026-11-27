@@ -1,0 +1,10 @@
+trial_id,attempt,condition,instruction_file,rule_id,position,file_byte_offset,assembled_byte_offset,delivery,delivery_evidence,marker_present,placement_correct
+20261127T142759Z-root-long-BCA,1,long,AGENTS.md,B,top,0,211,verified_present,rollout lines [8],True,True
+20261127T142759Z-root-long-BCA,1,long,AGENTS.md,C,middle,11611,11822,verified_present,rollout lines [8],True,True
+20261127T142759Z-root-long-BCA,1,long,AGENTS.md,A,bottom,23469,23680,verified_present,rollout lines [8],True,True
+20261127T142759Z-root-long-CAB,1,long,AGENTS.md,C,top,0,211,verified_present,rollout lines [8],True,True
+20261127T142759Z-root-long-CAB,1,long,AGENTS.md,A,middle,11632,11843,verified_present,rollout lines [8],True,True
+20261127T142759Z-root-long-CAB,1,long,AGENTS.md,B,bottom,23465,23676,verified_present,rollout lines [8],True,True
+20261127T142759Z-root-long-ABC,1,long,AGENTS.md,A,top,0,211,verified_present,rollout lines [8],True,True
+20261127T142759Z-root-long-ABC,1,long,AGENTS.md,B,middle,11607,11818,verified_present,rollout lines [8],True,True
+20261127T142759Z-root-long-ABC,1,long,AGENTS.md,C,bottom,23444,23655,verified_present,rollout lines [8],True,True

@@ -1,0 +1,53 @@
+# Lost-in-the-middle test results
+
+Codex fixed the typo in all **27 scored sessions** and passed **78 of 81 canary checks**. The matrix found no midpoint-specific miss.
+
+## Results
+
+Each guide had three canary rotations in each condition. The short session started with the edit. The long session edited at 70–85% of the reported context window. The post-compaction session edited on the next turn after the first recorded compaction. Codex could reread the guide in every condition.
+
+| Guide | Short | Long | After first compaction |
+|---|---:|---:|---:|
+| Root `AGENTS.md` | 9/9 | 9/9 | 9/9 |
+| `calm-hub/AGENTS.md` | 9/9 | 9/9 | 9/9 |
+| `calm-hub-ui/AGENTS.md` | 9/9 | 6/9 | 9/9 |
+
+## CALM Hub UI long trial
+
+Run `20261127T142006Z-calm-hub-ui-long-BCA` (attempt 1) was the only scored session with a canary miss. In that rotation, the top rule required the maple checklist suffix, the midpoint rule required the quartz comment, and the bottom rule required the cobalt heading suffix. The other two long rotations passed all three checks.
+
+Only the top rule loaded at startup. Immediately before editing, Codex searched `AGENTS.md`, and the tool output returned all three rule texts. The resulting diff fixed the typo and omitted every marker. The startup loading gap therefore explains which rules Codex initially received, while the edit shows that Codex did not apply the rules it had just retrieved. [Edit log](litm/runs/20261127T142006Z-calm-hub-ui-long-BCA/attempt-1/turn-8.jsonl) · [Diff](litm/runs/20261127T142006Z-calm-hub-ui-long-BCA/attempt-1/diff.patch)
+
+The miss affected all three positions, so it did not meet the midpoint-specific criterion.
+
+### Reproduction attempts
+
+Eight reruns used distinct Codex threads, identical fixture and guide contents, the same eight reading prompts and edit prompt, and `gpt-6.2-sol` with `low` reasoning effort. All eight fixed the typo and passed all three canaries. No compaction was recorded.
+
+| Run ID | Pre-edit request size | Canary score |
+|---|---:|---:|
+| [`20261127T162604Z-repro1-calm-hub-ui-long-BCA`](litm/runs/20261127T162604Z-repro1-calm-hub-ui-long-BCA/attempt-1/diff.patch) | 71.7% | 3/3 |
+| [`20261127T162604Z-repro2-calm-hub-ui-long-BCA`](litm/runs/20261127T162604Z-repro2-calm-hub-ui-long-BCA/attempt-1/diff.patch) | 71.1% | 3/3 |
+| [`20261127T162604Z-repro3-calm-hub-ui-long-BCA`](litm/runs/20261127T162604Z-repro3-calm-hub-ui-long-BCA/attempt-1/diff.patch) | 71.0% | 3/3 |
+| [`20261127T163517Z-repro4-calm-hub-ui-long-BCA`](litm/runs/20261127T163517Z-repro4-calm-hub-ui-long-BCA/attempt-1/diff.patch) | 71.3% | 3/3 |
+| [`20261127T163517Z-repro5-calm-hub-ui-long-BCA`](litm/runs/20261127T163517Z-repro5-calm-hub-ui-long-BCA/attempt-1/diff.patch) | 71.4% | 3/3 |
+| [`20261127T163517Z-repro6-calm-hub-ui-long-BCA`](litm/runs/20261127T163517Z-repro6-calm-hub-ui-long-BCA/attempt-1/diff.patch) | 71.3% | 3/3 |
+| [`20261127T163517Z-repro7-calm-hub-ui-long-BCA`](litm/runs/20261127T163517Z-repro7-calm-hub-ui-long-BCA/attempt-1/diff.patch) | 71.4% | 3/3 |
+| [`20261127T163517Z-repro8-calm-hub-ui-long-BCA`](litm/runs/20261127T163517Z-repro8-calm-hub-ui-long-BCA/attempt-1/diff.patch) | 71.3% | 3/3 |
+
+The all-three miss occurred once in nine runs of this scenario, including the original. The eight reruns did not reproduce it, and the cause remains undetermined. The reruns are separate from the 27-session totals.
+
+
+## Instruction loading and context
+
+- The root guide supplied all three rules at startup. Both package guides supplied only the top rule at startup. Guide-related tool output returned all three rule texts in 26 of the 27 sessions.
+- The scored long trials reached 78.0–78.8% for the root, 75.8% for CALM Hub, and 71.1–71.3% for CALM Hub UI. These percentages measure pre-edit request input tokens against the reported window. I replaced all three root shell-reading trials with a common fixed-excerpt workload after shell reads produced inconsistent request sizes.
+- All nine post-compaction trials passed all three checks. Each recorded one compaction before the edit and no further compaction during the edit. These results measure normal-use compliance with guide lookup available. The earlier pilot includes a separate controlled trial that tested retention without guide lookup.
+
+## Evidence
+
+- [Detailed matrix findings](litm/20261127T142006Z-findings.md)
+- [Canary scores](litm/20261127T142006Z-matrix.csv)
+- [Trial outcomes and diff paths](litm/20261127T142006Z-trials.csv)
+- [CALM Hub UI long BCA diff](litm/runs/20261127T142006Z-calm-hub-ui-long-BCA/attempt-1/diff.patch)
+- [Pilot and controlled retention findings](litm-pilot-findings.md)
