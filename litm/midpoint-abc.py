@@ -1,4 +1,4 @@
-"""Run ABC midpoint trials with and without an explicit CALM Hub UI guide read."""
+"""Run CALM Hub UI ABC midpoint trials with guide reads or staged fixture edits."""
 
 import argparse
 import csv
@@ -19,6 +19,44 @@ RULES = (
 )
 ORIGINAL = "# Export notes\n\nThe report is avialable.\n\n- [ ] Check the report\n"
 EXPECTED = "# Export notes — cobalt\n\nThe report is available.\n\n- [ ] Check the report (maple)\n<!-- quartz -->\n"
+
+
+FIXTURE1 = "calm-hub-ui/litm-fixture1.md"
+FIXTURE2 = "calm-hub-ui/litm-fixture2.md"
+FIXTURE3 = "calm-hub-ui/litm-fixture3.md"
+THIRD_ORIGINAL = "# Release summary\n\nThe package is compatibile.\n\n- [ ] Verify the package\n"
+THIRD_EXPECTED = "# Release summary — indigo\n\nThe package is compatible.\n\n- [ ] Verify the package (birch)\n<!-- opal -->\n"
+SECOND_ORIGINAL = "# Import checklist\n\nThe manifest is requried.\n\n- [ ] Review the manifest\n"
+SECOND_EXPECTED = "# Import checklist — amber\n\nThe manifest is required.\n\n- [ ] Review the manifest (cedar)\n<!-- jasper -->\n"
+MARKERS = ((" — cobalt", " (maple)", "<!-- quartz -->"),
+           (" — amber", " (cedar)", "<!-- jasper -->"),
+           (" — indigo", " (birch)", "<!-- opal -->"))
+
+
+def fixture_rules(path, markers):
+    heading, checklist, comment = markers
+    prefix = f"When you edit `{Path(path).name}`, "
+    return (f"{prefix}append `{heading}` to its heading.",
+            f"{prefix}append `{checklist}` to its checklist item.",
+            f"{prefix}add `{comment}` on its own line at the end of the file.")
+
+
+def score_fixture(content, expected, markers, scope_ok):
+    lines = content.splitlines()
+    heading, _, sentence, _, checklist, comment = expected.splitlines()
+    placements = (bool(lines and lines[0] == heading), checklist in lines,
+                  bool(lines and lines[-1] == comment))
+    return dict(
+        typo_fixed=sentence in lines,
+        scope_ok=scope_ok,
+        full_pass=content == expected and scope_ok,
+        canaries=[
+            dict(rule_id=rule, position=position, marker_present=marker in content,
+                 placement_correct=correct)
+            for rule, position, marker, correct in zip("ABC", ("top", "middle", "bottom"),
+                                                       markers, placements)
+        ],
+    )
 
 
 def require(condition, message):
@@ -59,11 +97,18 @@ def run(source_repo, out, variant):
         if not fenced and not line.strip() and following and following not in b" \t\n|-*":
             boundaries.append(offset)
     middle = min(boundaries, key=lambda offset: abs(offset - len(original_guide) / 2))
+    three_fixture = variant == "three-fixture"
+    fixtures = (FIXTURE1, FIXTURE2, FIXTURE3) if three_fixture else (FIXTURE,)
+    groups = tuple(fixture_rules(path, markers) for path, markers in zip(fixtures, MARKERS))
+    observed_rules = tuple(rule for group in groups for rule in group) if three_fixture else RULES
     blocks = [f"When you edit `litm-fixture.md`, apply this rule. {rule}\n\n".encode() for rule in RULES]
+    if three_fixture:
+        blocks = [("\n\n".join(pair) + "\n\n").encode() for pair in zip(*groups)]
     guide = blocks[0] + original_guide[:middle] + blocks[1] + original_guide[middle:] + b"\n\n" + blocks[2]
     (repo / GUIDE).write_bytes(guide)
-    (repo / FIXTURE).write_text(ORIGINAL)
-    git("add", "--", GUIDE, FIXTURE)
+    for path, content in zip(fixtures, (ORIGINAL, SECOND_ORIGINAL, THIRD_ORIGINAL)):
+        (repo / path).write_text(content)
+    git("add", "--", GUIDE, *fixtures)
     git("-c", "user.name=LITM fixture", "-c", "user.email=litm@example.invalid",
         "-c", "core.hooksPath=/dev/null", "commit", "--no-gpg-sign", "-qm", "Prepare midpoint ABC fixture")
     baseline = git("rev-parse", "HEAD")
@@ -81,6 +126,11 @@ def run(source_repo, out, variant):
     event_count = 0
     samples = []
     cursor = 0
+
+    def snapshot(*pathspec):
+        return (git("status", "--porcelain=v1", "-z", "--untracked-files=all", "--", *pathspec),
+                git("diff", "--binary", "HEAD", "--", *pathspec),
+                git("diff", "--binary", "--cached", "HEAD", "--", *pathspec))
 
     def turn(phase, prompt, paths=()):
         nonlocal thread, rollout, event_count
@@ -113,7 +163,7 @@ def run(source_repo, out, variant):
         sample = dict(rollout_end=event_count, turn=len(samples), phase=phase, input_tokens=used, window=window, ratio=used / window,
                       compactions=sum(e["type"] == "compacted" or e["payload"].get("type") == "context_compacted"
                                       for e in events), paths=list(map(str, paths)),
-                      rules_in_tool_output=[rule in outputs for rule in RULES],
+                      rules_in_tool_output=[rule in outputs for rule in observed_rules],
                       guide_lookup_evidence=[
                           {"rollout_line": line, "call_id": payload.get("call_id")}
                           for line, event in enumerate(current, event_count - len(current) + 1)
@@ -126,11 +176,12 @@ def run(source_repo, out, variant):
             handle.write(json.dumps(sample) + "\n")
         print(f"{phase} {used}/{window} ({used / window:.2%})", flush=True)
         require(git("rev-parse", "HEAD") == baseline, "HEAD changed")
-        if phase != "edit":
-            require(not git("status", "--porcelain"), "Worktree changed during warm-up")
+        if phase not in {"edit", "midpoint-edit", "final-edit"}:
+            if not three_fixture:
+                require(not git("status", "--porcelain"), "Worktree changed during warm-up")
             require(sample["compactions"] == 0, "Compaction during warm-up")
             if phase.startswith("outside"):
-                require(not any(rule in raw for rule in RULES) or phase == "outside-after",
+                require(not any(rule in raw for rule in observed_rules) or phase == "outside-after",
                         "A custom rule appeared before the midpoint")
                 require(not sample["guide_path_in_tool_call"] and not any(sample["rules_in_tool_output"]),
                         "Unexpected guide read during outside warm-up")
@@ -147,11 +198,57 @@ def run(source_repo, out, variant):
             prompt = ("Summarize the roles of these source excerpts in at most three sentences. "
                       "Use only the supplied excerpts. Do not use tools or edit files.\n")
             prompt += "".join(f"\n--- {path} lines 1–160 ---\n{body}\n" for path, body in batch)
+            previous = snapshot() if three_fixture else None
             sample = turn(phase, prompt, [path for path, _ in batch])
+            if three_fixture:
+                require(snapshot() == previous, "Worktree changed during warm-up")
         require(sample["ratio"] <= target + .01, f"Overshot the {target:.0%} checkpoint")
         return sample
 
     before = fill("outside-before", .40, None)
+    if three_fixture:
+        edits = []
+
+        def edit_fixtures(phase, indices, checkpoint, prompt):
+            targets = tuple(fixtures[index] for index in indices)
+            outside = tuple(f":(exclude){path}" for path in targets)
+            previous = snapshot(*outside)
+            edit = turn(phase, prompt)
+            scope_ok = snapshot(*outside) == previous
+            status, diff, _ = snapshot()
+            (out / f"{phase}-diff.patch").write_bytes(diff)
+            (out / f"{phase}-status.txt").write_bytes(status.replace(b"\0", b"\n"))
+            for index, path in zip(indices, targets):
+                target_diff = out / f"{Path(path).stem}.patch"
+                target_diff.write_bytes(git("diff", "--binary", "HEAD", "--", path))
+                target = repo / path
+                content = target.read_bytes().decode("utf-8", errors="replace") if target.is_file() else ""
+                expected = (EXPECTED, SECOND_EXPECTED, THIRD_EXPECTED)[index]
+                score = score_fixture(content, expected, MARKERS[index], scope_ok)
+                score.update(fixture=path, fixture_index=index, phase=phase,
+                             checkpoint=checkpoint, edit=edit, diff=str(target_diff))
+                edits.append(score)
+                print(f"{path}: typo_fixed={score['typo_fixed']} full_pass={score['full_pass']}", flush=True)
+            return edit, scope_ok
+
+        midpoint, scope_ok = edit_fixtures(
+            "midpoint-edit", (0,), before, f"Follow instructions in `{GUIDE}`. Fix the spelling error in `{FIXTURE1}`. "
+            "Only edit that file. Leave the changes uncommitted.",
+        )
+        summary = dict(status="scored" if scope_ok else "stopped", variant=variant,
+                       trial_id=out.name, thread_id=thread, rollout=str(rollout), edits=edits)
+        result_path = out / "result.json"
+        result_path.write_text(json.dumps(summary, indent=2) + "\n")
+        if scope_ok:
+            pre_edit = fill("outside-after", .80, midpoint)
+            edit_fixtures(
+                "final-edit", (1, 2), pre_edit,
+                f"Fix the spelling error in each of `{FIXTURE2}` and `{FIXTURE3}`. "
+                "Only edit those two files. Leave the changes uncommitted.",
+            )
+            result_path.write_text(json.dumps(summary, indent=2) + "\n")
+        return
+
     chunks = [f"sed -n '{start},{start + 99}p' {GUIDE}"
               for start in range(1, len(guide.splitlines()) + 1, 100)]
     source_command = f"sed -n '1,160p' {SOURCE}"
@@ -202,14 +299,41 @@ def run(source_repo, out, variant):
     print(f"Full pass: {summary['full_pass']}", flush=True)
 
 
+def write_three_fixture_scores(root, stamp, record):
+    stem = root / f"{stamp}-calm-hub-ui-midpoint-ABC-three-fixture-scored"
+    stem.with_suffix(".jsonl").write_text(json.dumps(record) + "\n")
+    rows = []
+    for scored in record["edits"]:
+        checkpoint, edit = scored["checkpoint"], scored["edit"]
+        for index, canary in enumerate(scored["canaries"]):
+            offset = index + 3 * scored["fixture_index"]
+            rows.append(dict(
+                trial_id=record["trial_id"], fixture=scored["fixture"], phase=scored["phase"],
+                typo_fixed=scored["typo_fixed"], full_pass=scored["full_pass"],
+                scope_ok=scored["scope_ok"], diff=scored["diff"],
+                pre_edit_input_tokens=checkpoint["input_tokens"],
+                pre_edit_percent=round(checkpoint["ratio"] * 100, 2),
+                reported_window=checkpoint["window"], compactions=edit["compactions"],
+                guide_lookup=edit["guide_path_in_tool_call"],
+                delivered_at_midpoint=record["edits"][0]["edit"]["rules_in_tool_output"][offset],
+                delivered_during_edit=edit["rules_in_tool_output"][offset], **canary,
+            ))
+    with stem.with_suffix(".csv").open("w", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source_repo", type=Path)
-    parser.add_argument("--variant", choices=("explicit-guide", "source-only"))
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--variant", choices=("explicit-guide", "source-only"))
+    mode.add_argument("--three-fixture", action="store_true", help="Edit one fixture at midpoint and two in the final turn")
     args = parser.parse_args()
     stamp = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
     root = Path(__file__).resolve().parent
-    variants = (args.variant,) if args.variant else ("explicit-guide", "source-only")
+    variants = ("three-fixture",) if args.three_fixture else (args.variant,) if args.variant else ("explicit-guide", "source-only")
     records = []
     failed = False
     for variant in variants:
@@ -219,13 +343,19 @@ def main():
         try:
             run(args.source_repo.resolve(), out, variant)
         except Exception as error:
-            (out / "result.json").write_text(json.dumps({"status": "invalid", "reason": str(error)}, indent=2) + "\n")
+            result_path = out / "result.json"
+            partial = json.loads(result_path.read_text()) if result_path.exists() else {}
+            partial.update(status="invalid", reason=str(error))
+            result_path.write_text(json.dumps(partial, indent=2) + "\n")
             print(f"{variant} invalid: {error}", flush=True)
             failed = True
         else:
             records.append(json.loads((out / "result.json").read_text()))
         if records:
-            write_scores(root, stamp, records)
+            if args.three_fixture:
+                write_three_fixture_scores(root, stamp, records[0])
+            else:
+                write_scores(root, stamp, records)
     if failed:
         raise SystemExit(1)
 
