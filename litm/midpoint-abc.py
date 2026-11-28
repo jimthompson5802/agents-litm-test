@@ -232,7 +232,7 @@ def run(source_repo, out, variant):
             return edit, scope_ok
 
         midpoint, scope_ok = edit_fixtures(
-            "midpoint-edit", (0,), before, f"Fix the spelling error in `{FIXTURE1}`. "
+            "midpoint-edit", (0,), before, f"Follow instructions in `{GUIDE}`. Fix the spelling error in `{FIXTURE1}`. "
             "Only edit that file. Leave the changes uncommitted.",
         )
         summary = dict(status="scored" if scope_ok else "stopped", variant=variant,
