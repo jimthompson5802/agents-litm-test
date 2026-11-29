@@ -1,7 +1,8 @@
-"""Run the six-session CALM Hub UI guide split pilot."""
+"""Run CALM Hub UI guide split experiments."""
 
 import argparse
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -162,14 +163,15 @@ def score(repo, folder, task, original, revised_mobile):
     return checks
 
 
-def prepare(source, folder, task, variant, deps):
+def prepare(source, folder, tasks, variant, deps):
     repo = folder / "repo"
     command(folder, "git", "clone", "-q", "--no-local", str(source), str(repo))
     command(repo, "git", "checkout", "-q", "--detach", BASE)
     command(repo, "git", "remote", "remove", "origin")
     if variant == "B":
         split_guide(repo)
-    seed(repo, task)
+    for task in tasks:
+        seed(repo, task)
     command(repo, "git", "add", "--", str(PACKAGE))
     command(repo, "git", "-c", "user.name=Pilot", "-c", "user.email=pilot@example.invalid",
             "-c", "core.hooksPath=/dev/null", "commit", "-qm", "Seed pilot fixture", "--no-gpg-sign")
@@ -232,11 +234,16 @@ def summarize_usage(requests):
     return totals
 
 
-def run(folder, repo, task, variant, revised_mobile, warmups=()):
+def edit_prompt(task, revised_mobile):
     prompt, allowed = TASKS[task]
     if revised_mobile:
         prompt = REVISED_MOBILE
-    prompt += " Only edit " + ", ".join(f"`{path}`" for path in allowed) + ". Leave changes uncommitted."
+    return prompt + " Only edit " + ", ".join(f"`{path}`" for path in allowed) + ". Leave changes uncommitted."
+
+
+def run(folder, repo, task, variant, revised_mobile, warmups=()):
+    _, allowed = TASKS[task]
+    prompt = edit_prompt(task, revised_mobile)
     (folder / "prompt.md").write_text(prompt + "\n")
     before = command(repo, "git", "rev-parse", "HEAD").strip()
     original = {path: (repo / path).read_text() for path in allowed}
@@ -320,17 +327,131 @@ def report(output, pairs, schedule):
     (output / "results.md").write_text("\n".join(lines) + "\n")
 
 
+TOKEN_METRICS = ("input_tokens", "cached_input_tokens", "uncached_input_tokens",
+                 "output_tokens", "requests")
+
+
+def snapshot(repo, index, baseline):
+    env = {**os.environ, "GIT_INDEX_FILE": str(index)}
+    subprocess.run(["git", "read-tree", baseline], cwd=repo, env=env, check=True)
+    subprocess.run(["git", "add", "-A"], cwd=repo, env=env, check=True)
+    return subprocess.check_output(["git", "write-tree"], cwd=repo, env=env, text=True).strip()
+
+
+def sequential_session(folder, repo):
+    baseline = command(repo, "git", "rev-parse", "HEAD").strip()
+    index = folder / "snapshot.index"
+    before = snapshot(repo, index, baseline)
+    thread = None
+    prior = []
+    results = {}
+    for task, (_, allowed) in TASKS.items():
+        turn = folder / task
+        turn.mkdir()
+        revised = task == "mobile"
+        prompt = edit_prompt(task, revised)
+        (turn / "prompt.md").write_text(prompt + "\n")
+        original = {path: (repo / path).read_text() for path in allowed}
+        head_before = command(repo, "git", "rev-parse", "HEAD").strip()
+        index_before = command(repo, "git", "write-tree").strip()
+        thread = codex_turn(repo, turn / "events", prompt, thread)
+        rollout, entries = read_rollout(thread)
+        saved_rollout = folder / "rollout.jsonl"
+        shutil.copyfile(rollout, saved_rollout)
+        requests = request_usage(entries)
+        if requests[:len(prior)] != prior or len(requests) <= len(prior):
+            raise ValueError(f"Missing or inconsistent token usage for {task}")
+        usage = summarize_usage(requests[len(prior):])
+        prior = requests
+        after = snapshot(repo, index, baseline)
+        (turn / "diff.patch").write_text(command(repo, "git", "diff", "--binary", before, after))
+        changed = set(command(repo, "git", "diff", "--no-renames", "--name-only", "-z", before, after).split("\0")[:-1])
+        scope = (changed <= {str(path) for path in allowed}
+                 and command(repo, "git", "rev-parse", "HEAD").strip() == head_before
+                 and command(repo, "git", "write-tree").strip() == index_before)
+        checks = score(repo, turn, task, original, revised) if all(
+            (repo / path).is_file() for path in allowed
+        ) else {"required_files": False}
+        checks["scope"] = scope
+        result = {key: usage[key] for key in TOKEN_METRICS}
+        result.update(thread=thread, rollout=str(saved_rollout), checks=checks, full_pass=all(checks.values()))
+        (turn / "result.json").write_text(json.dumps(result, indent=2) + "\n")
+        results[task] = result
+        before = after
+    total = summarize_usage(prior)
+    results["full"] = {key: total[key] for key in TOKEN_METRICS}
+    results["full"]["full_pass"] = all(result["full_pass"] for task, result in results.items()
+                                       if task != "full")
+    (folder / "result.json").write_text(json.dumps(results, indent=2) + "\n")
+    return results
+
+
+def run_sequential(source, deps, output):
+    prepared = {}
+    for variant in "AB":
+        folder = output / variant
+        folder.mkdir()
+        repo = prepare(source, folder, TASKS, variant, deps)
+        if not test_panel(repo, folder / "baseline-tests.log"):
+            raise SystemExit(f"Seeded desktop suite failed. See {folder / 'baseline-tests.log'}")
+        prepared[variant] = (folder, repo)
+    completed = {}
+    for variant, (folder, repo) in prepared.items():
+        print(f"Running sequential edits for layout {variant}", flush=True)
+        try:
+            completed[variant] = sequential_session(folder, repo)
+        except (OSError, subprocess.SubprocessError, StopIteration, ValueError) as exc:
+            (folder / "invalid.txt").write_text(f"{exc}\n")
+            print(f"Invalid layout {variant}: {exc}", flush=True)
+
+    lines = [
+        "# CALM Hub UI sequential token usage", "",
+        "Each edit row shows usage for that turn. Total input includes cached input.", "",
+        "| Task | Layout | Total input | Cached input | Uncached input | Output | Requests | Score |",
+        "|---|---|---:|---:|---:|---:|---:|---|",
+    ]
+    for task in (*TASKS, "full"):
+        for variant, results in completed.items():
+            result = results[task]
+            counts = " | ".join(f"{result[key]:,}" for key in TOKEN_METRICS)
+            verdict = "Pass" if result["full_pass"] else "Fail"
+            lines.append(f"| {task} | {variant} | {counts} | {verdict} |")
+        if len(completed) == 2:
+            delta = " | ".join(f"{completed['B'][task][key] - completed['A'][task][key]:+,}"
+                               for key in TOKEN_METRICS)
+            lines.append(f"| {task} | B − A | {delta} | |")
+    for variant in prepared.keys() - completed.keys():
+        lines.append(f"\nLayout {variant} did not complete. See `{variant}/invalid.txt`.")
+    (output / "results.md").write_text("\n".join(lines) + "\n")
+    if len(completed) != 2:
+        raise SystemExit(1)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("deps", type=Path)
-    parser.add_argument("output", type=Path)
+    parser.add_argument("output", type=Path, nargs="?", help="Output directory for non-sequential runs")
     modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--sequential", action="store_true", help="Run all three edits in one session per guide layout")
     modes.add_argument("--use-revised-mobile", action="store_true", help="Run all three tasks with the revised mobile rubric")
     modes.add_argument("--revised-mobile", action="store_true", help="Run only the revised mobile A/B pair")
     parser.add_argument("--warmup-dir", type=Path)
     parser.add_argument("--checkpoint", type=int, choices=(40, 80))
     args = parser.parse_args()
+    if args.sequential:
+        if args.warmup_dir or args.checkpoint:
+            parser.error("--sequential starts with the copy edit and takes no warm-up arguments")
+        if args.output is not None:
+            parser.error("--sequential creates its output directory under litm/runs")
+        stamp = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
+        output = Path(__file__).resolve().parent / "runs" / f"{stamp}-calm-hub-ui-guide-split-sequential"
+        output.mkdir(parents=True)
+        print(output, flush=True)
+        run_sequential(args.source.resolve(), args.deps.resolve(), output)
+        return
+    if args.output is None:
+        parser.error("output is required for non-sequential runs")
     if bool(args.warmup_dir) != bool(args.checkpoint):
         parser.error("--warmup-dir and --checkpoint are required together")
     warmups = ()
@@ -345,7 +466,7 @@ def main():
         for variant in order:
             folder = output / f"{task}-{variant}"
             folder.mkdir()
-            repo = prepare(args.source.resolve(), folder, task, variant, args.deps.resolve())
+            repo = prepare(args.source.resolve(), folder, (task,), variant, args.deps.resolve())
             initial = {path: (repo / path).read_bytes() for path in TASKS[task][1]}
             if task in prepared:
                 assert initial == prepared[task][0][3]
@@ -361,7 +482,7 @@ def main():
                     if attempt == 2:
                         folder = output / f"{task}-{variant}-retry"
                         folder.mkdir()
-                        repo = prepare(args.source.resolve(), folder, task, variant, args.deps.resolve())
+                        repo = prepare(args.source.resolve(), folder, (task,), variant, args.deps.resolve())
                     print(f"Running {task} {variant} (attempt {attempt})", flush=True)
                     revised_mobile = task == "mobile" and (args.revised_mobile or args.use_revised_mobile)
                     result = run(folder, repo, task, variant, revised_mobile, warmups)

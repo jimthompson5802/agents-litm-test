@@ -17,3 +17,14 @@ Codex fixed the typo in all **27 scored sessions** and passed **78 of 81 rule ch
 - **Pilot and calibration** — [pilot scores](litm/pilot-scored.csv), [confirmed pilot records](litm/confirmed-pilot.jsonl), and [calibration data](litm/calibration.json).
 - **Python scripts** — [pilot.py](litm/pilot.py) and [matrix.py](litm/matrix.py) run the pilot and main trials. [retention.py](litm/retention.py) and [retention-injected.py](litm/retention-injected.py) exercise retention across compaction. [litm-rerun-8590.py](litm/litm-rerun-8590.py) runs the 85–90% follow-up. [report.py](litm/report.py) and [matrix-summary.py](litm/matrix-summary.py) summarize results. The original harnesses were written for the CALM source worktree described in the experiment plan.
 - **Run artifacts** — `litm/runs/` contains per-attempt evidence such as baseline manifests, prompts, turn logs, status snapshots, and fixture diffs. Some attempts also retain disposable checkouts. Artifact availability can vary by checkout.
+# Sequential guide-split token usage
+
+Run three edits in one Codex session per guide layout using a local CALM repository and a dependency directory containing `node_modules`.
+
+```sh
+python3 litm/guide-split-pilot.py /path/to/calm /path/to/deps --sequential
+```
+
+Each session starts with the copy edit, followed by the theme and mobile edits. The runner prints the path to its new directory, `litm/runs/<YYYYMMDDTHHMMSSZ>-calm-hub-ui-guide-split-sequential/`, using a UTC timestamp.
+
+The run directory contains the token comparison in `results.md` and the final checkouts in `A/repo/` and `B/repo/`. Each layout directory also holds its session log and per-edit prompts, diffs, scores, and applicable test logs.
