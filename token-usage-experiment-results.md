@@ -9,6 +9,14 @@ Each paired run used two fresh CALM checkouts from commit `a036156f3ebd961ab370f
 - **Layout A** kept the original 50,958-byte `calm-hub-ui/AGENTS.md` with its guidance in one file.
 - **Layout B** reduced that file to 5,103 bytes by moving selected sections into seven files under `calm-hub-ui/docs/agent-guides/`. A topic index in `AGENTS.md` instructs the agent to read the relevant guides before editing. [Layout B example AGENTS.md](token-usage-artifacts/calm-hub-ui/AGENTS.md)
 
+The runner split the guide during setup for each paired run. It applied the split to the fresh Layout B checkout after checking out the pinned CALM commit and before seeding the edit fixtures, running the baseline tests, or starting either Codex CLI session. Layout B started its first prompt with the split guide already in place and used that layout for all three prompts. Token measurement began with the first prompt, after setup.
+
+The runner split the guide by Markdown heading. It selected 11 named level-two or level-three sections and copied each from its heading up to the next heading of the same or higher level. This preserved each section's wording, examples, and nested subsections. Related sections were placed together in one topic file, and the runner removed the extracted sections from `AGENTS.md`.
+
+The shortened `AGENTS.md` retained the tech stack, key commands, directory structure, and general conventions for component decomposition, React hooks, and namespaces. The runner appended the index below and verified that every link resolved. For the theme edit, the index points to the guide on light and dark mode. For the mobile edit, it points to responsive guidance on `useIsMobile` and preserving desktop behavior, plus the testing guidance for both desktop and mobile.
+
+The resulting `calm-hub-ui/AGENTS.md` ends with this topic index.
+
 ```
 ## Topic guides
 
@@ -73,12 +81,40 @@ Run identifiers below use UTC timestamps. The table covers the five completed pa
 
 | Run | Layout A status | A cost | Layout B status | B cost | Cost difference (A − B) | B cost reduction |
 |---|---|---:|---|---:|---:|---:|
-| [1 · 17:03:37](litm/runs/20261129T170337Z-calm-hub-ui-guide-split-sequential/results.md) | 3/3 passed | $0.1941 | 3/3 passed | $0.1797 | $0.0144 | 7.4% |
-| [2 · 20:28:25](litm/runs/20261129T202825Z-calm-hub-ui-guide-split-sequential/results.md) | 3/3 passed | $0.2116 | 2/3 passed, mobile failed | $0.1765 | $0.0351 | 16.6% |
-| [3 · 20:34:39](litm/runs/20261129T203439Z-calm-hub-ui-guide-split-sequential/results.md) | 3/3 passed | $0.1834 | 3/3 passed | $0.1543 | $0.0291 | 15.8% |
-| [4 · 20:47:24](litm/runs/20261129T204724Z-calm-hub-ui-guide-split-sequential/results.md) | 3/3 passed | $0.2237 | 3/3 passed | $0.1473 | $0.0764 | 34.2% |
-| [5 · 20:53:14](litm/runs/20261129T205314Z-calm-hub-ui-guide-split-sequential/results.md) | 3/3 passed | $0.2295 | 3/3 passed | $0.1709 | $0.0585 | 25.5% |
+| [1 · 17:03:37](token-usage-artifacts/runs/20261129T170337Z-calm-hub-ui-guide-split-sequential/results.md) | 3/3 passed | $0.1941 | 3/3 passed | $0.1797 | $0.0144 | 7.4% |
+| [2 · 20:28:25](token-usage-artifacts/runs/20261129T202825Z-calm-hub-ui-guide-split-sequential/results.md) | 3/3 passed | $0.2116 | 2/3 passed, mobile failed | $0.1765 | $0.0351 | 16.6% |
+| [3 · 20:34:39](token-usage-artifacts/runs/20261129T203439Z-calm-hub-ui-guide-split-sequential/results.md) | 3/3 passed | $0.1834 | 3/3 passed | $0.1543 | $0.0291 | 15.8% |
+| [4 · 20:47:24](token-usage-artifacts/runs/20261129T204724Z-calm-hub-ui-guide-split-sequential/results.md) | 3/3 passed | $0.2237 | 3/3 passed | $0.1473 | $0.0764 | 34.2% |
+| [5 · 20:53:14](token-usage-artifacts/runs/20261129T205314Z-calm-hub-ui-guide-split-sequential/results.md) | 3/3 passed | $0.2295 | 3/3 passed | $0.1709 | $0.0585 | 25.5% |
 | **Total** | **15/15 passed** | **$1.0423** | **14/15 passed** | **$0.8287** | **$0.2135** | **20.5%** |
+
+```mermaid
+---
+config:
+  themeVariables:
+    xyChart:
+      backgroundColor: "#141414"
+      titleColor: "#E5E7EB"
+      xAxisLabelColor: "#E5E7EB"
+      xAxisTickColor: "#E5E7EB"
+      xAxisLineColor: "#E5E7EB"
+      yAxisLabelColor: "#E5E7EB"
+      yAxisTitleColor: "#E5E7EB"
+      yAxisTickColor: "#E5E7EB"
+      yAxisLineColor: "#E5E7EB"
+      plotColorPalette: "#2563EB, #C2410C, #141414"
+---
+xychart-beta
+    title "Estimated total token cost by run and layout"
+    x-axis ["Run 1 A", "Run 1 B", "Run 2 A", "Run 2 B", "Run 3 A", "Run 3 B", "Run 4 A", "Run 4 B", "Run 5 A", "Run 5 B"]
+    y-axis "Estimated cost (USD)" 0 --> 0.25
+    bar [0.1941, 0, 0.2116, 0, 0.1834, 0, 0.2237, 0, 0.2295, 0]
+    bar [0, 0.1797, 0, 0.1765, 0, 0.1543, 0, 0.1473, 0, 0.1709]
+    %% Cover the strip Mermaid draws below the zero tick.
+    bar [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+```
+
+**Blue** represents Layout A. **Orange** represents Layout B.
 
 | Usage across five runs | Layout A | Layout B |
 |---|---:|---:|
@@ -88,7 +124,7 @@ Run identifiers below use UTC timestamps. The table covers the five completed pa
 | Output tokens | 19,798 | 16,005 |
 | Model requests | 95 | 79 |
 
-Layout B's only failed edit was the mobile edit in run 2. Its submitted Vitest suite failed, while the pinned reference suite, lint, and other mobile checks passed. [Submitted test log](litm/runs/20261129T202825Z-calm-hub-ui-guide-split-sequential/B/mobile/submitted-tests.log)
+Layout B's only failed edit was the mobile edit in run 2. Its submitted Vitest suite failed, while the pinned reference suite, lint, and other mobile checks passed. [Submitted test log](token-usage-artifacts/runs/20261129T202825Z-calm-hub-ui-guide-split-sequential/B/mobile/submitted-tests.log)
 
 ## Interpretation
 
