@@ -1,0 +1,30 @@
+{
+  "task": "mobile",
+  "variant": "B",
+  "thread": "01a22753-246f-7d73-b66f-bfb7a0daa713",
+  "rollout": "/Users/jim/.codex/sessions/2026/11/29/rollout-2026-11-29T07-41-30-01a22753-246f-7d73-b66f-bfb7a0daa713.jsonl",
+  "input_tokens": 411286,
+  "cached_input_tokens": 355456,
+  "output_tokens": 2718,
+  "uncached_input_tokens": 55830,
+  "requests": 11,
+  "checks": {
+    "mobile_hook": true,
+    "desktop_preserved": false,
+    "viewport_tests_added": true,
+    "submitted_suite": true,
+    "reference_suite": false,
+    "scope": true
+  },
+  "full_pass": false,
+  "guide_output_evidence": {
+    "calm-hub-ui/AGENTS.md": true,
+    "calm-hub-ui/docs/agent-guides/services.md": false,
+    "calm-hub-ui/docs/agent-guides/diagrams.md": false,
+    "calm-hub-ui/docs/agent-guides/extensions.md": false,
+    "calm-hub-ui/docs/agent-guides/navigation.md": false,
+    "calm-hub-ui/docs/agent-guides/theming.md": false,
+    "calm-hub-ui/docs/agent-guides/responsive.md": true,
+    "calm-hub-ui/docs/agent-guides/testing.md": true
+  }
+}

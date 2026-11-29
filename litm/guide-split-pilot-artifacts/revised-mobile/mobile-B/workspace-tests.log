@@ -1,0 +1,1325 @@
+
+> calm-hub-ui@0.2.0 test
+> vitest run
+
+
+ RUN  v5.0.5 /private/tmp/calm-guide-pilot/revised-mobile/mobile-B/repo/calm-hub-ui
+
+ ❯ src/hub/components/diagram-section/DiagramSection.test.tsx (0 test)
+ ❯ src/hub/Hub.test.tsx (0 test)
+ ❯ src/extensions/blocks/FilteredTable.test.tsx (0 test)
+ ❯ src/extensions/blocks/SourceTable.test.tsx (17 tests | 17 failed) 26ms
+   ❯ a table with a source route (10)
+     × sends the filters to the route, and shows only the reply for the latest filters 10ms
+     × sends the search text when typing stops, and starts again at page 1 1ms
+     × pages through the rows, and keeps the pager while a page loads 1ms
+     × moves from the newest page when a press comes before the page shows the one before it 1ms
+     × drops search text that it did not send yet when Clear filters is pressed 1ms
+     × says the rows could not load, keeps the filters, and tries again 1ms
+     × shows no failure for the next filter after a retry succeeded 1ms
+     × keeps a page above 10000 in memory with its filter and search, and puts page 10000 back in the address 1ms
+     × does not call a route that is not read-only 1ms
+     × does not call an unknown route 1ms
+   ❯ a page request that is too long for CALM Hub (3)
+     × sends a search that fills the request line, and keeps a longer search without sending it 1ms
+     × counts the tile filter, and loads the rows when a tile or Clear filters makes the request fit 1ms
+     × sends the longest search that the page address keeps 1ms
+   ❯ refresh after a confirmed write (4)
+     × keeps each search with its table when the new reply has the tables in another order 1ms
+     × reloads the slot and its table in place, with the same filters 1ms
+     × does not reload after a failed write 1ms
+     × keeps the earlier data and the filters when a refresh fails, and tries again 1ms
+ ❯ src/extensions/chat/ChatPage.test.tsx (34 tests | 34 failed) 47ms
+   ❯ ChatPage (34)
+     × asks the assistant on home search submission, never on focus or typing 12ms
+     × asks the assistant on navbar search submission, never on focus or typing 2ms
+     × asks the assistant on explorer search submission, never on focus or typing 1ms
+     × names the recipient before an immediate navbar submission, without waiting for catalogue results 2ms
+     × dismisses the navbar notice on Escape until the query changes 2ms
+     × dismisses the navbar notice on outside click until the query changes 1ms
+     × expands a long answer without requesting again or losing the draft, then follows up in the same conversation 1ms
+     × keeps short answers whole and keeps search usable while the assistant fails, stops or retries 1ms
+     × starts fresh on another search and same-query resubmission, ignoring the old stream 1ms
+     × preserves a chat draft and any sent conversation on history navigation (sent: false) 2ms
+     × preserves a chat draft and any sent conversation on history navigation (sent: true) 1ms
+     × does not ask again on Back or Forward between searches, but allows an explicit fresh answer 1ms
+     × requires explicit submission before sending a search to a changed provider 1ms
+     × returns from a search citation with the answer and draft intact, without resending 1ms
+     × keeps search without a chat action when no provider is chosen 1ms
+     × names the provider that gets the messages and sends the question to its chat endpoint 1ms
+     × shows a streamed reply while it arrives, then its citations as Hub links 1ms
+     × leaves out a citation that Hub cannot open 1ms
+     × stops a reply, keeps the part that came, and retries with the same message id and one question 1ms
+     × stops a reply at once while sign-in is pending, sends nothing for it, and keeps the retry in control 1ms
+     × announces when a reply starts, completes or stops, but not its text 1ms
+     × shows an error event, a refusal and an interrupted stream as failures that can be retried 1ms
+     × opens the sign-in prompt when the Hub session ended 1ms
+     × sends earlier questions and finished replies with the next question, but not a failed reply 1ms
+     × shares the offered architecture only when the user chooses to, and asks again for a new one 1ms
+     × keeps the conversation while the user opens a cited architecture and goes back 1ms
+     × opens a cited architecture and returns to the conversation through its Back link 1ms
+     × opens a cited extension screen and returns to the conversation through its Back link 1ms
+     × starts a new conversation with a new id and stops a reply in progress 1ms
+     × after a change to another provider, stops the old reply and shares no resource until the user chooses again 1ms
+     × after a change to no provider, then the same provider again, stops the old reply and shares no resource until the user chooses again 1ms
+     × ends a request at its error event, so a late event of that request cannot change the retry 1ms
+     × ends a request at its done event, so a late event of that request cannot change the next reply 1ms
+     × says so when the operator chose no chat provider 1ms
+ ❯ src/components/navbar/GlobalSearchBar.test.tsx (20 tests | 20 failed) 27ms
+   ❯ GlobalSearchBar (20)
+     × renders search input 10ms
+     × debounces API calls 1ms
+     × displays grouped results 1ms
+     × renders a namespace chip on each result row 1ms
+     × disambiguates duplicate names via the namespace chip 1ms
+     × shows no results message when search returns empty 1ms
+     × navigates with keyboard ArrowDown and Enter 1ms
+     × points the combobox at the listbox and at the highlighted option 1ms
+     × drops the active descendant when the dropdown closes 1ms
+     × groups options under their result type 1ms
+     × navigates to the results page when Enter is pressed with no result highlighted 1ms
+     × does not fire a stray search after submitting (pending debounce is cancelled) 1ms
+     × does not reopen the dropdown with stale results after the query is cleared 1ms
+     × deep-links (does not go to the results page) when a highlighted result is chosen with Enter 1ms
+     × closes dropdown on Escape 1ms
+     × clears search on clear button click 1ms
+     × handles API errors gracefully 1ms
+     × adds no return point for the resource on show at 1.10.0, and adds one for another resource 1ms
+     × adds no return point for the resource on show at 1.0.0, and adds one for another resource 0ms
+     × does not search when input is empty 1ms
+ ❯ src/components/navbar/Navbar.test.tsx (36 tests | 36 failed) 78ms
+   ❯ Navbar menu button (6)
+     × always renders the hamburger menu button 17ms
+     × opens the destinations overlay when the menu button is clicked 2ms
+     × shows the Home link in the open menu 2ms
+     × closes the overlay with its close button and gives the focus back to the menu button 2ms
+     × opens as a modal dialog that takes the focus, keeps Tab inside it and closes on Escape 3ms
+     × closes on a click on the backdrop, but not on a click inside the menu 2ms
+   ❯ Navbar Admin link visibility (5)
+     × shows the Admin link in the open menu for a global admin 2ms
+     × shows the Admin link in the open menu for a namespace-scoped admin 2ms
+     × hides the Admin link in the open menu for a read-only user 2ms
+     × hides the Admin link in the open menu while access is loading 2ms
+     × hides the Admin link in the open menu when user has no grants 2ms
+   ❯ Navbar theme (5)
+     × renders the theme toggle 2ms
+     × shows the two-tone lockup on light 2ms
+     × swaps to the white lockup on dark, which the navy one would not survive 2ms
+     × uses a navbar lockup — never the full one with the tagline — in either theme 1ms
+     × swaps the logo when the toggle is pressed, keeping it in step with the theme 1ms
+   ❯ Navbar UI config (3)
+     × shows no environment pill or menu info when nothing is configured 1ms
+     × shows the environment pill in the header without opening the menu 2ms
+     × shows the identity and items in the open menu 1ms
+   ❯ Navbar layout (3)
+     × keeps the logo in the layout flow, so page actions cannot cover it 1ms
+     × stops the side groups shrinking under their content 1ms
+     × uses a three-column grid from lg so a wide side moves the logo instead of covering it 1ms
+   ❯ Navbar branding (8)
+     × shows the organisation lockup instead of the CALM logo, named for the home link 2ms
+     × uses the dark logo on dark, without a plate 2ms
+     × shows a light-only logo on a light plate on dark, because the logo may be dark 1ms
+     × keeps the names when the logo request fails 1ms
+     × keeps the names when the browser refuses a loaded logo 2ms
+     × waits for a logo without names, and shows the CALM logo if the browser refuses it 1ms
+     × shows the CALM logo when a logo without names fails to load 2ms
+     × keeps the logo space empty while the config loads, so a branded Hub does not show CALM first 1ms
+   ❯ Navbar navigation settings (6)
+     × has no menu button or drawer in the sidebar layout on a wide screen 1ms
+     × keeps the drawer in the sidebar layout on a narrow screen 1ms
+     × heads the extension screens correctly when both built-in sections show 2ms
+     × heads the extension screens correctly when only control domains show 1ms
+     × heads the extension screens correctly when both built-in sections are hidden 1ms
+     × heads the extension screens correctly when the operator names the group 4ms
+ ❯ src/hub/components/explore-rail/ExploreRail.test.tsx (38 tests | 22 failed) 613ms
+   ❯ ExploreRail (13)
+     × renders the Explore header and the two section labels 8ms
+     × renders namespace rows with totals and domain rows with control counts 1ms
+     × client-filters namespace rows by the filter input 1ms
+     × tells a filter matching nothing apart from a genuinely empty namespace list 1ms
+     × says nothing was fetched, not that the filter missed, when the namespace list is empty 1ms
+     × marks the namespace row matching the URL as active 1ms
+     × marks the domain row matching the URL as active 0ms
+     × invokes onCollapse when the collapse button is clicked 1ms
+     × shows a spinner in both sections while both are loading 0ms
+     × resolves the namespaces section independently of a still-loading domains section 0ms
+     × resolves the domains section independently of a still-loading namespaces section 0ms
+     × shows items instead of spinners once both sections finish loading 0ms
+     × shows a distinct message when a counts fetch fails, rather than an ambiguous empty state 0ms
+   ❯ ExploreRail — namespace hierarchy (6)
+     × adds each namespace description to its row tooltip 0ms
+     × collapsing finos hides its children, shows the +8 ghost count, and leaves traderx visible 0ms
+     × filtering "tra" surfaces both finos.traderx and traderx with full names and highlights 0ms
+     × a filter surfaces a match under an explicitly collapsed ancestor, and clearing it restores the collapse 0ms
+     × deep-linking to /namespace/finos.calm shows the active row even with finos collapsed in storage 0ms
+     × renders no chevron and no nested badge on CONTROL DOMAINS rows 0ms
+   ❯ ExploreRail edit scope (15)
+     × hides the filter button when there is no access provider 1ms
+   ❯ ExploreRail text filter on control domains (2)
+     × filters control domains as well as namespaces 0ms
+     × says so when no control domain matches the filter 0ms
+ ❯ src/hub/components/document-detail-section/DocumentDetailSection.test.tsx (0 test)
+ ❯ src/extensions/lens/DiagramLensView.test.tsx (18 tests | 18 failed) 30ms
+   ❯ DiagramLensView (18)
+     × draws the graph, its controls and its notes, and sends only the declared parameters 11ms
+     × shows the value that the reply was drawn with when the URL names none 2ms
+     × selects the CALM element of a node, and follows its link to other parameters in the same change 1ms
+     × opens the exact version and node that a Hub link of a node names 1ms
+     × keeps the way back when a node links to the same version, and adds this page for another version 1ms
+     × marks a selection with no new request when the route does not take it 1ms
+     × names the fault of a reply that is not valid 1ms
+     × shows the title and detail of a problem reply 1ms
+     ❯ decorators (10)
+       × draws each view as a badge on the lens element that names the CALM element, and says what it does not draw 1ms
+       × opens the badge details without selecting the node, and the legend turns a view off 1ms
+       × draws no decorator on an element without calm ids 1ms
+       × shows the current result in open details, and closes them when the badge goes 1ms
+       × closes the badge details on the zoom in button, and gives focus back to the badge 1ms
+       × closes the badge details on a wheel zoom, and gives focus back to the badge 1ms
+       × closes the badge details on a drag-pan of the diagram 1ms
+       × says that a decorator is not shown, not that it is outside the view, when the element that draws it cannot name it 1ms
+       × keeps a legend row for a view whose decorated elements are all outside the view, so it can be turned on again 2ms
+       × wraps many badges to the node width, inside the view box of the diagram 2ms
+ ❯ src/hub/components/section-header/SectionHeader.test.tsx (18 tests | 1 failed) 352ms
+   ❯ SectionHeader (18)
+     × encodes namespace and type segments containing reserved URL characters 11ms
+ ❯ src/hub/components/search-results/ProviderResults.test.tsx (12 tests | 12 failed) 22ms
+   ❯ SearchResultsPage with extension search providers (12)
+     × shows each provider in its own group, so one failure keeps the catalogue and the other providers 10ms
+     × says so for a provider with no results, and when its search failed for another reason 1ms
+     × keeps the provider results when the catalogue search fails 1ms
+     × drops a reply for an earlier query, and cancels its request 1ms
+     × tries a failed provider again without searching the others again 1ms
+     × loads the next page with the cursor, skips a repeated id, and keeps the results when a page fails 1ms
+     × stops offering more results at 50 1ms
+     × opens an external link in a new tab and shows a result with no link as text 1ms
+     × returns to the same query from a provider result and from a catalogue result 1ms
+     × shows the logo of a provider beside its visible name, in the heading and on each result 1ms
+     × shows no provider group without a query, and only the catalogue when no extension has a provider 1ms
+     × counts only the catalogue in the header when there are providers 1ms
+ ❯ src/hub/components/explore-rail/CollapsedRail.test.tsx (22 tests | 22 failed) 20ms
+   ❯ CollapsedRail (22)
+     × shows one initial per root namespace, in tree order 8ms
+     × calls onExpand from the expand-sidebar button 1ms
+     × accents the root initial whose subtree contains the active namespace 1ms
+     × opens the fly-out for a root on hover 1ms
+     × opens the fly-out for a root on focus 1ms
+     × closes the fly-out on Escape and returns focus to the trigger 1ms
+     × keeps the fly-out open when the pointer leaves but focus is still inside 1ms
+     × opens the fly-out when the trigger is activated by keyboard or click 0ms
+     × reopens after Escape, because Escape refocuses the trigger it just dismissed 0ms
+     × carries the gap to the panel as padding on a descendant, not a margin on the panel 1ms
+     × does not mark a group-only fly-out row as the active page 0ms
+     × closes the fly-out when a namespace is chosen, so it does not hang over the new page 0ms
+     × stays open when a part that cannot take focus is clicked under the pointer 0ms
+     × still closes when focus leaves and the pointer is already away 0ms
+     × caps the fly-out height so a deep subtree can scroll 0ms
+     × follows its trigger when the rail scrolls under an open fly-out 0ms
+     × re-measures when the window is resized under an open fly-out 0ms
+     × stops listening once the fly-out closes 1ms
+     × scrolls the root initials, so a window too short for them all still reaches every one 0ms
+     × positions the fly-out against the viewport, so the scrolling rail cannot clip it 0ms
+     × takes the upward anchor when the trigger is near the foot of the window 0ms
+     × renders a group-only root row inside the fly-out without a link 0ms
+ ❯ src/hub/hooks/useResourceFromRoute.test.tsx (19 tests | 19 failed) 18ms
+   ❯ useResourceFromRoute (10)
+     × does nothing on a non-detail route 8ms
+     × loads a numeric architecture resource via loadResource 1ms
+     × loads a slug resource via loadResourceForId 1ms
+     × loads an interface via onInterfaceLoad when the id matches 1ms
+     × loads an interface via onInterfaceLoad when the slug matches 1ms
+     × loads a control via onControlLoad when the id matches 1ms
+     × reports a load error when no control matches the routed id 0ms
+     × prefers an id match over a name match 0ms
+     × reports a load error when the controls fetch fails 0ms
+     × loads a control by name slug (search deep-link) and passes the title 0ms
+   ❯ useResourceFromRoute — reloads (2)
+     × does not load the resource again when only the query changes 0ms
+     × loads the resource again on a navigation to the same path 0ms
+   ❯ useResourceFromRoute — load failures (2)
+     × reports a failed slug load through onLoadError 0ms
+     × reports a failed numeric-id load through onLoadError 0ms
+   ❯ useResourceFromRoute — stale results after navigation (5)
+     × drops a late numeric-id success that resolves after cleanup 0ms
+     × drops a late slug success that resolves after cleanup 0ms
+     × drops a late interface success that resolves after cleanup 0ms
+     × drops a late control not-found that resolves after cleanup 0ms
+     × drops a late control success that resolves after cleanup 0ms
+ ❯ src/hub/components/intro-screen/ExtensionCard.test.tsx (19 tests | 1 failed) 280ms
+   ❯ IntroBrowse extensions (6)
+     × opens the screen of each card link 1ms
+ ❯ src/admin/panels/EntitlementsPanel.test.tsx (21 tests | 21 failed) 23ms
+   ❯ EntitlementsPanel (21)
+     ❯ loading state (2)
+       × shows a loading spinner while access state is loading 9ms
+       × hides the spinner after access state loads 1ms
+     ❯ no admin access (1)
+       × shows "no access" message when user has no admin namespaces 1ms
+     ❯ namespace dropdown (4)
+       × shows adminnable namespaces as dropdown options 1ms
+       × only shows namespaces the user can admin 1ms
+       × shows all namespaces when user is global admin 1ms
+       × renders the panel for the selected namespace 1ms
+     ❯ global admin sections (5)
+       × shows Domain Access section for global admins 1ms
+       × does not show Domain Access section for namespace-scoped admins 1ms
+       × shows Global Admin Access section for global admins 1ms
+       × does not show Global Admin Access section for namespace-scoped admins 1ms
+       × loads GLOBAL namespace grants in the Global Admin Access panel 0ms
+     ❯ domain dropdown (3)
+       × shows all domains as dropdown options when global admin 1ms
+       × renders the panel for the selected domain 0ms
+       × shows "no domains found" when there are no domains 0ms
+     ❯ error states (2)
+       × shows an error when namespace fetch fails 0ms
+       × shows an error when access state has an error 0ms
+     ❯ panel heading (1)
+       × renders the Access Management heading 0ms
+     ❯ URL search param persistence (3)
+       × pre-selects the namespace from the URL and shows its grants panel 1ms
+       × pre-selects the domain from the URL and shows its grants panel 0ms
+       × updates the URL when the namespace selection changes 0ms
+ ❯ src/hub/components/namespace-page/NamespacePage.test.tsx (17 tests | 17 failed) 21ms
+   ❯ NamespacePage (17)
+     × renders the breadcrumb and header total from counts 9ms
+     × renders the namespace description under the heading 1ms
+     × renders no description line when the namespace has none 1ms
+     × renders all six type tabs with their counts (zero-count tabs included) 1ms
+     × renders exactly the six browse tabs and no Controls tab 1ms
+     × defaults the active tab to the first type with items 1ms
+     × honours the ?type= query param as the active tab 1ms
+     × falls back to the default when ?type= is invalid 1ms
+     × switches the active type when a tab is clicked 1ms
+     × shows an empty state for a zero-item active type 1ms
+     × uses the acronym-aware plural for the ADRs empty state 1ms
+     × navigates to the item detail route when a card is clicked 0ms
+     × wires the tabpanel to the active tab (aria-controls / aria-labelledby) 1ms
+     × defaults to the first non-empty type when architectures is zero 0ms
+     ❯ while counts are loading (counts undefined) (3)
+       × renders all tabs resting (not dimmed) and shows a spinner, not a grid 0ms
+       × holds Architectures active without jumping while loading 0ms
+       × omits the header artefact count rather than flashing "0 artefacts" 0ms
+ ❯ src/components/navbar/ExplorerSearch.test.tsx (13 tests | 13 failed) 22ms
+   ❯ ExplorerSearch (13)
+     × renders search input 12ms
+     × debounces API calls 1ms
+     × displays grouped results inline 1ms
+     × notifies the parent when a search becomes active and inactive 1ms
+     × shows no results message when search returns empty 1ms
+     × navigates with keyboard ArrowDown and Enter 1ms
+     × points the combobox at the listbox and at the highlighted option 1ms
+     × drops the active descendant when the results close 1ms
+     × groups options under their result type 1ms
+     × clears results on Escape 1ms
+     × clears search on clear button click 1ms
+     × handles API errors gracefully 1ms
+     × does not search when input is empty 1ms
+ ❯ src/navigation/roundTrip.test.tsx (10 tests | 10 failed) 17ms
+   × goes from a filtered list to the exact architecture and node, and back to the same list state 9ms
+   × opens the other namespace for the same id 1ms
+   × goes from an architecture to its extension screen with its context, and back to the architecture 1ms
+   × keeps the way back, and adds none, when a link changes only the view of the same page 1ms
+   × opens the exact version that a Hub link or a return link names 1ms
+   × keeps the way back from a page with a long title, and shortens the title 1ms
+   × explains an incomplete context and does not call the screen 1ms
+   × explains a disabled extension, with the way back 1ms
+   × does not load the screen again when only table state changes 1ms
+   × keeps the longest valid screen state, percent-encoded, through the round trip 1ms
+ ❯ src/components/navbar/ExtensionMenuGroup.test.tsx (11 tests | 10 failed) 179ms
+   ❯ ExtensionMenuGroup (11)
+     × groups the screens of each extension under its name, in registry order, after the existing items 8ms
+     × opens the screen of its own extension when two extensions have a screen with the same title 1ms
+     × labels the group of an extension with the id "heading" by its name, not by the heading 1ms
+     × shows long screen titles in full, so that titles that differ only at the end stay distinct 1ms
+     × labels the groups by extension name when there is no heading 1ms
+     × wraps a long extension name to two lines, with the full name as a title 1ms
+     × closes the menu on navigation 1ms
+     × adds the chat link to the group of the selected chat provider only, also when it has no screen 0ms
+     × adds no chat link when the selected chat entry is not in the registry 0ms
+     × renders nothing without a screen 0ms
+ ❯ src/components/navigation/StartPageRedirect.test.tsx (16 tests | 7 failed) 20ms
+   ❯ StartPageRedirect (7)
+     × opens the start page when Hub opens on / 9ms
+     × shows nothing until the registry says whether the screen exists, then falls back once 1ms
+     × shows the overview on a later visit to /, such as the Home link 1ms
+     × renders a deep link at once, before the config loads 1ms
+     × waits for the config before it shows the overview 3ms
+     ❯ when a request does not settle (2)
+       × shows the overview after the wait for the config, and a late start page does not move the user 2ms
+       × shows the overview after the wait for the registry, and a late registry does not move the user 1ms
+ ❯ src/admin/AdminPage.test.tsx (15 tests | 15 failed) 16ms
+   ❯ AdminPage (layout) (5)
+     × renders all three sidebar navigation links for a global admin 8ms
+     × renders sidebar for a namespace-scoped admin 1ms
+     × renders the active panel via Outlet 1ms
+     × renders the entitlements panel when at that sub-route 1ms
+     × renders the domains panel when at that sub-route 1ms
+   ❯ AdminPage (active-state consistency, problem #8) (3)
+     × uses the redesign blue (not navy/neutral) on the active desktop sidebar link 1ms
+     × does not apply the active blue to a resting desktop sidebar link 0ms
+     × uses the redesign blue on the active mobile tab 0ms
+   ❯ AdminPage (access gate) (3)
+     × shows a loading spinner while access is being checked 0ms
+     × shows access denied for a user with no admin grants 0ms
+     × shows access denied for a user with no grants at all 0ms
+   ❯ AdminPage (mobile layout) (4)
+     × shows a tab bar on mobile for an admin user 0ms
+     × hides the Domains tab for a namespace-scoped admin 0ms
+     × hides the desktop sidebar on mobile 0ms
+     × does not show the tab bar on desktop 0ms
+ ❯ src/extensions/ExtensionScreenPage.test.tsx (14 tests | 14 failed) 18ms
+   × loads a screen from route parameters 8ms
+   × names the extension, with its logo, above the screen heading 1ms
+   × says so for an unknown screen 1ms
+   × shows a loading state, not "unavailable", until the registry loads 2ms
+   × says so when the registry fails to load 1ms
+   × asks the user to sign in when the registry gives 401 1ms
+   × has an h1 while the registry loads 1ms
+   × has an h1 after the registry fails to load 1ms
+   × keeps the screen h1 while the screen loads and after its request fails 0ms
+   × keeps the screen h1 when the reply cannot be shown 1ms
+   × keeps the contribution title as the h1 when the reply has its own title, and shows that title under it 0ms
+   × names the region that holds the h1 when the registry fails to load 1ms
+   × names the region that holds the h1 when the screen is unknown 0ms
+   × keeps the h1 in the named region when the reply cannot be shown 0ms
+ ❯ src/hub/components/intro-screen/IntroScreen.test.tsx (9 tests | 9 failed) 33ms
+   ❯ IntroScreen (4)
+     × renders the large horizontal logo, the search bar and the browse grid 15ms
+     × shows the white logo on the dark theme 2ms
+     × swaps the logo when the corner theme toggle is pressed 2ms
+     × renders at a mobile viewport (responsive, no layout branch) 2ms
+   ❯ IntroScreen environment pill (2)
+     × shows no pill when no environment is configured 2ms
+     × shows the pill when an environment is configured 2ms
+   ❯ IntroScreen personal namespace (2)
+     × shows no card when no personal namespace control is given 3ms
+     × shows the card between the search bar and the browse grid 2ms
+   ❯ IntroScreen extensions (1)
+     × shows extension cards in the centred column, and no landing card body or action below the page 2ms
+ ❯ src/components/navigation/AppLayout.test.tsx (8 tests | 8 failed) 33ms
+   ❯ AppLayout (5)
+     × shows the menu beside the page in the sidebar layout on a wide screen 15ms
+     × collapses by keyboard, retains focus, and remembers the choice after another page mounts 3ms
+     × still toggles when storage is unavailable 2ms
+     × keeps the menu in the drawer in the sidebar layout when mobile is true 2ms
+     × keeps the menu in the drawer in the menu layout when mobile is false 3ms
+   ❯ AppLayout with the default storage (3)
+     × renders the sidebar on a wide screen, and its theme and menu controls work, when reading localStorage throws 2ms
+     × renders the menu on a narrow screen, and its theme and menu controls work, when reading localStorage throws 2ms
+     × keeps the menu and theme choices in localStorage when the browser allows it 2ms
+ ❯ src/hub/components/intro-screen/IntroSearchBar.test.tsx (7 tests | 7 failed) 17ms
+   ❯ IntroSearchBar (7)
+     × navigates to the results page when the query is submitted with Enter 11ms
+     × navigates to the results page when the Search button is clicked 1ms
+     × does not submit an empty/whitespace query 1ms
+     × deep-links to a selected dropdown result instead of the results page 1ms
+     × points the combobox at the listbox and at the highlighted option 1ms
+     × drops the active descendant when the dropdown closes 1ms
+     × groups options under their result type 1ms
+ ❯ src/App.test.tsx (4 tests | 4 failed) 22ms
+   ❯ App start page (4)
+     × opens the start page at once when the config names one 14ms
+     × keeps a deep link, and shows the overview on a Home visit 2ms
+     × stays on the overview after a late config, also when Back returns to it from another page 3ms
+     × stays on the overview after a late registry, also when Back returns to it from another page 2ms
+ ❯ src/hub/components/flow-sequence-diagram/flow-sequence-helper.test.ts (0 test)
+ ❯ src/hub/components/flow-sequence-diagram/FlowCommentary.test.tsx (0 test)
+ ❯ src/hub/components/search-results/SearchResultsPage.test.tsx (7 tests | 7 failed) 15ms
+   ❯ SearchResultsPage (7)
+     × prompts for a term when there is no query 9ms
+     × shows a loading state while the search is in flight 1ms
+     × renders grouped results with a count and the query echoed 1ms
+     × deep-links into the resource when a result is clicked 1ms
+     × shows an empty state when nothing matches 1ms
+     × shows an error state when the search fails 1ms
+     × shows only the results for the current query when an earlier search settles late 1ms
+ ❯ src/hub/hooks/useResourceNavigationKey.test.tsx (8 tests | 4 failed) 17ms
+   ❯ useResourceNavigationKey (8)
+     × keeps the key when only the query changes 9ms
+     × changes the key when only the query changes after the load failed 2ms
+     × changes the key when the path changes 1ms
+     × changes the key on a navigation to the same path and query 1ms
+ ❯ src/hub/components/domain-page/DomainPage.test.tsx (7 tests | 1 failed) 119ms
+   ❯ DomainPage (7)
+     × encodes the domain in the control deep link 8ms
+ ❯ src/extensions/chat/ChatEntryLink.test.tsx (5 tests | 4 failed) 14ms
+   ❯ ChatEntryLink (4)
+     × is labelled with the title of the chat entry, with no prefix 9ms
+     × keeps the title as the accessible name when it shows only the icon 1ms
+     × shows nothing when the operator chose no chat 1ms
+     × offers the resource of the page and the node that the URL names 1ms
+ ❯ src/hub/routes.test.ts (2 tests | 1 failed) 5ms
+   ❯ resourcePath (2)
+     × gives a path that the resource route matches 2ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/hub/Hub.test.tsx [ src/hub/Hub.test.tsx ]
+Error: Failed to resolve import "@finos/calm-models/model" from "src/hub/components/document-detail-section/DocumentDetailSection.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /private/tmp/calm-guide-pilot/revised-mobile/mobile-B/repo/calm-hub-ui/src/hub/components/document-detail-section/DocumentDetailSection.tsx:5:25
+  3  |  import { IoGridOutline, IoGitNetworkOutline, IoPlayOutline, IoCodeOutline, IoCubeOutline } from "react-icons/io5";
+  4  |  import Markdown from "react-markdown";
+  5  |  import { CalmCore } from "@finos/calm-models/model";
+     |                            ^
+  6  |  import { isSlug } from "../../../model/calm.js";
+  7  |  import { CalmService } from "../../../service/calm-service.js";
+ ❯ TransformPluginContext._formatLog ../../../../deps/node_modules/vite/dist/node/chunks/node.js:8766:39
+ ❯ TransformPluginContext.error ../../../../deps/node_modules/vite/dist/node/chunks/node.js:8763:14
+ ❯ normalizeUrl ../../../../deps/node_modules/vite/dist/node/chunks/node.js:26632:18
+ ❯ ../../../../deps/node_modules/vite/dist/node/chunks/node.js:26702:30
+ ❯ TransformPluginContext.transform ../../../../deps/node_modules/vite/dist/node/chunks/node.js:26668:4
+ ❯ EnvironmentPluginContainer.transform ../../../../deps/node_modules/vite/dist/node/chunks/node.js:8545:14
+ ❯ loadAndTransform ../../../../deps/node_modules/vite/dist/node/chunks/node.js:20184:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/360]⎯
+
+ FAIL  src/extensions/blocks/FilteredTable.test.tsx [ src/extensions/blocks/FilteredTable.test.tsx ]
+TypeError: Cannot read properties of undefined (reading 'Push')
+ ❯ src/extensions/blocks/FilteredTable.test.tsx:397:29
+    395|     });
+    396|
+    397|     it.each([NavigationType.Push, NavigationType.Pop])(
+       |                             ^
+    398|         'shows the filters of a %s navigation, though its query is tha…
+    399|         async (type) => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/360]⎯
+
+ FAIL  src/hub/components/diagram-section/DiagramSection.test.tsx [ src/hub/components/diagram-section/DiagramSection.test.tsx ]
+Error: Failed to resolve import "@finos/calm-models/diff" from "src/hub/components/diagram-section/DiagramSection.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /private/tmp/calm-guide-pilot/revised-mobile/mobile-B/repo/calm-hub-ui/src/hub/components/diagram-section/DiagramSection.tsx:14:86
+  11 |  import { NodeSearchProvider } from "../../../visualizer/components/reactflow/node-search-context.js";
+  12 |  import { CompareView } from "./compare/CompareView.js";
+  13 |  import { diffArchitectures, diffPatterns } from "@finos/calm-models/diff";
+     |                                                   ^
+  14 |  import { TimelineBar } from "./timeline/TimelineBar.js";
+  15 |  import { MobileTimeline } from "./timeline/MobileTimeline.js";
+ ❯ TransformPluginContext._formatLog ../../../../deps/node_modules/vite/dist/node/chunks/node.js:8766:39
+ ❯ TransformPluginContext.error ../../../../deps/node_modules/vite/dist/node/chunks/node.js:8763:14
+ ❯ normalizeUrl ../../../../deps/node_modules/vite/dist/node/chunks/node.js:26632:18
+ ❯ ../../../../deps/node_modules/vite/dist/node/chunks/node.js:26702:30
+ ❯ TransformPluginContext.transform ../../../../deps/node_modules/vite/dist/node/chunks/node.js:26668:4
+ ❯ EnvironmentPluginContainer.transform ../../../../deps/node_modules/vite/dist/node/chunks/node.js:8545:14
+ ❯ loadAndTransform ../../../../deps/node_modules/vite/dist/node/chunks/node.js:20184:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/360]⎯
+
+ FAIL  src/hub/components/document-detail-section/DocumentDetailSection.test.tsx [ src/hub/components/document-detail-section/DocumentDetailSection.test.tsx ]
+Error: Failed to resolve import "@finos/calm-models/model" from "src/hub/components/document-detail-section/DocumentDetailSection.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /private/tmp/calm-guide-pilot/revised-mobile/mobile-B/repo/calm-hub-ui/src/hub/components/document-detail-section/DocumentDetailSection.tsx:5:25
+  3  |  import { IoGridOutline, IoGitNetworkOutline, IoPlayOutline, IoCodeOutline, IoCubeOutline } from "react-icons/io5";
+  4  |  import Markdown from "react-markdown";
+  5  |  import { CalmCore } from "@finos/calm-models/model";
+     |                            ^
+  6  |  import { isSlug } from "../../../model/calm.js";
+  7  |  import { CalmService } from "../../../service/calm-service.js";
+ ❯ TransformPluginContext._formatLog ../../../../deps/node_modules/vite/dist/node/chunks/node.js:8766:39
+ ❯ TransformPluginContext.error ../../../../deps/node_modules/vite/dist/node/chunks/node.js:8763:14
+ ❯ normalizeUrl ../../../../deps/node_modules/vite/dist/node/chunks/node.js:26632:18
+ ❯ ../../../../deps/node_modules/vite/dist/node/chunks/node.js:26702:30
+ ❯ TransformPluginContext.transform ../../../../deps/node_modules/vite/dist/node/chunks/node.js:26668:4
+ ❯ EnvironmentPluginContainer.transform ../../../../deps/node_modules/vite/dist/node/chunks/node.js:8545:14
+ ❯ loadAndTransform ../../../../deps/node_modules/vite/dist/node/chunks/node.js:20184:26
+ ❯ fetchModule ../../../../deps/node_modules/vite/dist/node/chunks/node.js:36165:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/360]⎯
+
+ FAIL  src/hub/components/flow-sequence-diagram/FlowCommentary.test.tsx [ src/hub/components/flow-sequence-diagram/FlowCommentary.test.tsx ]
+Error: Failed to resolve import "@finos/calm-models/model" from "src/hub/components/flow-sequence-diagram/FlowCommentary.test.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /private/tmp/calm-guide-pilot/revised-mobile/mobile-B/repo/calm-hub-ui/src/hub/components/flow-sequence-diagram/FlowCommentary.test.tsx:7:25
+  5  |  import { render, screen, fireEvent } from "@testing-library/react";
+  6  |  import { FlowCommentary } from "./FlowCommentary.js";
+  7  |  import { CalmCore } from "@finos/calm-models/model";
+     |                            ^
+  8  |  var _jsxFileName = "/private/tmp/calm-guide-pilot/revised-mobile/mobile-B/repo/calm-hub-ui/src/hub/components/flow-se...
+  9  |  import { jsxDEV as _jsxDEV } from "react/jsx-dev-runtime";
+ ❯ TransformPluginContext._formatLog ../../../../deps/node_modules/vite/dist/node/chunks/node.js:8766:39
+ ❯ TransformPluginContext.error ../../../../deps/node_modules/vite/dist/node/chunks/node.js:8763:14
+ ❯ normalizeUrl ../../../../deps/node_modules/vite/dist/node/chunks/node.js:26632:18
+ ❯ ../../../../deps/node_modules/vite/dist/node/chunks/node.js:26702:30
+ ❯ TransformPluginContext.transform ../../../../deps/node_modules/vite/dist/node/chunks/node.js:26668:4
+ ❯ EnvironmentPluginContainer.transform ../../../../deps/node_modules/vite/dist/node/chunks/node.js:8545:14
+ ❯ loadAndTransform ../../../../deps/node_modules/vite/dist/node/chunks/node.js:20184:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/360]⎯
+
+ FAIL  src/hub/components/flow-sequence-diagram/flow-sequence-helper.test.ts [ src/hub/components/flow-sequence-diagram/flow-sequence-helper.test.ts ]
+Error: Failed to resolve import "@finos/calm-models/model" from "src/hub/components/flow-sequence-diagram/flow-sequence-helper.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /private/tmp/calm-guide-pilot/revised-mobile/mobile-B/repo/calm-hub-ui/src/hub/components/flow-sequence-diagram/flow-sequence-helper.test.ts:3:45
+  1  |  import { describe, it, expect, beforeEach } from "vitest";
+  2  |  import { FlowSequenceHelper, orientEndpoints } from "./flow-sequence-helper.js";
+  3  |  import { CalmCore, CalmFlowTransition } from "@finos/calm-models/model";
+     |                                                ^
+  4  |  describe("FlowSequenceHelper", () => {
+  5  |  	let helper;
+ ❯ TransformPluginContext._formatLog ../../../../deps/node_modules/vite/dist/node/chunks/node.js:8766:39
+ ❯ TransformPluginContext.error ../../../../deps/node_modules/vite/dist/node/chunks/node.js:8763:14
+ ❯ normalizeUrl ../../../../deps/node_modules/vite/dist/node/chunks/node.js:26632:18
+ ❯ ../../../../deps/node_modules/vite/dist/node/chunks/node.js:26702:30
+ ❯ TransformPluginContext.transform ../../../../deps/node_modules/vite/dist/node/chunks/node.js:26668:4
+ ❯ EnvironmentPluginContainer.transform ../../../../deps/node_modules/vite/dist/node/chunks/node.js:8545:14
+ ❯ loadAndTransform ../../../../deps/node_modules/vite/dist/node/chunks/node.js:20184:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/360]⎯
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 354 ⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/App.test.tsx > App start page > opens the start page at once when the config names one
+ FAIL  src/App.test.tsx > App start page > keeps a deep link, and shows the overview on a Home visit
+ FAIL  src/App.test.tsx > App start page > stays on the overview after a late config, also when Back returns to it from another page
+ FAIL  src/App.test.tsx > App start page > stays on the overview after a late registry, also when Back returns to it from another page
+ FAIL  src/components/navigation/StartPageRedirect.test.tsx > StartPageRedirect > opens the start page when Hub opens on /
+ FAIL  src/components/navigation/StartPageRedirect.test.tsx > StartPageRedirect > shows nothing until the registry says whether the screen exists, then falls back once
+ FAIL  src/components/navigation/StartPageRedirect.test.tsx > StartPageRedirect > shows the overview on a later visit to /, such as the Home link
+ FAIL  src/components/navigation/StartPageRedirect.test.tsx > StartPageRedirect > renders a deep link at once, before the config loads
+ FAIL  src/components/navigation/StartPageRedirect.test.tsx > StartPageRedirect > waits for the config before it shows the overview
+ FAIL  src/components/navigation/StartPageRedirect.test.tsx > StartPageRedirect > when a request does not settle > shows the overview after the wait for the config, and a late start page does not move the user
+ FAIL  src/components/navigation/StartPageRedirect.test.tsx > StartPageRedirect > when a request does not settle > shows the overview after the wait for the registry, and a late registry does not move the user
+TypeError: useNavigate is not a function
+ ❯ StartPageRedirect src/components/navigation/StartPageRedirect.tsx:23:22
+     21| export function StartPageRedirect({ children }: StartPageRedirectProps…
+     22|     const location = useLocation();
+     23|     const navigate = useNavigate();
+       |                      ^
+     24|     const { startPage } = useNavigationSettings();
+     25|     const target = startPageTarget(startPage, {
+ ❯ Object.react_stack_bottom_frame ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:25904:20
+ ❯ renderWithHooks ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:7662:22
+ ❯ updateFunctionComponent ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:10166:19
+ ❯ beginWork ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:11778:18
+ ❯ runWithFiberInDEV ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:874:13
+ ❯ performUnitOfWork ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:17641:22
+ ❯ workLoopSync ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:17469:41
+ ❯ renderRootSync ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:17450:11
+ ❯ performWorkOnRoot ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:16583:35
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/360]⎯
+
+ FAIL  src/admin/AdminPage.test.tsx > AdminPage (layout) > renders all three sidebar navigation links for a global admin
+ FAIL  src/admin/AdminPage.test.tsx > AdminPage (layout) > renders sidebar for a namespace-scoped admin
+ FAIL  src/admin/AdminPage.test.tsx > AdminPage (layout) > renders the active panel via Outlet
+ FAIL  src/admin/AdminPage.test.tsx > AdminPage (layout) > renders the entitlements panel when at that sub-route
+ FAIL  src/admin/AdminPage.test.tsx > AdminPage (layout) > renders the domains panel when at that sub-route
+ FAIL  src/admin/AdminPage.test.tsx > AdminPage (active-state consistency, problem #8) > uses the redesign blue (not navy/neutral) on the active desktop sidebar link
+ FAIL  src/admin/AdminPage.test.tsx > AdminPage (active-state consistency, problem #8) > does not apply the active blue to a resting desktop sidebar link
+ FAIL  src/admin/AdminPage.test.tsx > AdminPage (active-state consistency, problem #8) > uses the redesign blue on the active mobile tab
+ FAIL  src/admin/AdminPage.test.tsx > AdminPage (access gate) > shows a loading spinner while access is being checked
+ FAIL  src/admin/AdminPage.test.tsx > AdminPage (access gate) > shows access denied for a user with no admin grants
+ FAIL  src/admin/AdminPage.test.tsx > AdminPage (access gate) > shows access denied for a user with no grants at all
+ FAIL  src/admin/AdminPage.test.tsx > AdminPage (mobile layout) > shows a tab bar on mobile for an admin user
+ FAIL  src/admin/AdminPage.test.tsx > AdminPage (mobile layout) > hides the Domains tab for a namespace-scoped admin
+ FAIL  src/admin/AdminPage.test.tsx > AdminPage (mobile layout) > hides the desktop sidebar on mobile
+ FAIL  src/admin/AdminPage.test.tsx > AdminPage (mobile layout) > does not show the tab bar on desktop
+ FAIL  src/extensions/ExtensionScreenPage.test.tsx > loads a screen from route parameters
+ FAIL  src/extensions/ExtensionScreenPage.test.tsx > names the extension, with its logo, above the screen heading
+ FAIL  src/extensions/ExtensionScreenPage.test.tsx > says so for an unknown screen
+ FAIL  src/extensions/ExtensionScreenPage.test.tsx > shows a loading state, not "unavailable", until the registry loads
+ FAIL  src/extensions/ExtensionScreenPage.test.tsx > says so when the registry fails to load
+ FAIL  src/extensions/ExtensionScreenPage.test.tsx > asks the user to sign in when the registry gives 401
+ FAIL  src/extensions/ExtensionScreenPage.test.tsx > has an h1 while the registry loads
+ FAIL  src/extensions/ExtensionScreenPage.test.tsx > has an h1 after the registry fails to load
+ FAIL  src/extensions/ExtensionScreenPage.test.tsx > keeps the screen h1 while the screen loads and after its request fails
+ FAIL  src/extensions/ExtensionScreenPage.test.tsx > keeps the screen h1 when the reply cannot be shown
+ FAIL  src/extensions/ExtensionScreenPage.test.tsx > keeps the contribution title as the h1 when the reply has its own title, and shows that title under it
+ FAIL  src/extensions/ExtensionScreenPage.test.tsx > names the region that holds the h1 when the registry fails to load
+ FAIL  src/extensions/ExtensionScreenPage.test.tsx > names the region that holds the h1 when the screen is unknown
+ FAIL  src/extensions/ExtensionScreenPage.test.tsx > keeps the h1 in the named region when the reply cannot be shown
+ FAIL  src/navigation/roundTrip.test.tsx > goes from a filtered list to the exact architecture and node, and back to the same list state
+ FAIL  src/navigation/roundTrip.test.tsx > opens the other namespace for the same id
+ FAIL  src/navigation/roundTrip.test.tsx > goes from an architecture to its extension screen with its context, and back to the architecture
+ FAIL  src/navigation/roundTrip.test.tsx > keeps the way back, and adds none, when a link changes only the view of the same page
+ FAIL  src/navigation/roundTrip.test.tsx > opens the exact version that a Hub link or a return link names
+ FAIL  src/navigation/roundTrip.test.tsx > keeps the way back from a page with a long title, and shortens the title
+ FAIL  src/navigation/roundTrip.test.tsx > explains an incomplete context and does not call the screen
+ FAIL  src/navigation/roundTrip.test.tsx > explains a disabled extension, with the way back
+ FAIL  src/navigation/roundTrip.test.tsx > does not load the screen again when only table state changes
+ FAIL  src/navigation/roundTrip.test.tsx > keeps the longest valid screen state, percent-encoded, through the round trip
+ FAIL  src/admin/panels/EntitlementsPanel.test.tsx > EntitlementsPanel > URL search param persistence > pre-selects the namespace from the URL and shows its grants panel
+ FAIL  src/admin/panels/EntitlementsPanel.test.tsx > EntitlementsPanel > URL search param persistence > pre-selects the domain from the URL and shows its grants panel
+ FAIL  src/admin/panels/EntitlementsPanel.test.tsx > EntitlementsPanel > URL search param persistence > updates the URL when the namespace selection changes
+ FAIL  src/components/navbar/ExtensionMenuGroup.test.tsx > ExtensionMenuGroup > groups the screens of each extension under its name, in registry order, after the existing items
+ FAIL  src/components/navbar/ExtensionMenuGroup.test.tsx > ExtensionMenuGroup > opens the screen of its own extension when two extensions have a screen with the same title
+ FAIL  src/components/navbar/ExtensionMenuGroup.test.tsx > ExtensionMenuGroup > labels the group of an extension with the id "heading" by its name, not by the heading
+ FAIL  src/components/navbar/ExtensionMenuGroup.test.tsx > ExtensionMenuGroup > shows long screen titles in full, so that titles that differ only at the end stay distinct
+ FAIL  src/components/navbar/ExtensionMenuGroup.test.tsx > ExtensionMenuGroup > labels the groups by extension name when there is no heading
+ FAIL  src/components/navbar/ExtensionMenuGroup.test.tsx > ExtensionMenuGroup > wraps a long extension name to two lines, with the full name as a title
+ FAIL  src/components/navbar/ExtensionMenuGroup.test.tsx > ExtensionMenuGroup > closes the menu on navigation
+ FAIL  src/components/navbar/ExtensionMenuGroup.test.tsx > ExtensionMenuGroup > adds the chat link to the group of the selected chat provider only, also when it has no screen
+ FAIL  src/components/navbar/ExtensionMenuGroup.test.tsx > ExtensionMenuGroup > adds no chat link when the selected chat entry is not in the registry
+ FAIL  src/components/navbar/ExtensionMenuGroup.test.tsx > ExtensionMenuGroup > renders nothing without a screen
+ FAIL  src/components/navbar/GlobalSearchBar.test.tsx > GlobalSearchBar > adds no return point for the resource on show at 1.10.0, and adds one for another resource
+ FAIL  src/components/navbar/GlobalSearchBar.test.tsx > GlobalSearchBar > adds no return point for the resource on show at 1.0.0, and adds one for another resource
+ FAIL  src/extensions/chat/ChatEntryLink.test.tsx > ChatEntryLink > is labelled with the title of the chat entry, with no prefix
+ FAIL  src/extensions/chat/ChatEntryLink.test.tsx > ChatEntryLink > keeps the title as the accessible name when it shows only the icon
+ FAIL  src/extensions/chat/ChatEntryLink.test.tsx > ChatEntryLink > shows nothing when the operator chose no chat
+ FAIL  src/extensions/chat/ChatEntryLink.test.tsx > ChatEntryLink > offers the resource of the page and the node that the URL names
+ FAIL  src/extensions/lens/DiagramLensView.test.tsx > DiagramLensView > opens the exact version and node that a Hub link of a node names
+ FAIL  src/extensions/lens/DiagramLensView.test.tsx > DiagramLensView > keeps the way back when a node links to the same version, and adds this page for another version
+ FAIL  src/hub/hooks/useResourceFromRoute.test.tsx > useResourceFromRoute > does nothing on a non-detail route
+ FAIL  src/hub/hooks/useResourceFromRoute.test.tsx > useResourceFromRoute > loads a numeric architecture resource via loadResource
+ FAIL  src/hub/hooks/useResourceFromRoute.test.tsx > useResourceFromRoute > loads a slug resource via loadResourceForId
+ FAIL  src/hub/hooks/useResourceFromRoute.test.tsx > useResourceFromRoute > loads an interface via onInterfaceLoad when the id matches
+ FAIL  src/hub/hooks/useResourceFromRoute.test.tsx > useResourceFromRoute > loads an interface via onInterfaceLoad when the slug matches
+ FAIL  src/hub/hooks/useResourceFromRoute.test.tsx > useResourceFromRoute > loads a control via onControlLoad when the id matches
+ FAIL  src/hub/hooks/useResourceFromRoute.test.tsx > useResourceFromRoute > reports a load error when no control matches the routed id
+ FAIL  src/hub/hooks/useResourceFromRoute.test.tsx > useResourceFromRoute > prefers an id match over a name match
+ FAIL  src/hub/hooks/useResourceFromRoute.test.tsx > useResourceFromRoute > reports a load error when the controls fetch fails
+ FAIL  src/hub/hooks/useResourceFromRoute.test.tsx > useResourceFromRoute > loads a control by name slug (search deep-link) and passes the title
+ FAIL  src/hub/hooks/useResourceFromRoute.test.tsx > useResourceFromRoute — reloads > does not load the resource again when only the query changes
+ FAIL  src/hub/hooks/useResourceFromRoute.test.tsx > useResourceFromRoute — reloads > loads the resource again on a navigation to the same path
+ FAIL  src/hub/hooks/useResourceFromRoute.test.tsx > useResourceFromRoute — load failures > reports a failed slug load through onLoadError
+ FAIL  src/hub/hooks/useResourceFromRoute.test.tsx > useResourceFromRoute — load failures > reports a failed numeric-id load through onLoadError
+ FAIL  src/hub/hooks/useResourceFromRoute.test.tsx > useResourceFromRoute — stale results after navigation > drops a late numeric-id success that resolves after cleanup
+ FAIL  src/hub/hooks/useResourceFromRoute.test.tsx > useResourceFromRoute — stale results after navigation > drops a late slug success that resolves after cleanup
+ FAIL  src/hub/hooks/useResourceFromRoute.test.tsx > useResourceFromRoute — stale results after navigation > drops a late interface success that resolves after cleanup
+ FAIL  src/hub/hooks/useResourceFromRoute.test.tsx > useResourceFromRoute — stale results after navigation > drops a late control not-found that resolves after cleanup
+ FAIL  src/hub/hooks/useResourceFromRoute.test.tsx > useResourceFromRoute — stale results after navigation > drops a late control success that resolves after cleanup
+ FAIL  src/hub/components/explore-rail/CollapsedRail.test.tsx > CollapsedRail > shows one initial per root namespace, in tree order
+ FAIL  src/hub/components/explore-rail/CollapsedRail.test.tsx > CollapsedRail > calls onExpand from the expand-sidebar button
+ FAIL  src/hub/components/explore-rail/CollapsedRail.test.tsx > CollapsedRail > accents the root initial whose subtree contains the active namespace
+ FAIL  src/hub/components/explore-rail/CollapsedRail.test.tsx > CollapsedRail > opens the fly-out for a root on hover
+ FAIL  src/hub/components/explore-rail/CollapsedRail.test.tsx > CollapsedRail > opens the fly-out for a root on focus
+ FAIL  src/hub/components/explore-rail/CollapsedRail.test.tsx > CollapsedRail > closes the fly-out on Escape and returns focus to the trigger
+ FAIL  src/hub/components/explore-rail/CollapsedRail.test.tsx > CollapsedRail > keeps the fly-out open when the pointer leaves but focus is still inside
+ FAIL  src/hub/components/explore-rail/CollapsedRail.test.tsx > CollapsedRail > opens the fly-out when the trigger is activated by keyboard or click
+ FAIL  src/hub/components/explore-rail/CollapsedRail.test.tsx > CollapsedRail > reopens after Escape, because Escape refocuses the trigger it just dismissed
+ FAIL  src/hub/components/explore-rail/CollapsedRail.test.tsx > CollapsedRail > carries the gap to the panel as padding on a descendant, not a margin on the panel
+ FAIL  src/hub/components/explore-rail/CollapsedRail.test.tsx > CollapsedRail > does not mark a group-only fly-out row as the active page
+ FAIL  src/hub/components/explore-rail/CollapsedRail.test.tsx > CollapsedRail > closes the fly-out when a namespace is chosen, so it does not hang over the new page
+ FAIL  src/hub/components/explore-rail/CollapsedRail.test.tsx > CollapsedRail > stays open when a part that cannot take focus is clicked under the pointer
+ FAIL  src/hub/components/explore-rail/CollapsedRail.test.tsx > CollapsedRail > still closes when focus leaves and the pointer is already away
+ FAIL  src/hub/components/explore-rail/CollapsedRail.test.tsx > CollapsedRail > caps the fly-out height so a deep subtree can scroll
+ FAIL  src/hub/components/explore-rail/CollapsedRail.test.tsx > CollapsedRail > follows its trigger when the rail scrolls under an open fly-out
+ FAIL  src/hub/components/explore-rail/CollapsedRail.test.tsx > CollapsedRail > re-measures when the window is resized under an open fly-out
+ FAIL  src/hub/components/explore-rail/CollapsedRail.test.tsx > CollapsedRail > stops listening once the fly-out closes
+ FAIL  src/hub/components/explore-rail/CollapsedRail.test.tsx > CollapsedRail > scrolls the root initials, so a window too short for them all still reaches every one
+ FAIL  src/hub/components/explore-rail/CollapsedRail.test.tsx > CollapsedRail > positions the fly-out against the viewport, so the scrolling rail cannot clip it
+ FAIL  src/hub/components/explore-rail/CollapsedRail.test.tsx > CollapsedRail > takes the upward anchor when the trigger is near the foot of the window
+ FAIL  src/hub/components/explore-rail/CollapsedRail.test.tsx > CollapsedRail > renders a group-only root row inside the fly-out without a link
+ FAIL  src/hub/components/explore-rail/ExploreRail.test.tsx > ExploreRail > renders the Explore header and the two section labels
+ FAIL  src/hub/components/explore-rail/ExploreRail.test.tsx > ExploreRail > renders namespace rows with totals and domain rows with control counts
+ FAIL  src/hub/components/explore-rail/ExploreRail.test.tsx > ExploreRail > client-filters namespace rows by the filter input
+ FAIL  src/hub/components/explore-rail/ExploreRail.test.tsx > ExploreRail > tells a filter matching nothing apart from a genuinely empty namespace list
+ FAIL  src/hub/components/explore-rail/ExploreRail.test.tsx > ExploreRail > says nothing was fetched, not that the filter missed, when the namespace list is empty
+ FAIL  src/hub/components/explore-rail/ExploreRail.test.tsx > ExploreRail > marks the namespace row matching the URL as active
+ FAIL  src/hub/components/explore-rail/ExploreRail.test.tsx > ExploreRail > marks the domain row matching the URL as active
+ FAIL  src/hub/components/explore-rail/ExploreRail.test.tsx > ExploreRail > invokes onCollapse when the collapse button is clicked
+ FAIL  src/hub/components/explore-rail/ExploreRail.test.tsx > ExploreRail > shows a spinner in both sections while both are loading
+ FAIL  src/hub/components/explore-rail/ExploreRail.test.tsx > ExploreRail > resolves the namespaces section independently of a still-loading domains section
+ FAIL  src/hub/components/explore-rail/ExploreRail.test.tsx > ExploreRail > resolves the domains section independently of a still-loading namespaces section
+ FAIL  src/hub/components/explore-rail/ExploreRail.test.tsx > ExploreRail > shows items instead of spinners once both sections finish loading
+ FAIL  src/hub/components/explore-rail/ExploreRail.test.tsx > ExploreRail > shows a distinct message when a counts fetch fails, rather than an ambiguous empty state
+ FAIL  src/hub/components/explore-rail/ExploreRail.test.tsx > ExploreRail — namespace hierarchy > adds each namespace description to its row tooltip
+ FAIL  src/hub/components/explore-rail/ExploreRail.test.tsx > ExploreRail — namespace hierarchy > collapsing finos hides its children, shows the +8 ghost count, and leaves traderx visible
+ FAIL  src/hub/components/explore-rail/ExploreRail.test.tsx > ExploreRail — namespace hierarchy > filtering "tra" surfaces both finos.traderx and traderx with full names and highlights
+ FAIL  src/hub/components/explore-rail/ExploreRail.test.tsx > ExploreRail — namespace hierarchy > a filter surfaces a match under an explicitly collapsed ancestor, and clearing it restores the collapse
+ FAIL  src/hub/components/explore-rail/ExploreRail.test.tsx > ExploreRail — namespace hierarchy > deep-linking to /namespace/finos.calm shows the active row even with finos collapsed in storage
+ FAIL  src/hub/components/explore-rail/ExploreRail.test.tsx > ExploreRail — namespace hierarchy > renders no chevron and no nested badge on CONTROL DOMAINS rows
+ FAIL  src/hub/components/explore-rail/ExploreRail.test.tsx > ExploreRail edit scope > hides the filter button when there is no access provider
+ FAIL  src/hub/components/explore-rail/ExploreRail.test.tsx > ExploreRail text filter on control domains > filters control domains as well as namespaces
+ FAIL  src/hub/components/explore-rail/ExploreRail.test.tsx > ExploreRail text filter on control domains > says so when no control domain matches the filter
+ FAIL  src/hub/components/intro-screen/ExtensionCard.test.tsx > IntroBrowse extensions > opens the screen of each card link
+ FAIL  src/hub/components/search-results/ProviderResults.test.tsx > SearchResultsPage with extension search providers > returns to the same query from a provider result and from a catalogue result
+Error: Element type is invalid: expected a string (for built-in components) or a class/function (for composite components) but got: undefined. You likely forgot to export your component from the file it's defined in, or you might have mixed up default and named imports.
+ ❯ createFiberFromTypeAndProps ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:5021:28
+ ❯ createFiberFromElement ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:5035:14
+ ❯ reconcileChildFibersImpl ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:6920:31
+ ❯ ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:7098:33
+ ❯ reconcileChildren ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:9701:13
+ ❯ beginWork ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:12171:13
+ ❯ runWithFiberInDEV ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:874:13
+ ❯ performUnitOfWork ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:17641:22
+ ❯ workLoopSync ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:17469:41
+ ❯ renderRootSync ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:17450:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/360]⎯
+
+ FAIL  src/hub/routes.test.ts > resourcePath > gives a path that the resource route matches
+AssertionError: expected undefined to deeply equal { namespace: 'finos', …(3) }
+
+- Expected:
+{
+  "id": "p",
+  "namespace": "finos",
+  "type": "patterns",
+  "version": "2.0.0",
+}
+
++ Received:
+undefined
+
+ ❯ src/hub/routes.test.ts:14:73
+     12|     it('gives a path that the resource route matches', () => {
+     13|         const params = { namespace: 'finos', type: 'patterns', id: 'p'…
+     14|         expect(matchPath(RESOURCE_ROUTE, resourcePath(params))?.params…
+       |                                                                         ^
+     15|     });
+     16| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/360]⎯
+
+ FAIL  src/admin/panels/EntitlementsPanel.test.tsx > EntitlementsPanel > loading state > shows a loading spinner while access state is loading
+ FAIL  src/admin/panels/EntitlementsPanel.test.tsx > EntitlementsPanel > loading state > hides the spinner after access state loads
+ FAIL  src/admin/panels/EntitlementsPanel.test.tsx > EntitlementsPanel > no admin access > shows "no access" message when user has no admin namespaces
+ FAIL  src/admin/panels/EntitlementsPanel.test.tsx > EntitlementsPanel > namespace dropdown > shows adminnable namespaces as dropdown options
+ FAIL  src/admin/panels/EntitlementsPanel.test.tsx > EntitlementsPanel > namespace dropdown > only shows namespaces the user can admin
+ FAIL  src/admin/panels/EntitlementsPanel.test.tsx > EntitlementsPanel > namespace dropdown > shows all namespaces when user is global admin
+ FAIL  src/admin/panels/EntitlementsPanel.test.tsx > EntitlementsPanel > namespace dropdown > renders the panel for the selected namespace
+ FAIL  src/admin/panels/EntitlementsPanel.test.tsx > EntitlementsPanel > global admin sections > shows Domain Access section for global admins
+ FAIL  src/admin/panels/EntitlementsPanel.test.tsx > EntitlementsPanel > global admin sections > does not show Domain Access section for namespace-scoped admins
+ FAIL  src/admin/panels/EntitlementsPanel.test.tsx > EntitlementsPanel > global admin sections > shows Global Admin Access section for global admins
+ FAIL  src/admin/panels/EntitlementsPanel.test.tsx > EntitlementsPanel > global admin sections > does not show Global Admin Access section for namespace-scoped admins
+ FAIL  src/admin/panels/EntitlementsPanel.test.tsx > EntitlementsPanel > global admin sections > loads GLOBAL namespace grants in the Global Admin Access panel
+ FAIL  src/admin/panels/EntitlementsPanel.test.tsx > EntitlementsPanel > domain dropdown > shows all domains as dropdown options when global admin
+ FAIL  src/admin/panels/EntitlementsPanel.test.tsx > EntitlementsPanel > domain dropdown > renders the panel for the selected domain
+ FAIL  src/admin/panels/EntitlementsPanel.test.tsx > EntitlementsPanel > domain dropdown > shows "no domains found" when there are no domains
+ FAIL  src/admin/panels/EntitlementsPanel.test.tsx > EntitlementsPanel > error states > shows an error when namespace fetch fails
+ FAIL  src/admin/panels/EntitlementsPanel.test.tsx > EntitlementsPanel > error states > shows an error when access state has an error
+ FAIL  src/admin/panels/EntitlementsPanel.test.tsx > EntitlementsPanel > panel heading > renders the Access Management heading
+TypeError: useSearchParams is not a function or its return value is not iterable
+ ❯ EntitlementsPanel src/admin/panels/EntitlementsPanel.tsx:18:45
+     16|     const userAccessSvc = useMemo(() => userAccessService ?? new UserA…
+     17|
+     18|     const [searchParams, setSearchParams] = useSearchParams();
+       |                                             ^
+     19|     const selectedNamespace = searchParams.get('namespace') ?? '';
+     20|     const selectedDomain = searchParams.get('domain') ?? '';
+ ❯ Object.react_stack_bottom_frame ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:25904:20
+ ❯ renderWithHooks ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:7662:22
+ ❯ updateFunctionComponent ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:10166:19
+ ❯ beginWork ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:11778:18
+ ❯ runWithFiberInDEV ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:874:13
+ ❯ performUnitOfWork ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:17641:22
+ ❯ workLoopSync ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:17469:41
+ ❯ renderRootSync ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:17450:11
+ ❯ performWorkOnRoot ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:16583:35
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/360]⎯
+
+ FAIL  src/components/navbar/ExplorerSearch.test.tsx > ExplorerSearch > renders search input
+ FAIL  src/components/navbar/ExplorerSearch.test.tsx > ExplorerSearch > debounces API calls
+ FAIL  src/components/navbar/ExplorerSearch.test.tsx > ExplorerSearch > displays grouped results inline
+ FAIL  src/components/navbar/ExplorerSearch.test.tsx > ExplorerSearch > notifies the parent when a search becomes active and inactive
+ FAIL  src/components/navbar/ExplorerSearch.test.tsx > ExplorerSearch > shows no results message when search returns empty
+ FAIL  src/components/navbar/ExplorerSearch.test.tsx > ExplorerSearch > navigates with keyboard ArrowDown and Enter
+ FAIL  src/components/navbar/ExplorerSearch.test.tsx > ExplorerSearch > points the combobox at the listbox and at the highlighted option
+ FAIL  src/components/navbar/ExplorerSearch.test.tsx > ExplorerSearch > drops the active descendant when the results close
+ FAIL  src/components/navbar/ExplorerSearch.test.tsx > ExplorerSearch > groups options under their result type
+ FAIL  src/components/navbar/ExplorerSearch.test.tsx > ExplorerSearch > clears results on Escape
+ FAIL  src/components/navbar/ExplorerSearch.test.tsx > ExplorerSearch > clears search on clear button click
+ FAIL  src/components/navbar/ExplorerSearch.test.tsx > ExplorerSearch > handles API errors gracefully
+ FAIL  src/components/navbar/ExplorerSearch.test.tsx > ExplorerSearch > does not search when input is empty
+TypeError: useNavigate is not a function
+ ❯ useSearchNavigation src/hooks/useSearchNavigation.ts:61:22
+     59|  */
+     60| export function useSearchNavigation({ calmService: calmServiceProp, ad…
+     61|     const navigate = useNavigate();
+       |                      ^
+     62|     const startSearch = useOptionalChatSession()?.startSearch;
+     63|     const submitSearch = useCallback(
+ ❯ ExplorerSearch src/components/navbar/ExplorerSearch.tsx:48:60
+ ❯ Object.react_stack_bottom_frame ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:25904:20
+ ❯ renderWithHooks ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:7662:22
+ ❯ updateFunctionComponent ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:10166:19
+ ❯ beginWork ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:11778:18
+ ❯ runWithFiberInDEV ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:874:13
+ ❯ performUnitOfWork ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:17641:22
+ ❯ workLoopSync ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:17469:41
+ ❯ renderRootSync ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:17450:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/360]⎯
+
+ FAIL  src/components/navbar/GlobalSearchBar.test.tsx > GlobalSearchBar > renders search input
+ FAIL  src/components/navbar/GlobalSearchBar.test.tsx > GlobalSearchBar > debounces API calls
+ FAIL  src/components/navbar/GlobalSearchBar.test.tsx > GlobalSearchBar > displays grouped results
+ FAIL  src/components/navbar/GlobalSearchBar.test.tsx > GlobalSearchBar > renders a namespace chip on each result row
+ FAIL  src/components/navbar/GlobalSearchBar.test.tsx > GlobalSearchBar > disambiguates duplicate names via the namespace chip
+ FAIL  src/components/navbar/GlobalSearchBar.test.tsx > GlobalSearchBar > shows no results message when search returns empty
+ FAIL  src/components/navbar/GlobalSearchBar.test.tsx > GlobalSearchBar > navigates with keyboard ArrowDown and Enter
+ FAIL  src/components/navbar/GlobalSearchBar.test.tsx > GlobalSearchBar > points the combobox at the listbox and at the highlighted option
+ FAIL  src/components/navbar/GlobalSearchBar.test.tsx > GlobalSearchBar > drops the active descendant when the dropdown closes
+ FAIL  src/components/navbar/GlobalSearchBar.test.tsx > GlobalSearchBar > groups options under their result type
+ FAIL  src/components/navbar/GlobalSearchBar.test.tsx > GlobalSearchBar > navigates to the results page when Enter is pressed with no result highlighted
+ FAIL  src/components/navbar/GlobalSearchBar.test.tsx > GlobalSearchBar > does not fire a stray search after submitting (pending debounce is cancelled)
+ FAIL  src/components/navbar/GlobalSearchBar.test.tsx > GlobalSearchBar > does not reopen the dropdown with stale results after the query is cleared
+ FAIL  src/components/navbar/GlobalSearchBar.test.tsx > GlobalSearchBar > deep-links (does not go to the results page) when a highlighted result is chosen with Enter
+ FAIL  src/components/navbar/GlobalSearchBar.test.tsx > GlobalSearchBar > closes dropdown on Escape
+ FAIL  src/components/navbar/GlobalSearchBar.test.tsx > GlobalSearchBar > clears search on clear button click
+ FAIL  src/components/navbar/GlobalSearchBar.test.tsx > GlobalSearchBar > handles API errors gracefully
+ FAIL  src/components/navbar/GlobalSearchBar.test.tsx > GlobalSearchBar > does not search when input is empty
+ FAIL  src/components/navbar/Navbar.test.tsx > Navbar menu button > always renders the hamburger menu button
+ FAIL  src/components/navbar/Navbar.test.tsx > Navbar menu button > opens the destinations overlay when the menu button is clicked
+ FAIL  src/components/navbar/Navbar.test.tsx > Navbar menu button > shows the Home link in the open menu
+ FAIL  src/components/navbar/Navbar.test.tsx > Navbar menu button > closes the overlay with its close button and gives the focus back to the menu button
+ FAIL  src/components/navbar/Navbar.test.tsx > Navbar menu button > opens as a modal dialog that takes the focus, keeps Tab inside it and closes on Escape
+ FAIL  src/components/navbar/Navbar.test.tsx > Navbar menu button > closes on a click on the backdrop, but not on a click inside the menu
+ FAIL  src/components/navbar/Navbar.test.tsx > Navbar Admin link visibility > shows the Admin link in the open menu for a global admin
+ FAIL  src/components/navbar/Navbar.test.tsx > Navbar Admin link visibility > shows the Admin link in the open menu for a namespace-scoped admin
+ FAIL  src/components/navbar/Navbar.test.tsx > Navbar Admin link visibility > hides the Admin link in the open menu for a read-only user
+ FAIL  src/components/navbar/Navbar.test.tsx > Navbar Admin link visibility > hides the Admin link in the open menu while access is loading
+ FAIL  src/components/navbar/Navbar.test.tsx > Navbar Admin link visibility > hides the Admin link in the open menu when user has no grants
+ FAIL  src/components/navbar/Navbar.test.tsx > Navbar theme > renders the theme toggle
+ FAIL  src/components/navbar/Navbar.test.tsx > Navbar theme > shows the two-tone lockup on light
+ FAIL  src/components/navbar/Navbar.test.tsx > Navbar theme > swaps to the white lockup on dark, which the navy one would not survive
+ FAIL  src/components/navbar/Navbar.test.tsx > Navbar theme > uses a navbar lockup — never the full one with the tagline — in either theme
+ FAIL  src/components/navbar/Navbar.test.tsx > Navbar theme > swaps the logo when the toggle is pressed, keeping it in step with the theme
+ FAIL  src/components/navbar/Navbar.test.tsx > Navbar UI config > shows no environment pill or menu info when nothing is configured
+ FAIL  src/components/navbar/Navbar.test.tsx > Navbar UI config > shows the environment pill in the header without opening the menu
+ FAIL  src/components/navbar/Navbar.test.tsx > Navbar UI config > shows the identity and items in the open menu
+ FAIL  src/components/navbar/Navbar.test.tsx > Navbar layout > keeps the logo in the layout flow, so page actions cannot cover it
+ FAIL  src/components/navbar/Navbar.test.tsx > Navbar layout > stops the side groups shrinking under their content
+ FAIL  src/components/navbar/Navbar.test.tsx > Navbar layout > uses a three-column grid from lg so a wide side moves the logo instead of covering it
+ FAIL  src/components/navbar/Navbar.test.tsx > Navbar branding > shows the organisation lockup instead of the CALM logo, named for the home link
+ FAIL  src/components/navbar/Navbar.test.tsx > Navbar branding > uses the dark logo on dark, without a plate
+ FAIL  src/components/navbar/Navbar.test.tsx > Navbar branding > shows a light-only logo on a light plate on dark, because the logo may be dark
+ FAIL  src/components/navbar/Navbar.test.tsx > Navbar branding > keeps the names when the logo request fails
+ FAIL  src/components/navbar/Navbar.test.tsx > Navbar branding > keeps the names when the browser refuses a loaded logo
+ FAIL  src/components/navbar/Navbar.test.tsx > Navbar branding > waits for a logo without names, and shows the CALM logo if the browser refuses it
+ FAIL  src/components/navbar/Navbar.test.tsx > Navbar branding > shows the CALM logo when a logo without names fails to load
+ FAIL  src/components/navbar/Navbar.test.tsx > Navbar branding > keeps the logo space empty while the config loads, so a branded Hub does not show CALM first
+ FAIL  src/components/navbar/Navbar.test.tsx > Navbar navigation settings > has no menu button or drawer in the sidebar layout on a wide screen
+ FAIL  src/components/navbar/Navbar.test.tsx > Navbar navigation settings > keeps the drawer in the sidebar layout on a narrow screen
+ FAIL  src/components/navbar/Navbar.test.tsx > Navbar navigation settings > heads the extension screens correctly when both built-in sections show
+ FAIL  src/components/navbar/Navbar.test.tsx > Navbar navigation settings > heads the extension screens correctly when only control domains show
+ FAIL  src/components/navbar/Navbar.test.tsx > Navbar navigation settings > heads the extension screens correctly when both built-in sections are hidden
+ FAIL  src/components/navbar/Navbar.test.tsx > Navbar navigation settings > heads the extension screens correctly when the operator names the group
+ FAIL  src/components/navigation/AppLayout.test.tsx > AppLayout > shows the menu beside the page in the sidebar layout on a wide screen
+ FAIL  src/components/navigation/AppLayout.test.tsx > AppLayout > collapses by keyboard, retains focus, and remembers the choice after another page mounts
+ FAIL  src/components/navigation/AppLayout.test.tsx > AppLayout > still toggles when storage is unavailable
+ FAIL  src/components/navigation/AppLayout.test.tsx > AppLayout > keeps the menu in the drawer in the sidebar layout when mobile is true
+ FAIL  src/components/navigation/AppLayout.test.tsx > AppLayout > keeps the menu in the drawer in the menu layout when mobile is false
+ FAIL  src/components/navigation/AppLayout.test.tsx > AppLayout with the default storage > renders the sidebar on a wide screen, and its theme and menu controls work, when reading localStorage throws
+ FAIL  src/components/navigation/AppLayout.test.tsx > AppLayout with the default storage > renders the menu on a narrow screen, and its theme and menu controls work, when reading localStorage throws
+ FAIL  src/components/navigation/AppLayout.test.tsx > AppLayout with the default storage > keeps the menu and theme choices in localStorage when the browser allows it
+TypeError: useNavigate is not a function
+ ❯ useSearchNavigation src/hooks/useSearchNavigation.ts:61:22
+     59|  */
+     60| export function useSearchNavigation({ calmService: calmServiceProp, ad…
+     61|     const navigate = useNavigate();
+       |                      ^
+     62|     const startSearch = useOptionalChatSession()?.startSearch;
+     63|     const submitSearch = useCallback(
+ ❯ GlobalSearchBar src/components/navbar/GlobalSearchBar.tsx:48:60
+ ❯ Object.react_stack_bottom_frame ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:25904:20
+ ❯ renderWithHooks ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:7662:22
+ ❯ updateFunctionComponent ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:10166:19
+ ❯ beginWork ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:11778:18
+ ❯ runWithFiberInDEV ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:874:13
+ ❯ performUnitOfWork ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:17641:22
+ ❯ workLoopSync ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:17469:41
+ ❯ renderRootSync ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:17450:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/360]⎯
+
+ FAIL  src/extensions/chat/ChatPage.test.tsx > ChatPage > asks the assistant on home search submission, never on focus or typing
+ FAIL  src/extensions/chat/ChatPage.test.tsx > ChatPage > asks the assistant on navbar search submission, never on focus or typing
+ FAIL  src/extensions/chat/ChatPage.test.tsx > ChatPage > asks the assistant on explorer search submission, never on focus or typing
+ FAIL  src/extensions/chat/ChatPage.test.tsx > ChatPage > names the recipient before an immediate navbar submission, without waiting for catalogue results
+ FAIL  src/extensions/chat/ChatPage.test.tsx > ChatPage > dismisses the navbar notice on Escape until the query changes
+ FAIL  src/extensions/chat/ChatPage.test.tsx > ChatPage > dismisses the navbar notice on outside click until the query changes
+ FAIL  src/extensions/chat/ChatPage.test.tsx > ChatPage > expands a long answer without requesting again or losing the draft, then follows up in the same conversation
+ FAIL  src/extensions/chat/ChatPage.test.tsx > ChatPage > keeps short answers whole and keeps search usable while the assistant fails, stops or retries
+ FAIL  src/extensions/chat/ChatPage.test.tsx > ChatPage > starts fresh on another search and same-query resubmission, ignoring the old stream
+ FAIL  src/extensions/chat/ChatPage.test.tsx > ChatPage > preserves a chat draft and any sent conversation on history navigation (sent: false)
+ FAIL  src/extensions/chat/ChatPage.test.tsx > ChatPage > preserves a chat draft and any sent conversation on history navigation (sent: true)
+ FAIL  src/extensions/chat/ChatPage.test.tsx > ChatPage > does not ask again on Back or Forward between searches, but allows an explicit fresh answer
+ FAIL  src/extensions/chat/ChatPage.test.tsx > ChatPage > requires explicit submission before sending a search to a changed provider
+ FAIL  src/extensions/chat/ChatPage.test.tsx > ChatPage > returns from a search citation with the answer and draft intact, without resending
+ FAIL  src/extensions/chat/ChatPage.test.tsx > ChatPage > keeps search without a chat action when no provider is chosen
+ FAIL  src/extensions/chat/ChatPage.test.tsx > ChatPage > names the provider that gets the messages and sends the question to its chat endpoint
+ FAIL  src/extensions/chat/ChatPage.test.tsx > ChatPage > shows a streamed reply while it arrives, then its citations as Hub links
+ FAIL  src/extensions/chat/ChatPage.test.tsx > ChatPage > leaves out a citation that Hub cannot open
+ FAIL  src/extensions/chat/ChatPage.test.tsx > ChatPage > stops a reply, keeps the part that came, and retries with the same message id and one question
+ FAIL  src/extensions/chat/ChatPage.test.tsx > ChatPage > stops a reply at once while sign-in is pending, sends nothing for it, and keeps the retry in control
+ FAIL  src/extensions/chat/ChatPage.test.tsx > ChatPage > announces when a reply starts, completes or stops, but not its text
+ FAIL  src/extensions/chat/ChatPage.test.tsx > ChatPage > shows an error event, a refusal and an interrupted stream as failures that can be retried
+ FAIL  src/extensions/chat/ChatPage.test.tsx > ChatPage > opens the sign-in prompt when the Hub session ended
+ FAIL  src/extensions/chat/ChatPage.test.tsx > ChatPage > sends earlier questions and finished replies with the next question, but not a failed reply
+ FAIL  src/extensions/chat/ChatPage.test.tsx > ChatPage > shares the offered architecture only when the user chooses to, and asks again for a new one
+ FAIL  src/extensions/chat/ChatPage.test.tsx > ChatPage > keeps the conversation while the user opens a cited architecture and goes back
+ FAIL  src/extensions/chat/ChatPage.test.tsx > ChatPage > opens a cited architecture and returns to the conversation through its Back link
+ FAIL  src/extensions/chat/ChatPage.test.tsx > ChatPage > opens a cited extension screen and returns to the conversation through its Back link
+ FAIL  src/extensions/chat/ChatPage.test.tsx > ChatPage > starts a new conversation with a new id and stops a reply in progress
+ FAIL  src/extensions/chat/ChatPage.test.tsx > ChatPage > after a change to another provider, stops the old reply and shares no resource until the user chooses again
+ FAIL  src/extensions/chat/ChatPage.test.tsx > ChatPage > after a change to no provider, then the same provider again, stops the old reply and shares no resource until the user chooses again
+ FAIL  src/extensions/chat/ChatPage.test.tsx > ChatPage > ends a request at its error event, so a late event of that request cannot change the retry
+ FAIL  src/extensions/chat/ChatPage.test.tsx > ChatPage > ends a request at its done event, so a late event of that request cannot change the next reply
+ FAIL  src/extensions/chat/ChatPage.test.tsx > ChatPage > says so when the operator chose no chat provider
+TypeError: useNavigate is not a function
+ ❯ Back src/extensions/chat/ChatPage.test.tsx:112:22
+    110|
+    111| function Back() {
+    112|     const navigate = useNavigate();
+       |                      ^
+    113|     return (
+    114|         <>
+ ❯ Object.react_stack_bottom_frame ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:25904:20
+ ❯ renderWithHooks ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:7662:22
+ ❯ updateFunctionComponent ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:10166:19
+ ❯ beginWork ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:11778:18
+ ❯ runWithFiberInDEV ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:874:13
+ ❯ performUnitOfWork ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:17641:22
+ ❯ workLoopSync ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:17469:41
+ ❯ renderRootSync ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:17450:11
+ ❯ performWorkOnRoot ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:16583:35
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/360]⎯
+
+ FAIL  src/extensions/blocks/SourceTable.test.tsx > a table with a source route > sends the filters to the route, and shows only the reply for the latest filters
+ FAIL  src/extensions/blocks/SourceTable.test.tsx > a table with a source route > sends the search text when typing stops, and starts again at page 1
+ FAIL  src/extensions/blocks/SourceTable.test.tsx > a table with a source route > pages through the rows, and keeps the pager while a page loads
+ FAIL  src/extensions/blocks/SourceTable.test.tsx > a table with a source route > moves from the newest page when a press comes before the page shows the one before it
+ FAIL  src/extensions/blocks/SourceTable.test.tsx > a table with a source route > drops search text that it did not send yet when Clear filters is pressed
+ FAIL  src/extensions/blocks/SourceTable.test.tsx > a table with a source route > says the rows could not load, keeps the filters, and tries again
+ FAIL  src/extensions/blocks/SourceTable.test.tsx > a table with a source route > shows no failure for the next filter after a retry succeeded
+ FAIL  src/extensions/blocks/SourceTable.test.tsx > a table with a source route > keeps a page above 10000 in memory with its filter and search, and puts page 10000 back in the address
+ FAIL  src/extensions/blocks/SourceTable.test.tsx > a table with a source route > does not call a route that is not read-only
+ FAIL  src/extensions/blocks/SourceTable.test.tsx > a table with a source route > does not call an unknown route
+ FAIL  src/extensions/blocks/SourceTable.test.tsx > a page request that is too long for CALM Hub > sends a search that fills the request line, and keeps a longer search without sending it
+ FAIL  src/extensions/blocks/SourceTable.test.tsx > a page request that is too long for CALM Hub > counts the tile filter, and loads the rows when a tile or Clear filters makes the request fit
+ FAIL  src/extensions/blocks/SourceTable.test.tsx > a page request that is too long for CALM Hub > sends the longest search that the page address keeps
+ FAIL  src/extensions/blocks/SourceTable.test.tsx > refresh after a confirmed write > keeps each search with its table when the new reply has the tables in another order
+ FAIL  src/extensions/blocks/SourceTable.test.tsx > refresh after a confirmed write > reloads the slot and its table in place, with the same filters
+ FAIL  src/extensions/blocks/SourceTable.test.tsx > refresh after a confirmed write > does not reload after a failed write
+ FAIL  src/extensions/blocks/SourceTable.test.tsx > refresh after a confirmed write > keeps the earlier data and the filters when a refresh fails, and tries again
+TypeError: useSearchParams is not a function or its return value is not iterable
+ ❯ UrlTableState src/extensions/blocks/BlockScope.tsx:144:33
+    142|  */
+    143| export function UrlTableState({ children }: { children: ReactNode }) {
+    144|     const [params, setParams] = useSearchParams();
+       |                                 ^
+    145|     const location = useLocation();
+    146|     const type = useNavigationType();
+ ❯ Object.react_stack_bottom_frame ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:25904:20
+ ❯ renderWithHooks ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:7662:22
+ ❯ updateFunctionComponent ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:10166:19
+ ❯ beginWork ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:11778:18
+ ❯ runWithFiberInDEV ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:874:13
+ ❯ performUnitOfWork ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:17641:22
+ ❯ workLoopSync ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:17469:41
+ ❯ renderRootSync ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:17450:11
+ ❯ performWorkOnRoot ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:16583:35
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/360]⎯
+
+ FAIL  src/extensions/lens/DiagramLensView.test.tsx > DiagramLensView > draws the graph, its controls and its notes, and sends only the declared parameters
+ FAIL  src/extensions/lens/DiagramLensView.test.tsx > DiagramLensView > shows the value that the reply was drawn with when the URL names none
+ FAIL  src/extensions/lens/DiagramLensView.test.tsx > DiagramLensView > selects the CALM element of a node, and follows its link to other parameters in the same change
+ FAIL  src/extensions/lens/DiagramLensView.test.tsx > DiagramLensView > marks a selection with no new request when the route does not take it
+ FAIL  src/extensions/lens/DiagramLensView.test.tsx > DiagramLensView > names the fault of a reply that is not valid
+ FAIL  src/extensions/lens/DiagramLensView.test.tsx > DiagramLensView > shows the title and detail of a problem reply
+ FAIL  src/extensions/lens/DiagramLensView.test.tsx > DiagramLensView > decorators > draws each view as a badge on the lens element that names the CALM element, and says what it does not draw
+ FAIL  src/extensions/lens/DiagramLensView.test.tsx > DiagramLensView > decorators > opens the badge details without selecting the node, and the legend turns a view off
+ FAIL  src/extensions/lens/DiagramLensView.test.tsx > DiagramLensView > decorators > draws no decorator on an element without calm ids
+ FAIL  src/extensions/lens/DiagramLensView.test.tsx > DiagramLensView > decorators > shows the current result in open details, and closes them when the badge goes
+ FAIL  src/extensions/lens/DiagramLensView.test.tsx > DiagramLensView > decorators > closes the badge details on the zoom in button, and gives focus back to the badge
+ FAIL  src/extensions/lens/DiagramLensView.test.tsx > DiagramLensView > decorators > closes the badge details on a wheel zoom, and gives focus back to the badge
+ FAIL  src/extensions/lens/DiagramLensView.test.tsx > DiagramLensView > decorators > closes the badge details on a drag-pan of the diagram
+ FAIL  src/extensions/lens/DiagramLensView.test.tsx > DiagramLensView > decorators > says that a decorator is not shown, not that it is outside the view, when the element that draws it cannot name it
+ FAIL  src/extensions/lens/DiagramLensView.test.tsx > DiagramLensView > decorators > keeps a legend row for a view whose decorated elements are all outside the view, so it can be turned on again
+ FAIL  src/extensions/lens/DiagramLensView.test.tsx > DiagramLensView > decorators > wraps many badges to the node width, inside the view box of the diagram
+TypeError: useNavigate is not a function
+ ❯ DiagramLensView src/extensions/lens/DiagramLensView.tsx:65:22
+     63|     const service = useExtensionService();
+     64|     const theme = useResolvedTheme();
+     65|     const navigate = useNavigate();
+       |                      ^
+     66|     const here = useContext(ReturnPointContext);
+     67|     const [fetched, setFetched] = useState<Fetched>({ status: 'loading…
+ ❯ Object.react_stack_bottom_frame ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:25904:20
+ ❯ renderWithHooks ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:7662:22
+ ❯ updateFunctionComponent ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:10166:19
+ ❯ beginWork ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:11778:18
+ ❯ runWithFiberInDEV ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:874:13
+ ❯ performUnitOfWork ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:17641:22
+ ❯ workLoopSync ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:17469:41
+ ❯ renderRootSync ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:17450:11
+ ❯ performWorkOnRoot ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:16583:35
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/360]⎯
+
+ FAIL  src/hub/hooks/useResourceNavigationKey.test.tsx > useResourceNavigationKey > keeps the key when only the query changes
+ FAIL  src/hub/hooks/useResourceNavigationKey.test.tsx > useResourceNavigationKey > changes the key when only the query changes after the load failed
+ FAIL  src/hub/hooks/useResourceNavigationKey.test.tsx > useResourceNavigationKey > changes the key when the path changes
+ FAIL  src/hub/hooks/useResourceNavigationKey.test.tsx > useResourceNavigationKey > changes the key on a navigation to the same path and query
+TypeError: useNavigate is not a function
+ ❯ Probe src/hub/hooks/useResourceNavigationKey.test.tsx:10:20
+      8|     let navigate: NavigateFunction = () => {};
+      9|     function Probe() {
+     10|         navigate = useNavigate();
+       |                    ^
+     11|         keys.push(useResourceNavigationKey(useLocation(), loadFailed));
+     12|         return null;
+ ❯ Object.react_stack_bottom_frame ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:25904:20
+ ❯ renderWithHooks ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:7662:22
+ ❯ updateFunctionComponent ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:10166:19
+ ❯ beginWork ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:11778:18
+ ❯ runWithFiberInDEV ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:874:13
+ ❯ performUnitOfWork ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:17641:22
+ ❯ workLoopSync ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:17469:41
+ ❯ renderRootSync ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:17450:11
+ ❯ performWorkOnRoot ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:16583:35
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/360]⎯
+
+ FAIL  src/hub/components/domain-page/DomainPage.test.tsx > DomainPage > encodes the domain in the control deep link
+Error: expect(element).toHaveTextContent()
+
+Expected element to have text content:
+  /my%20domain/controls/5/detail
+Received:
+  /my domain/controls/5/detail
+ ❯ src/hub/components/domain-page/DomainPage.test.tsx:66:48
+     64|         fireEvent.click(await screen.findByText('Encryption'));
+     65|
+     66|         expect(screen.getByTestId('location')).toHaveTextContent('/my%…
+       |                                                ^
+     67|     });
+     68|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/360]⎯
+
+ FAIL  src/hub/components/intro-screen/IntroScreen.test.tsx > IntroScreen > renders the large horizontal logo, the search bar and the browse grid
+ FAIL  src/hub/components/intro-screen/IntroScreen.test.tsx > IntroScreen > shows the white logo on the dark theme
+ FAIL  src/hub/components/intro-screen/IntroScreen.test.tsx > IntroScreen > swaps the logo when the corner theme toggle is pressed
+ FAIL  src/hub/components/intro-screen/IntroScreen.test.tsx > IntroScreen > renders at a mobile viewport (responsive, no layout branch)
+ FAIL  src/hub/components/intro-screen/IntroScreen.test.tsx > IntroScreen environment pill > shows no pill when no environment is configured
+ FAIL  src/hub/components/intro-screen/IntroScreen.test.tsx > IntroScreen environment pill > shows the pill when an environment is configured
+ FAIL  src/hub/components/intro-screen/IntroScreen.test.tsx > IntroScreen personal namespace > shows no card when no personal namespace control is given
+ FAIL  src/hub/components/intro-screen/IntroScreen.test.tsx > IntroScreen personal namespace > shows the card between the search bar and the browse grid
+ FAIL  src/hub/components/intro-screen/IntroScreen.test.tsx > IntroScreen extensions > shows extension cards in the centred column, and no landing card body or action below the page
+ FAIL  src/hub/components/intro-screen/IntroSearchBar.test.tsx > IntroSearchBar > navigates to the results page when the query is submitted with Enter
+ FAIL  src/hub/components/intro-screen/IntroSearchBar.test.tsx > IntroSearchBar > navigates to the results page when the Search button is clicked
+ FAIL  src/hub/components/intro-screen/IntroSearchBar.test.tsx > IntroSearchBar > does not submit an empty/whitespace query
+ FAIL  src/hub/components/intro-screen/IntroSearchBar.test.tsx > IntroSearchBar > deep-links to a selected dropdown result instead of the results page
+ FAIL  src/hub/components/intro-screen/IntroSearchBar.test.tsx > IntroSearchBar > points the combobox at the listbox and at the highlighted option
+ FAIL  src/hub/components/intro-screen/IntroSearchBar.test.tsx > IntroSearchBar > drops the active descendant when the dropdown closes
+ FAIL  src/hub/components/intro-screen/IntroSearchBar.test.tsx > IntroSearchBar > groups options under their result type
+TypeError: useNavigate is not a function
+ ❯ useSearchNavigation src/hooks/useSearchNavigation.ts:61:22
+     59|  */
+     60| export function useSearchNavigation({ calmService: calmServiceProp, ad…
+     61|     const navigate = useNavigate();
+       |                      ^
+     62|     const startSearch = useOptionalChatSession()?.startSearch;
+     63|     const submitSearch = useCallback(
+ ❯ IntroSearchBar src/hub/components/intro-screen/IntroSearchBar.tsx:40:60
+ ❯ Object.react_stack_bottom_frame ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:25904:20
+ ❯ renderWithHooks ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:7662:22
+ ❯ updateFunctionComponent ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:10166:19
+ ❯ beginWork ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:11778:18
+ ❯ runWithFiberInDEV ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:874:13
+ ❯ performUnitOfWork ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:17641:22
+ ❯ workLoopSync ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:17469:41
+ ❯ renderRootSync ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:17450:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/360]⎯
+
+ FAIL  src/hub/components/namespace-page/NamespacePage.test.tsx > NamespacePage > renders the breadcrumb and header total from counts
+ FAIL  src/hub/components/namespace-page/NamespacePage.test.tsx > NamespacePage > renders the namespace description under the heading
+ FAIL  src/hub/components/namespace-page/NamespacePage.test.tsx > NamespacePage > renders no description line when the namespace has none
+ FAIL  src/hub/components/namespace-page/NamespacePage.test.tsx > NamespacePage > renders all six type tabs with their counts (zero-count tabs included)
+ FAIL  src/hub/components/namespace-page/NamespacePage.test.tsx > NamespacePage > renders exactly the six browse tabs and no Controls tab
+ FAIL  src/hub/components/namespace-page/NamespacePage.test.tsx > NamespacePage > defaults the active tab to the first type with items
+ FAIL  src/hub/components/namespace-page/NamespacePage.test.tsx > NamespacePage > honours the ?type= query param as the active tab
+ FAIL  src/hub/components/namespace-page/NamespacePage.test.tsx > NamespacePage > falls back to the default when ?type= is invalid
+ FAIL  src/hub/components/namespace-page/NamespacePage.test.tsx > NamespacePage > switches the active type when a tab is clicked
+ FAIL  src/hub/components/namespace-page/NamespacePage.test.tsx > NamespacePage > shows an empty state for a zero-item active type
+ FAIL  src/hub/components/namespace-page/NamespacePage.test.tsx > NamespacePage > uses the acronym-aware plural for the ADRs empty state
+ FAIL  src/hub/components/namespace-page/NamespacePage.test.tsx > NamespacePage > navigates to the item detail route when a card is clicked
+ FAIL  src/hub/components/namespace-page/NamespacePage.test.tsx > NamespacePage > wires the tabpanel to the active tab (aria-controls / aria-labelledby)
+ FAIL  src/hub/components/namespace-page/NamespacePage.test.tsx > NamespacePage > defaults to the first non-empty type when architectures is zero
+ FAIL  src/hub/components/namespace-page/NamespacePage.test.tsx > NamespacePage > while counts are loading (counts undefined) > renders all tabs resting (not dimmed) and shows a spinner, not a grid
+ FAIL  src/hub/components/namespace-page/NamespacePage.test.tsx > NamespacePage > while counts are loading (counts undefined) > holds Architectures active without jumping while loading
+ FAIL  src/hub/components/namespace-page/NamespacePage.test.tsx > NamespacePage > while counts are loading (counts undefined) > omits the header artefact count rather than flashing "0 artefacts"
+Error: [vitest] No "useSearchParams" export is defined on the "react-router-dom" mock. Did you forget to return it from "vi.mock"?
+If you need to partially mock a module, you can use "importOriginal" helper inside:
+
+vi.mock(import("react-router-dom"), async (importOriginal) => {
+  const actual = await importOriginal()
+  return {
+    ...actual,
+    // your mocked methods
+  }
+})
+
+ ❯ useActiveType src/hub/components/namespace-page/useActiveType.ts:18:45
+     16|     tabs: TypeTab[];
+     17| } {
+     18|     const [searchParams, setSearchParams] = useSearchParams();
+       |                                             ^
+     19|
+     20|     // While counts are loading (`undefined`) each tab's count is `und…
+ ❯ NamespacePage src/hub/components/namespace-page/NamespacePage.tsx:41:38
+ ❯ Object.react_stack_bottom_frame ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:25904:20
+ ❯ renderWithHooks ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:7662:22
+ ❯ updateFunctionComponent ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:10166:19
+ ❯ beginWork ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:11778:18
+ ❯ runWithFiberInDEV ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:874:13
+ ❯ performUnitOfWork ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:17641:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/360]⎯
+
+ FAIL  src/hub/components/search-results/ProviderResults.test.tsx > SearchResultsPage with extension search providers > shows each provider in its own group, so one failure keeps the catalogue and the other providers
+ FAIL  src/hub/components/search-results/ProviderResults.test.tsx > SearchResultsPage with extension search providers > says so for a provider with no results, and when its search failed for another reason
+ FAIL  src/hub/components/search-results/ProviderResults.test.tsx > SearchResultsPage with extension search providers > keeps the provider results when the catalogue search fails
+ FAIL  src/hub/components/search-results/ProviderResults.test.tsx > SearchResultsPage with extension search providers > drops a reply for an earlier query, and cancels its request
+ FAIL  src/hub/components/search-results/ProviderResults.test.tsx > SearchResultsPage with extension search providers > tries a failed provider again without searching the others again
+ FAIL  src/hub/components/search-results/ProviderResults.test.tsx > SearchResultsPage with extension search providers > loads the next page with the cursor, skips a repeated id, and keeps the results when a page fails
+ FAIL  src/hub/components/search-results/ProviderResults.test.tsx > SearchResultsPage with extension search providers > stops offering more results at 50
+ FAIL  src/hub/components/search-results/ProviderResults.test.tsx > SearchResultsPage with extension search providers > opens an external link in a new tab and shows a result with no link as text
+ FAIL  src/hub/components/search-results/ProviderResults.test.tsx > SearchResultsPage with extension search providers > shows the logo of a provider beside its visible name, in the heading and on each result
+ FAIL  src/hub/components/search-results/ProviderResults.test.tsx > SearchResultsPage with extension search providers > shows no provider group without a query, and only the catalogue when no extension has a provider
+ FAIL  src/hub/components/search-results/ProviderResults.test.tsx > SearchResultsPage with extension search providers > counts only the catalogue in the header when there are providers
+ FAIL  src/hub/components/search-results/SearchResultsPage.test.tsx > SearchResultsPage > prompts for a term when there is no query
+ FAIL  src/hub/components/search-results/SearchResultsPage.test.tsx > SearchResultsPage > shows a loading state while the search is in flight
+ FAIL  src/hub/components/search-results/SearchResultsPage.test.tsx > SearchResultsPage > renders grouped results with a count and the query echoed
+ FAIL  src/hub/components/search-results/SearchResultsPage.test.tsx > SearchResultsPage > deep-links into the resource when a result is clicked
+ FAIL  src/hub/components/search-results/SearchResultsPage.test.tsx > SearchResultsPage > shows an empty state when nothing matches
+ FAIL  src/hub/components/search-results/SearchResultsPage.test.tsx > SearchResultsPage > shows an error state when the search fails
+ FAIL  src/hub/components/search-results/SearchResultsPage.test.tsx > SearchResultsPage > shows only the results for the current query when an earlier search settles late
+TypeError: useSearchParams is not a function or its return value is not iterable
+ ❯ SearchResultsPage src/hub/components/search-results/SearchResultsPage.tsx:23:28
+     21|  */
+     22| export function SearchResultsPage({ searchService }: SearchResultsPage…
+     23|     const [searchParams] = useSearchParams();
+       |                            ^
+     24|     const query = searchParams.get('q')?.trim() ?? '';
+     25|
+ ❯ Object.react_stack_bottom_frame ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:25904:20
+ ❯ renderWithHooks ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:7662:22
+ ❯ updateFunctionComponent ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:10166:19
+ ❯ beginWork ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:11778:18
+ ❯ runWithFiberInDEV ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:874:13
+ ❯ performUnitOfWork ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:17641:22
+ ❯ workLoopSync ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:17469:41
+ ❯ renderRootSync ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:17450:11
+ ❯ performWorkOnRoot ../../../../deps/node_modules/react-dom/cjs/react-dom-client.development.js:16583:35
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/360]⎯
+
+ FAIL  src/hub/components/section-header/SectionHeader.test.tsx > SectionHeader > encodes namespace and type segments containing reserved URL characters
+Error: expect(element).toHaveAttribute("href", "/namespace/my%20namespace") // element.getAttribute("href") === "/namespace/my%20namespace"
+
+Expected the element to have attribute:
+  href="/namespace/my%20namespace"
+Received:
+  href="/namespace/my namespace"
+ ❯ src/hub/components/section-header/SectionHeader.test.tsx:90:68
+     88|         );
+     89|
+     90|         expect(screen.getByRole('link', { name: 'my namespace' })).toH…
+       |                                                                    ^
+     91|             'href',
+     92|             '/namespace/my%20namespace'
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/360]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 4 unhandled errors during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: down
+ ❯ src/extensions/ExtensionScreenPage.test.tsx:81:39
+     79|
+     80| it('says so when the registry fails to load', async () => {
+     81|     renderWithRegistry(Promise.reject(new Error('down')));
+       |                                       ^
+     82|     expect(await screen.findByRole('alert')).toHaveTextContent('Extens…
+     83|     expect(screen.queryByText('Extension screen unavailable.')).not.to…
+ ❯ ../../../../deps/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:1632:35
+ ❯ ../../../../deps/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:2801:26
+ ❯ ../../../../deps/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:3338:20
+ ❯ runWithCancel ../../../../deps/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:3333:10
+ ❯ ../../../../deps/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:3318:20
+ ❯ runWithTimeout ../../../../deps/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:3276:10
+ ❯ ../../../../deps/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:3904:64
+
+This error originated in "src/extensions/ExtensionScreenPage.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: Error fetching extensions
+ ❯ src/extensions/ExtensionScreenPage.test.tsx:87:39
+     85|
+     86| it('asks the user to sign in when the registry gives 401', async () =>…
+     87|     renderWithRegistry(Promise.reject(new ExtensionRegistryError('Erro…
+       |                                       ^
+     88|     expect(await screen.findByRole('alert')).toHaveTextContent('Sign i…
+     89| });
+ ❯ ../../../../deps/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:1632:35
+ ❯ ../../../../deps/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:2801:26
+ ❯ ../../../../deps/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:3338:20
+ ❯ runWithCancel ../../../../deps/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:3333:10
+ ❯ ../../../../deps/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:3318:20
+ ❯ runWithTimeout ../../../../deps/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:3276:10
+ ❯ ../../../../deps/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:3904:64
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { signedOut: true }
+This error originated in "src/extensions/ExtensionScreenPage.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: down
+ ❯ src/extensions/ExtensionScreenPage.test.tsx:97:39
+     95|
+     96| it('has an h1 after the registry fails to load', async () => {
+     97|     renderWithRegistry(Promise.reject(new Error('down')));
+       |                                       ^
+     98|     await screen.findByText('Extensions could not be loaded.');
+     99|     expect(screen.getByRole('heading', { level: 1, name: 'Extension sc…
+ ❯ ../../../../deps/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:1632:35
+ ❯ ../../../../deps/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:2801:26
+ ❯ ../../../../deps/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:3338:20
+ ❯ runWithCancel ../../../../deps/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:3333:10
+ ❯ ../../../../deps/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:3318:20
+ ❯ runWithTimeout ../../../../deps/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:3276:10
+ ❯ ../../../../deps/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:3904:64
+
+This error originated in "src/extensions/ExtensionScreenPage.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: down
+ ❯ src/extensions/ExtensionScreenPage.test.tsx:130:76
+    128|
+    129| it.each([
+    130|     ['the registry fails to load', () => renderWithRegistry(Promise.re…
+       |                                                                            ^
+    131|     ['the screen is unknown', () => renderAt('/extensions/ext-1/nothin…
+    132| ])('names the region that holds the h1 when %s', async (_name, renderP…
+ ❯ src/extensions/ExtensionScreenPage.test.tsx:133:5
+ ❯ ../../../../deps/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:2885:79
+ ❯ ../../../../deps/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:1632:35
+ ❯ ../../../../deps/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:2801:26
+ ❯ ../../../../deps/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:3338:20
+ ❯ runWithCancel ../../../../deps/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:3333:10
+ ❯ ../../../../deps/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:3318:20
+
+This error originated in "src/extensions/ExtensionScreenPage.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  34 failed | 208 passed (242)
+      Tests  354 failed | 2714 passed (3068)
+     Errors  4 errors
+   Start at  07:54:31
+   Duration  18.12s (environment 40%, transform 23%, import 13%, tests 13%, setup 10%, worker 1%)
+
+Environment  jsdom was created 242 times · 87.24s total, 40% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /private/tmp/calm-guide-pilot/revised-mobile/mobile-B/repo/calm-hub-ui
+npm error workspace calm-hub-ui@0.2.0
+npm error location /private/tmp/calm-guide-pilot/revised-mobile/mobile-B/repo/calm-hub-ui
+npm error command failed
+npm error command sh -c vitest run

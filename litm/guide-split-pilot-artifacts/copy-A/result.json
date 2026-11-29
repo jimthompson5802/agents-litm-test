@@ -1,0 +1,19 @@
+{
+  "task": "copy",
+  "variant": "A",
+  "thread": "01a22750-9cd8-7ce2-8f82-0ca6934cb6b1",
+  "rollout": "/Users/jim/.codex/sessions/2026/11/29/rollout-2026-11-29T07-38-45-01a22750-9cd8-7ce2-8f82-0ca6934cb6b1.jsonl",
+  "input_tokens": 74052,
+  "cached_input_tokens": 62848,
+  "output_tokens": 221,
+  "uncached_input_tokens": 11204,
+  "requests": 3,
+  "checks": {
+    "exact_edit": true,
+    "scope": true
+  },
+  "full_pass": true,
+  "guide_output_evidence": {
+    "calm-hub-ui/AGENTS.md": false
+  }
+}

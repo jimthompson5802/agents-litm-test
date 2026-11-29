@@ -1,0 +1,1 @@
+In `ControlDetailSection`, show Requirement and Configuration as tabs on mobile. Preserve the desktop layout and add tests. Only edit `calm-hub-ui/src/hub/components/control-detail-section/ControlDetailSection.tsx`, `calm-hub-ui/src/hub/components/control-detail-section/ControlDetailSection.test.tsx`. Leave changes uncommitted.
