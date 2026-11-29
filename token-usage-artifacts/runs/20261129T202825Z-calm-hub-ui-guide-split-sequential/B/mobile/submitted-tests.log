@@ -1,0 +1,45 @@
+npm warn Unknown env config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> calm-hub-ui@0.2.0 test
+> vitest run src/hub/components/control-detail-section/ControlDetailSection.test.tsx
+
+
+ RUN  v5.0.5 /Users/jim/Desktop/genai/agents-litm-test/litm/runs/20261129T202825Z-calm-hub-ui-guide-split-sequential/B/repo/calm-hub-ui
+
+ ❯ src/hub/components/control-detail-section/ControlDetailSection.test.tsx (21 tests | 1 failed) 352ms
+   ❯ ControlDetailSection (21)
+     ❯ mobile layout (3)
+       × opens Requirement by default and displays only the selected panel 22ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/hub/components/control-detail-section/ControlDetailSection.test.tsx > ControlDetailSection > mobile layout > opens Requirement by default and displays only the selected panel
+Error: expect(element).toHaveTextContent()
+
+Expected element to have text content:
+  {"type":"object","properties":{"role":{"type":"string"}}}
+Received:
+  RequirementNo data
+ ❯ src/hub/components/control-detail-section/ControlDetailSection.test.tsx:178:75
+    176|             const requirementTab = screen.getByRole('tab', { name: 'Re…
+    177|             const configurationTab = await screen.findByRole('tab', { …
+    178|             expect(screen.getByRole('tabpanel', { name: 'Requirement' …
+       |                                                                           ^
+    179|             expect(screen.queryByRole('tabpanel', { name: 'Configurati…
+    180|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 20 passed (21)
+   Start at  15:32:19
+   Duration  706ms (tests 54%, environment 33%, setup 7%, import 4%, transform 2%)
+
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /Users/jim/Desktop/genai/agents-litm-test/litm/runs/20261129T202825Z-calm-hub-ui-guide-split-sequential/B/repo/calm-hub-ui
+npm error workspace calm-hub-ui@0.2.0
+npm error location /Users/jim/Desktop/genai/agents-litm-test/litm/runs/20261129T202825Z-calm-hub-ui-guide-split-sequential/B/repo/calm-hub-ui
+npm error command failed
+npm error command sh -c vitest run src/hub/components/control-detail-section/ControlDetailSection.test.tsx
