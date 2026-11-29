@@ -1,0 +1,33 @@
+diff --git a/calm-hub-ui/src/theme/colors.ts b/calm-hub-ui/src/theme/colors.ts
+index dfdf54cf..ddcbdc10 100644
+--- a/calm-hub-ui/src/theme/colors.ts
++++ b/calm-hub-ui/src/theme/colors.ts
+@@ -35,7 +35,7 @@ export const colors = {
+         base: 'var(--calm-bg-base)',
+         secondary: 'var(--calm-bg-secondary)',
+         tertiary: 'var(--calm-bg-tertiary)',
+-        card: '#ffffff',
++        card: 'var(--calm-bg-card)',
+     },
+ 
+     // Text colors
+diff --git a/calm-hub-ui/src/theme/theme.css b/calm-hub-ui/src/theme/theme.css
+index 02338772..55dc21a5 100644
+--- a/calm-hub-ui/src/theme/theme.css
++++ b/calm-hub-ui/src/theme/theme.css
+@@ -37,6 +37,7 @@
+ 
+     /* Surfaces */
+     --calm-bg-base: #ffffff;
++    --calm-bg-card: #ffffff;
+     --calm-bg-secondary: #f8fafc;
+     --calm-bg-tertiary: #f1f5f9;
+ 
+@@ -190,6 +191,7 @@
+ 
+     /* Surfaces */
+     --calm-bg-base: #0F172A;
++    --calm-bg-card: #1E293B;
+     --calm-bg-secondary: #1E293B;
+     --calm-bg-tertiary: #334155;
+ 

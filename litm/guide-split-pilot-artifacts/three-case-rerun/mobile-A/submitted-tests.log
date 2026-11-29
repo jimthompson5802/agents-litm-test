@@ -1,0 +1,239 @@
+
+> calm-hub-ui@0.2.0 test
+> vitest run src/hub/components/control-detail-section/ControlDetailSection.test.tsx
+
+
+ RUN  v5.0.5 /private/tmp/calm-guide-pilot/three-case-rerun/mobile-A/repo/calm-hub-ui
+
+ ❯ src/hub/components/control-detail-section/ControlDetailSection.test.tsx (21 tests | 1 failed) 390ms
+   ❯ ControlDetailSection (21)
+     ❯ desktop layout (4)
+       × renders Requirement and Configuration columns side by side 70ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/hub/components/control-detail-section/ControlDetailSection.test.tsx > ControlDetailSection > desktop layout > renders Requirement and Configuration columns side by side
+TestingLibraryElementError: Unable to find an element with the text: {"type":"object","properties":{"role":{"type":"string"}}}. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"w-full h-full flex gap-4 bg-base-100"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex-1 min-w-0 min-h-0 flex flex-col rounded-[12px] overflow-hidden bg-base-100"[39m
+        [33mstyle[39m=[32m"border: 1px solid var(--calm-redesign-border);"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"px-4 sm:px-5 py-2.5 flex items-center justify-between gap-3 flex-wrap"[39m
+          [33mstyle[39m=[32m"border-bottom: 1px solid var(--calm-redesign-border);"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex items-center gap-3 min-w-0"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"text-xs font-semibold text-base-content/50 uppercase tracking-wider"[39m
+            [36m>[39m
+              [0mRequirement[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"inline-flex rounded-lg bg-base-300 p-0.5"[39m
+            [33mrole[39m=[32m"tablist"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-label[39m=[32m"Readable"[39m
+              [33maria-selected[39m=[32m"true"[39m
+              [33mclass[39m=[32m"p-1.5 rounded-md transition-colors bg-primary text-primary-content"[39m
+              [33mrole[39m=[32m"tab"[39m
+              [33mtitle[39m=[32m"Readable"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33mfill[39m=[32m"currentColor"[39m
+                [33mheight[39m=[32m"14"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-width[39m=[32m"0"[39m
+                [33mviewBox[39m=[32m"0 0 512 512"[39m
+                [33mwidth[39m=[32m"14"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M255.66 112c-77.94 0-157.89 45.11-220.83 135.33a16 16 0 0 0-.27 17.77C82.92 340.8 161.8 400 255.66 400c92.84 0 173.34-59.38 221.79-135.25a16.14 16.14 0 0 0 0-17.47C428.89 172.28 347.8 112 255.66 112"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"32"[39m
+                [36m/>[39m
+                [36m<circle[39m
+                  [33mcx[39m=[32m"256"[39m
+                  [33mcy[39m=[32m"256"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mr[39m=[32m"80"[39m
+                  [33mstroke-miterlimit[39m=[32m"10"[39m
+                  [33mstroke-width[39m=[32m"32"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-label[39m=[32m"Raw JSON"[39m
+              [33maria-selected[39m=[32m"false"[39m
+              [33mclass[39m=[32m"p-1.5 rounded-md transition-colors text-base-content/50 hover:text-base-content"[39m
+              [33mrole[39m=[32m"tab"[39m
+              [33mtitle[39m=[32m"Raw JSON"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33mfill[39m=[32m"currentColor"[39m
+                [33mheight[39m=[32m"14"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-width[39m=[32m"0"[39m
+                [33mviewBox[39m=[32m"0 0 512 512"[39m
+                [33mwidth[39m=[32m"14"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M160 368 32 256l128-112m192 224 128-112-128-112"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"32"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex-1 min-h-0 overflow-auto"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mdata-testid[39m=[32m"readable-json-view"[39m
+          [36m>[39m
+            [0mNo data[0m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex-1 min-w-0 min-h-0 flex flex-col rounded-[12px] overflow-hidden bg-base-100"[39m
+        [33mstyle[39m=[32m"border: 1px solid var(--calm-redesign-border);"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"px-4 sm:px-5 py-2.5 flex items-center justify-between gap-3 flex-wrap"[39m
+          [33mstyle[39m=[32m"border-bottom: 1px solid var(--calm-redesign-border);"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex items-center gap-3 min-w-0"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"text-xs font-semibold text-base-content/50 uppercase tracking-wider"[39m
+            [36m>[39m
+              [0mConfiguration[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"inline-flex rounded-lg bg-base-300 p-0.5"[39m
+            [33mrole[39m=[32m"tablist"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-label[39m=[32m"Readable"[39m
+              [33maria-selected[39m=[32m"true"[39m
+              [33mclass[39m=[32m"p-1.5 rounded-md transition-colors bg-primary text-primary-content"[39m
+              [33mrole[39m=[32m"tab"[39m
+              [33mtitle[39m=[32m"Readable"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33mfill[39m=[32m"currentColor"[39m
+                [33mheight[39m=[32m"14"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-width[39m=[32m"0"[39m
+                [33mviewBox[39m=[32m"0 0 512 512"[39m
+                [33mwidth[39m=[32m"14"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M255.66 112c-77.94 0-157.89 45.11-220.83 135.33a16 16 0 0 0-.27 17.77C82.92 340.8 161.8 400 255.66 400c92.84 0 173.34-59.38 221.79-135.25a16.14 16.14 0 0 0 0-17.47C428.89 172.28 347.8 112 255.66 112"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"32"[39m
+                [36m/>[39m
+                [36m<circle[39m
+                  [33mcx[39m=[32m"256"[39m
+                  [33mcy[39m=[32m"256"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mr[39m=[32m"80"[39m
+                  [33mstroke-miterlimit[39m=[32m"10"[39m
+                  [33mstroke-width[39m=[32m"32"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-label[39m=[32m"Raw JSON"[39m
+              [33maria-selected[39m=[32m"false"[39m
+              [33mclass[39m=[32m"p-1.5 rounded-md transition-colors text-base-content/50 hover:text-base-content"[39m
+              [33mrole[39m=[32m"tab"[39m
+              [33mtitle[39m=[32m"Raw JSON"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33mfill[39m=[32m"currentColor"[39m
+                [33mheight[39m=[32m"14"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-width[39m=[32m"0"[39m
+                [33mviewBox[39m=[32m"0 0 512 512"[39m
+                [33mwidth[39m=[32m"14"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M160 368 32 256l128-112m192 224 128-112-128-112"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"32"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex-1 min-h-0 overflow-auto"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mdata-testid[39m=[32m"readable-json-view"[39m
+          [36m>[39m
+            [0mNo data[0m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError ../../../../deps/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../../../deps/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../../../deps/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../../../deps/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/hub/components/control-detail-section/ControlDetailSection.test.tsx:117:27
+    115|             });
+    116|             expect(screen.queryByRole('tablist', { name: 'Control docu…
+    117|             expect(screen.getByText(JSON.stringify(requirementSchema))…
+       |                           ^
+    118|             expect(await screen.findByText(JSON.stringify(configJson))…
+    119|         });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 20 passed (21)
+   Start at  08:00:08
+   Duration  749ms (tests 56%, environment 30%, setup 7%, import 5%, transform 2%)
+
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /private/tmp/calm-guide-pilot/three-case-rerun/mobile-A/repo/calm-hub-ui
+npm error workspace calm-hub-ui@0.2.0
+npm error location /private/tmp/calm-guide-pilot/three-case-rerun/mobile-A/repo/calm-hub-ui
+npm error command failed
+npm error command sh -c vitest run src/hub/components/control-detail-section/ControlDetailSection.test.tsx

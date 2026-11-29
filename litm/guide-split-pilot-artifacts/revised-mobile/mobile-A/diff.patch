@@ -1,0 +1,188 @@
+diff --git a/calm-hub-ui/src/hub/components/control-detail-section/ControlDetailSection.test.tsx b/calm-hub-ui/src/hub/components/control-detail-section/ControlDetailSection.test.tsx
+index 25abd24e..aa801cf7 100644
+--- a/calm-hub-ui/src/hub/components/control-detail-section/ControlDetailSection.test.tsx
++++ b/calm-hub-ui/src/hub/components/control-detail-section/ControlDetailSection.test.tsx
+@@ -89,10 +89,15 @@ function setupMocks({
+ // ── Tests ─────────────────────────────────────────────────
+ 
+ describe('ControlDetailSection', () => {
++    let restoreViewport: () => void;
++
+     beforeEach(() => {
+         vi.clearAllMocks();
++        restoreViewport = mockViewport(false);
+     });
+ 
++    afterEach(() => restoreViewport());
++
+     // ──────────────────────────────────────────────────
+     // Desktop: side-by-side columns
+     // ──────────────────────────────────────────────────
+@@ -105,7 +110,8 @@ describe('ControlDetailSection', () => {
+                 expect(screen.getByText('Requirement')).toBeInTheDocument();
+                 expect(screen.getByText('Configuration')).toBeInTheDocument();
+             });
+-            // Both panels render at once (not tabbed).
++            expect(screen.queryByRole('tablist', { name: 'Control documents' })).not.toBeInTheDocument();
++            expect(screen.queryByRole('tabpanel')).not.toBeInTheDocument();
+             expect(screen.getAllByTestId('readable-json-view')).toHaveLength(2);
+         });
+ 
+@@ -151,6 +157,65 @@ describe('ControlDetailSection', () => {
+     // ──────────────────────────────────────────────────
+     // Mobile: Requirement / Configuration tabs
+     // ──────────────────────────────────────────────────
++    describe('mobile layout', () => {
++        beforeEach(() => {
++            mockViewport(true);
++        });
++
++        it('opens Requirement and switches to Configuration and back', async () => {
++            setupMocks();
++            const user = userEvent.setup();
++            render(<ControlDetailSection controlData={controlData} viewMode="readable" />);
++
++            const requirement = screen.getByRole('tab', { name: 'Requirement', selected: true });
++            const configuration = await screen.findByRole('tab', { name: 'Configuration', selected: false });
++            expect(screen.getByRole('tabpanel', { name: 'Requirement' })).toHaveTextContent('"role"');
++            expect(screen.getAllByRole('tabpanel')).toHaveLength(1);
++            expect(screen.getAllByTestId('readable-json-view')).toHaveLength(1);
++
++            await user.click(configuration);
++            expect(configuration).toHaveAttribute('aria-selected', 'true');
++            expect(requirement).toHaveAttribute('aria-selected', 'false');
++            expect(screen.getByRole('tabpanel', { name: 'Configuration' })).toHaveTextContent('"algorithm":"AES"');
++            expect(screen.getAllByRole('tabpanel')).toHaveLength(1);
++            expect(screen.getAllByTestId('readable-json-view')).toHaveLength(1);
++
++            await user.click(requirement);
++            expect(screen.getByRole('tab', { name: 'Requirement', selected: true })).toBe(requirement);
++            expect(screen.getByRole('tabpanel', { name: 'Requirement' })).toHaveTextContent('"role"');
++        });
++
++        it('shows a single Requirement tab with no configurations', async () => {
++            setupMocks({ configs: [] });
++            render(<ControlDetailSection controlData={controlData} viewMode="readable" />);
++
++            await screen.findByText(JSON.stringify(requirementSchema));
++            expect(screen.getAllByRole('tab')).toEqual([
++                screen.getByRole('tab', { name: 'Requirement', selected: true }),
++            ]);
++            expect(screen.getByRole('tabpanel', { name: 'Requirement' })).toBeInTheDocument();
++        });
++
++        it('resets to Requirement when switching controls, including when returning to a previous control', async () => {
++            setupMocks();
++            const user = userEvent.setup();
++            const { rerender } = render(<ControlDetailSection controlData={controlData} />);
++
++            await user.click(await screen.findByRole('tab', { name: 'Configuration' }));
++            expect(screen.getByRole('tabpanel', { name: 'Configuration' })).toBeInTheDocument();
++
++            for (const control of [{ ...controlData, controlId: 2 }, controlData]) {
++                rerender(<ControlDetailSection controlData={control} />);
++                await screen.findByRole('tab', { name: 'Configuration', selected: false });
++                expect(screen.getByRole('tab', { name: 'Requirement', selected: true })).toBeInTheDocument();
++                expect(screen.getByRole('tabpanel', { name: 'Requirement' })).toBeInTheDocument();
++            }
++        });
++    });
++
++    // ──────────────────────────────────────────────────
++    // Initial data loading
++    // ──────────────────────────────────────────────────
+     describe('initial data loading', () => {
+         it('fetches requirement versions and configurations on mount', async () => {
+             setupMocks();
+diff --git a/calm-hub-ui/src/hub/components/control-detail-section/ControlDetailSection.tsx b/calm-hub-ui/src/hub/components/control-detail-section/ControlDetailSection.tsx
+index 97ad9e9c..fc753860 100644
+--- a/calm-hub-ui/src/hub/components/control-detail-section/ControlDetailSection.tsx
++++ b/calm-hub-ui/src/hub/components/control-detail-section/ControlDetailSection.tsx
+@@ -1,4 +1,4 @@
+-import { useMemo, useState } from 'react';
++import { useId, useMemo, useState } from 'react';
+ import { ViewToggle } from './ViewToggle.js';
+ import { OptionSelect } from './OptionSelect.js';
+ import { ReadableControlDoc } from './ReadableControlDoc.js';
+@@ -6,6 +6,7 @@ import { ControlSectionColumn } from './ControlSectionColumn.js';
+ import { ControlConfigurationDoc, ControlData, ControlRequirementDoc } from '../../../model/control.js';
+ import { JsonRenderer } from '../json-renderer/JsonRenderer.js';
+ import { ControlService } from '../../../service/control-service.js';
++import { useIsMobile } from '../../../hooks/useMediaQuery.js';
+ import { useControlDocuments } from './useControlDocuments.js';
+ 
+ export type ViewMode = 'readable' | 'raw';
+@@ -23,10 +24,19 @@ interface ControlDetailSectionProps {
+ 
+ /**
+  * Requirement and Configuration for a selected control. Desktop shows the two
+- * side by side. Each keeps its own version pickers and
++ * side by side. Mobile shows them as tabs. Each keeps its own version pickers and
+  * its own readable/raw state.
+  */
+ export function ControlDetailSection({ controlData, viewMode }: ControlDetailSectionProps) {
++    const isMobile = useIsMobile();
++    const panelId = useId();
++    const { domain, controlId } = controlData;
++    const controlKey = `${domain}|${controlId}`;
++    const [selection, setSelection] = useState({ controlKey, tab: 'Requirement' });
++    if (selection.controlKey !== controlKey) {
++        setSelection({ controlKey, tab: 'Requirement' });
++    }
++
+     const controlService = useMemo(() => new ControlService(), []);
+ 
+     const {
+@@ -98,6 +108,52 @@ export function ControlDetailSection({ controlData, viewMode }: ControlDetailSec
+             </>
+         ) : null;
+ 
++    if (isMobile) {
++        const activeTab = showConfig && selection.controlKey === controlKey ? selection.tab : 'Requirement';
++        const isRequirement = activeTab === 'Requirement';
++        const tabs = showConfig ? ['Requirement', 'Configuration'] : ['Requirement'];
++        const picker = isRequirement ? reqPicker : configPicker;
++        const mode = isRequirement ? reqViewMode : cfgViewMode;
++        const setMode = isRequirement ? setReqViewMode : setCfgViewMode;
++
++        return (
++            <div className="w-full h-full min-h-0 flex flex-col gap-3 bg-base-100">
++                <div role="tablist" aria-label="Control documents" className="flex shrink-0 rounded-lg bg-base-300 p-0.5">
++                    {tabs.map((tab) => (
++                        <button
++                            key={tab}
++                            id={`${panelId}-${tab}`}
++                            type="button"
++                            role="tab"
++                            aria-selected={tab === activeTab}
++                            aria-controls={panelId}
++                            className="flex-1 rounded-md px-3 py-2 text-sm font-semibold aria-selected:bg-primary aria-selected:text-primary-content"
++                            onClick={() => setSelection({ controlKey, tab })}
++                        >
++                            {tab}
++                        </button>
++                    ))}
++                </div>
++                <div
++                    role="tabpanel"
++                    id={panelId}
++                    aria-labelledby={`${panelId}-${activeTab}`}
++                    className="flex flex-1 min-h-0 flex-col gap-3"
++                >
++                    {(picker || viewMode === undefined) && (
++                        <div className="flex flex-wrap items-center gap-3">
++                            {picker}
++                            {viewMode === undefined && <ViewToggle mode={mode} onChange={setMode} />}
++                        </div>
++                    )}
++                    <div className="flex-1 min-h-0 overflow-auto">
++                        {renderBody(isRequirement ? requirementJson : configJson, viewMode ?? mode)}
++                    </div>
++                </div>
++            </div>
++        );
++    }
++
+     // ── Desktop: Requirement and Configuration side by side ─────────────────
+     return (
+         <div className="w-full h-full flex gap-4 bg-base-100">

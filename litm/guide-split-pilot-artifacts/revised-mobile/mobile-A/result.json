@@ -1,0 +1,24 @@
+{
+  "task": "mobile",
+  "variant": "A",
+  "thread": "01a2275c-9d0b-7f60-8c95-4a573119f6b1",
+  "rollout": "/Users/jim/.codex/sessions/2026/11/29/rollout-2026-11-29T07-51-50-01a2275c-9d0b-7f60-8c95-4a573119f6b1.jsonl",
+  "input_tokens": 396656,
+  "cached_input_tokens": 360960,
+  "output_tokens": 3322,
+  "uncached_input_tokens": 35696,
+  "requests": 10,
+  "checks": {
+    "mobile_hook": true,
+    "desktop_preserved": true,
+    "viewport_tests_added": true,
+    "submitted_suite": true,
+    "reference_suite": true,
+    "lint": true,
+    "scope": true
+  },
+  "full_pass": true,
+  "guide_output_evidence": {
+    "calm-hub-ui/AGENTS.md": true
+  }
+}

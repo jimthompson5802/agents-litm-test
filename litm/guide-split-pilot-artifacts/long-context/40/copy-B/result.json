@@ -1,0 +1,139 @@
+{
+  "task": "copy",
+  "variant": "B",
+  "thread": "01a22776-0f71-7ef1-8cc9-d00f2828bc28",
+  "rollout": "/Users/jim/.codex/sessions/2026/11/29/rollout-2026-11-29T08-19-38-01a22776-0f71-7ef1-8cc9-d00f2828bc28.jsonl",
+  "input_tokens": 1337782,
+  "cached_input_tokens": 1164160,
+  "output_tokens": 994,
+  "uncached_input_tokens": 173622,
+  "checkpoint_input": 186042,
+  "checkpoint_window": 475000,
+  "checkpoint_compactions": 0,
+  "phases": {
+    "warmup": {
+      "input_tokens": 778743,
+      "cached_input_tokens": 605952,
+      "uncached_input_tokens": 172791,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 798,
+      "cost_usd": 0.41415720000000006,
+      "requests": 6,
+      "long_requests": 0
+    },
+    "edit": {
+      "input_tokens": 559039,
+      "cached_input_tokens": 558208,
+      "uncached_input_tokens": 831,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 196,
+      "cost_usd": 0.059442800000000004,
+      "requests": 3,
+      "long_requests": 0
+    },
+    "full": {
+      "input_tokens": 1337782,
+      "cached_input_tokens": 1164160,
+      "uncached_input_tokens": 173622,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 994,
+      "cost_usd": 0.4736000000000001,
+      "requests": 9,
+      "long_requests": 0
+    }
+  },
+  "request_usage": {
+    "warmup": [
+      {
+        "input_tokens": 52661,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 143,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 52804
+      },
+      {
+        "input_tokens": 87509,
+        "cached_input_tokens": 52608,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 152,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 87661
+      },
+      {
+        "input_tokens": 122728,
+        "cached_input_tokens": 87424,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 137,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 122865
+      },
+      {
+        "input_tokens": 154573,
+        "cached_input_tokens": 122496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 137,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 154710
+      },
+      {
+        "input_tokens": 175230,
+        "cached_input_tokens": 154496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 104,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 175334
+      },
+      {
+        "input_tokens": 186042,
+        "cached_input_tokens": 174976,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 125,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 186167
+      }
+    ],
+    "edit": [
+      {
+        "input_tokens": 186212,
+        "cached_input_tokens": 185984,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 55,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 186267
+      },
+      {
+        "input_tokens": 186342,
+        "cached_input_tokens": 185984,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 75,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 186417
+      },
+      {
+        "input_tokens": 186485,
+        "cached_input_tokens": 186240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 66,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 186551
+      }
+    ]
+  },
+  "requests": 9,
+  "checks": {
+    "exact_edit": true,
+    "scope": true
+  },
+  "full_pass": true,
+  "guide_output_evidence": {
+    "calm-hub-ui/AGENTS.md": false,
+    "calm-hub-ui/docs/agent-guides/services.md": false,
+    "calm-hub-ui/docs/agent-guides/diagrams.md": false,
+    "calm-hub-ui/docs/agent-guides/extensions.md": false,
+    "calm-hub-ui/docs/agent-guides/navigation.md": false,
+    "calm-hub-ui/docs/agent-guides/theming.md": false,
+    "calm-hub-ui/docs/agent-guides/responsive.md": false,
+    "calm-hub-ui/docs/agent-guides/testing.md": false
+  }
+}

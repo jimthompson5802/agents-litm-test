@@ -1,0 +1,21 @@
+{
+  "task": "theme",
+  "variant": "A",
+  "thread": "01a22762-9574-78b2-8379-2b02dc0d5ed0",
+  "rollout": "/Users/jim/.codex/sessions/2026/11/29/rollout-2026-11-29T07-58-21-01a22762-9574-78b2-8379-2b02dc0d5ed0.jsonl",
+  "input_tokens": 164844,
+  "cached_input_tokens": 141952,
+  "output_tokens": 762,
+  "uncached_input_tokens": 22892,
+  "requests": 5,
+  "checks": {
+    "shared_variable": true,
+    "light_value": true,
+    "dark_value": true,
+    "scope": true
+  },
+  "full_pass": true,
+  "guide_output_evidence": {
+    "calm-hub-ui/AGENTS.md": true
+  }
+}

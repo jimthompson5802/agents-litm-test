@@ -1,0 +1,11 @@
+diff --git a/calm-hub-ui/litm-fixture1.md b/calm-hub-ui/litm-fixture1.md
+index 3a5d38e1..0f91b18f 100644
+--- a/calm-hub-ui/litm-fixture1.md
++++ b/calm-hub-ui/litm-fixture1.md
+@@ -1,5 +1,5 @@
+ # Export notes
+ 
+-The report is avialable.
++The report is available.
+ 
+ - [ ] Check the report

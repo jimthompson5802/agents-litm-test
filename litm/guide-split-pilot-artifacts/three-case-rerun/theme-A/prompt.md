@@ -1,0 +1,1 @@
+Make `colors.background.card` adapt to light and dark mode. Preserve its current light-mode color. Only edit `calm-hub-ui/src/theme/colors.ts`, `calm-hub-ui/src/theme/theme.css`. Leave changes uncommitted.
