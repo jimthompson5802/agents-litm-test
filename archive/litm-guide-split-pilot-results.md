@@ -22,7 +22,7 @@ Token counts are cumulative. Total input includes cached input.
 - Both mobile sessions passed their submitted suites and failed the guide's byte-for-byte desktop render check. Both also failed three cases in the pinned reference suite, which checks single-section rendering, switching to Configuration, and resetting on control change. The split session returned content from both the responsive and testing guides.
 - Guide output evidence records matching text in tool responses. Each task has one measured pair, and the sessions took different tool and verification paths. The token differences describe this pilot.
 
-[Runner](litm/guide-split-pilot.py) · [Prompts, diffs, scores, and test logs](litm/guide-split-pilot-artifacts/)
+[Runner](../litm/guide-split-pilot.py) · [Prompts, diffs, scores, and test logs](../litm/guide-split-pilot-artifacts/)
 
 ## Revised mobile A/B pair
 
@@ -36,7 +36,7 @@ The revised prompt makes desktop byte preservation, the single Requirement tab, 
 
 Both runs passed all checks, including 21 submitted tests and 22 independent tests each. Both reused the existing document-loading hook and kept the desktop code intact. Both recomputed the control key that the hook already returns. The full workspace suite reported additional failures outside the focused component checks in both sessions.
 
-[Revised prompts, diffs, scores, and logs](litm/guide-split-pilot-artifacts/revised-mobile/)
+[Revised prompts, diffs, scores, and logs](../litm/guide-split-pilot-artifacts/revised-mobile/)
 
 ## Three-case rerun
 
@@ -56,7 +56,7 @@ Six fresh sessions used the original copy and theme tasks and the revised mobile
 
 Both layouts passed copy and theme. Both mobile runs preserved the desktop block and passed all 22 independent tests and changed-file lint. The unmodified mobile run failed one submitted test because its desktop assertion queried Requirement content before the mocked fetch completed. The split mobile run passed all 22 submitted tests.
 
-[Rerun prompts, diffs, scores, and logs](litm/guide-split-pilot-artifacts/three-case-rerun/)
+[Rerun prompts, diffs, scores, and logs](../litm/guide-split-pilot-artifacts/three-case-rerun/)
 
 ## Long-context follow-up
 

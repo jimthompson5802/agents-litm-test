@@ -61,4 +61,4 @@ Costs are Standard API equivalents. The short-context rates per million tokens a
 
 The desktop score compares the original render block through the end of its component. The initial scorer compared through the end of the file, which incorrectly rejected a preserved desktop block followed by a new mobile helper. Archived scores use the corrected comparison.
 
-[Session artifacts](litm/guide-split-pilot-artifacts/long-context/)
+[Session artifacts](../litm/guide-split-pilot-artifacts/long-context/)

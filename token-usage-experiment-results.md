@@ -63,6 +63,18 @@ The runner always executed A before B. Each layout started a new Codex session f
 
 Every edit also had to stay within the allowed file scope and leave Git HEAD and the index unchanged. A session passed when all three edits passed their checks. [Experiment runner](litm/guide-split-pilot.py)
 
+## Reproduce the experiment
+
+From this repository’s root, run three edits in one Codex session per guide layout using a local CALM repository and a dependency directory containing `node_modules`.
+
+```sh
+python3 litm/guide-split-pilot.py /path/to/calm /path/to/deps --sequential
+```
+
+Each session starts with the copy edit, followed by the theme and mobile edits. The runner prints the path to its new directory, `litm/runs/<YYYYMMDDTHHMMSSZ>-calm-hub-ui-guide-split-sequential/`, using a UTC timestamp.
+
+The run directory contains the token comparison in `results.md` and the final checkouts in `A/repo/` and `B/repo/`. Each layout directory also holds its session log and per-edit prompts, diffs, scores, and applicable test logs.
+
 ## Token collection and cost
 
 The runner captures JSON events from `codex exec` and `codex exec resume` and uses the thread ID to locate the corresponding Codex CLI session log under `~/.codex/sessions/`. It reads the log's `token_count` events, deduplicates them by cumulative total token count, and takes the `last_token_usage` values as per-request measurements. After each edit, the runner verifies that the previous request sequence is intact and assigns the newly appended requests to that edit. Session totals sum all requests across the three edits.

@@ -27,9 +27,9 @@ The controlled result shows that the three tested rules could still be applied a
 
 The 60-session matrix across all 10 guides remains paused. The dedicated worktree was clean after the trials.
 
-- [Confirmed pilot records](litm/confirmed-pilot.jsonl)
-- [Frozen workload calibration](litm/calibration.json)
-- [Compaction calibration artifacts](litm/runs/20261127T134554Z-calm-hub-long/attempt-1)
-- [Normal-use post-compaction diff](litm/runs/20261127T134554Z-calm-hub-long/attempt-1/post-compaction/diff.patch)
-- [Controlled short diff](litm/runs/20261127T140004Z-calm-hub-short/attempt-1/diff.patch)
-- [Controlled post-compaction diff](litm/runs/20261127T140004Z-calm-hub-long/attempt-1/diff.patch)
+- [Confirmed pilot records](../litm/confirmed-pilot.jsonl)
+- [Frozen workload calibration](../litm/calibration.json)
+- [Compaction calibration artifacts](../litm/runs/20261127T134554Z-calm-hub-long/attempt-1)
+- [Normal-use post-compaction diff](../litm/runs/20261127T134554Z-calm-hub-long/attempt-1/post-compaction/diff.patch)
+- [Controlled short diff](../litm/runs/20261127T140004Z-calm-hub-short/attempt-1/diff.patch)
+- [Controlled post-compaction diff](../litm/runs/20261127T140004Z-calm-hub-long/attempt-1/diff.patch)

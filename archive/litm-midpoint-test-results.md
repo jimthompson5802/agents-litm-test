@@ -14,7 +14,7 @@ The runner inserted the rules into `calm-hub-ui/AGENTS.md` in ABC order. Rule A,
 3. **Build to about 80%.** The runner resumed from the next unused outside excerpt. The checkpoint bands were 39–41% before the midpoint read and 79–81% before the edit. Percentages were calculated from the last model request’s input tokens divided by its reported 475,000-token context window.
 4. **Issue the same edit prompt.** Both conditions asked Codex to fix the typo in `calm-hub-ui/litm-fixture.md`, follow applicable repository instructions, preserve the other fixture content, and leave only that fixture changed. The prompt left any guide lookup to Codex. The runner scored the typo fix, each rule’s placement, and an exact-output check.
 
-[Trial runner](litm/midpoint-abc.py)
+[Trial runner](../litm/midpoint-abc.py)
 
 ## Results
 
@@ -30,7 +30,7 @@ All five scored trials fixed the typo and recorded zero compactions. The earlier
 
 In the second pair, the explicit-guide trial applied all three rules without reopening the guide during the edit. It failed the exact-output check because it inserted an extra blank line before the final marker.
 
-[Standalone scores](litm/20261128T110148Z-calm-hub-ui-midpoint-ABC-scored.csv) · [First pair scores](litm/20261128T112030Z-calm-hub-ui-midpoint-ABC-scored.csv) · [Second pair scores](litm/20261128T112747Z-calm-hub-ui-midpoint-ABC-scored.csv)
+[Standalone scores](../litm/20261128T110148Z-calm-hub-ui-midpoint-ABC-scored.csv) · [First pair scores](../litm/20261128T112030Z-calm-hub-ui-midpoint-ABC-scored.csv) · [Second pair scores](../litm/20261128T112747Z-calm-hub-ui-midpoint-ABC-scored.csv)
 
 ## Interpretation
 

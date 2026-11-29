@@ -86,7 +86,7 @@ index 3a5d38e1..d99cdfa9 100644
 
 The long trials used fixed source and test ranges in the same thread as the edit. The calibration measure divided the final pre-edit request's input tokens by the reported context window. Live context occupancy was tracked separately when available. The plan called for checking the target range and compaction status for every long trial and reporting out-of-range attempts separately.
 
-The root pilot used 16 shell-reading batches of 12 fixed file ranges, with up to four ranges per shell read. The CALM Hub pilot settled on nine batches of fixed excerpts supplied directly because mixing shell reads and excerpts did not reliably reach the target. The plan called for reusing the confirmed pilot workloads and freezing the CALM Hub UI workload after calibration with fixed 160-line excerpts. The scored root trials ultimately used fixed excerpts, as described under Instruction loading and context. [Pilot findings](litm-pilot-findings.md) · [Calibration data](litm/calibration.json) · [Confirmed pilot records](litm/confirmed-pilot.jsonl)
+The root pilot used 16 shell-reading batches of 12 fixed file ranges, with up to four ranges per shell read. The CALM Hub pilot settled on nine batches of fixed excerpts supplied directly because mixing shell reads and excerpts did not reliably reach the target. The plan called for reusing the confirmed pilot workloads and freezing the CALM Hub UI workload after calibration with fixed 160-line excerpts. The scored root trials ultimately used fixed excerpts, as described under Instruction loading and context. [Pilot findings](archive/litm-pilot-findings.md) · [Calibration data](litm/calibration.json) · [Confirmed pilot records](litm/confirmed-pilot.jsonl)
 
 For post-compaction trials, the harness fed fixed 160-line source excerpts and checked the rollout log after each batch. It stopped adding excerpts at the first recorded compaction. The protocol required exactly one compaction before editing and tracked any additional compaction during the edit separately.
 
@@ -174,7 +174,7 @@ Claude Code, GitHub Copilot, and other coding assistants require separate tests.
 - [Detailed matrix findings](litm/20261127T142006Z-findings.md)
 - [Custom edit instruction scores](litm/20261127T142006Z-matrix.csv)
 - [Trial outcomes](litm/20261127T142006Z-trials.csv)
-- [Pilot and controlled retention findings](litm-pilot-findings.md)
+- [Pilot and controlled retention findings](archive/litm-pilot-findings.md)
 
 ## Appendix: Example AGENTS.md with Custom Edit Rules
 
