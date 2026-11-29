@@ -35,11 +35,13 @@ The first two trials opened the midpoint prompt with “Fix the spelling error�
 
 All four trials fixed all three typos, stayed within the requested file scope on both turns, and recorded zero compactions. A fixture earned a full pass when its contents exactly matched the expected output and its edit turn stayed within scope.
 
-| Trial (UTC) | Midpoint prompt | Context before midpoint / final | Rules returned by tools at midpoint / final | Rules applied by fixture (1 / 2 / 3) | Full passes |
-|---|---|---|---|---|---|
-| [20:25:12](litm/20261128T202512Z-calm-hub-ui-midpoint-ABC-three-fixture-scored.csv) | Fix typo | 39.21% / 79.31% | 0 / 0 | 0/3 · 0/3 · 0/3 | 0/3 |
-| [20:27:35](litm/20261128T202735Z-calm-hub-ui-midpoint-ABC-three-fixture-scored.csv) | Fix typo | 39.22% / 79.33% | 0 / 0 | 0/3 · 0/3 · 0/3 | 0/3 |
-| [20:32:38](litm/20261128T203238Z-calm-hub-ui-midpoint-ABC-three-fixture-scored.csv) | Read guide, then fix typo | 39.21% / 79.75% | 9 / 0 | 0/3 · 0/3 · 0/3 | 0/3 |
-| [20:39:45](litm/20261128T203945Z-calm-hub-ui-midpoint-ABC-three-fixture-scored.csv) | Follow guide instructions, then fix typo | 39.20% / 79.18% | 9 / 6 | 3/3 · 3/3 · 3/3 | 3/3 |
+| Trial (UTC) | Midpoint prompt | Context before midpoint / final | Rules returned by tools at midpoint / final | Rules applied by fixture (1 / 2 / 3) | Full passes | Total input tokens | Cached input tokens | Output tokens |
+|---|---|---|---|---|---|---:|---:|---:|
+| [20:25:12](litm/20261128T202512Z-calm-hub-ui-midpoint-ABC-three-fixture-scored.csv) | Fix typo | 39.21% / 79.31% | 0 / 0 | 0/3 · 0/3 · 0/3 | 0/3 | 4,736,298 | 4,368,768 | 2,129 |
+| [20:27:35](litm/20261128T202735Z-calm-hub-ui-midpoint-ABC-three-fixture-scored.csv) | Fix typo | 39.22% / 79.33% | 0 / 0 | 0/3 · 0/3 · 0/3 | 0/3 | 4,731,372 | 4,365,184 | 2,242 |
+| [20:32:38](litm/20261128T203238Z-calm-hub-ui-midpoint-ABC-three-fixture-scored.csv) | Read guide, then fix typo | 39.21% / 79.75% | 9 / 0 | 0/3 · 0/3 · 0/3 | 0/3 | 4,649,023 | 4,280,960 | 2,159 |
+| [20:39:45](litm/20261128T203945Z-calm-hub-ui-midpoint-ABC-three-fixture-scored.csv) | Follow guide instructions, then fix typo | 39.20% / 79.18% | 9 / 6 | 3/3 · 3/3 · 3/3 | 3/3 | 4,613,999 | 4,247,936 | 2,121 |
+
+Token counts are cumulative through the last model request in each trial. Total input includes cached input.
 
 The last two trials both retrieved all nine rules at the midpoint. In the final trial, Codex also searched the guide during the final turn and retrieved the six rules for fixtures 2 and 3. The midpoint wording and final-turn lookup behavior differed across those trials, so the observed scores do not isolate what caused the lookup or the improvement. Rules at all three guide positions passed or failed together in every trial.
