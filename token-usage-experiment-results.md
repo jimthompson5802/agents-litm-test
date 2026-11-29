@@ -1,6 +1,10 @@
 # Codex CLI token usage with a single guide and split topic guides
 
-Across five paired runs on November 29, 2026, the split guide (Layout B) cost an estimated **$0.8287**, compared with **$1.0423** for the single guide (Layout A). B cost **20.5% less** overall and was cheaper in every pair. A passed all 15 edit evaluations. B passed 14 of 15.
+## Abstract
+
+This experiment tested whether splitting a large `AGENTS.md` into a short index and seven topic guides could reduce Codex CLI token costs. In five paired runs on the same CALM Hub UI revision, each layout received the same three edit prompts in a single session using GPT‑6.2 Sol at low reasoning effort. Estimated costs were calculated from logged token usage at standard API rates.
+
+The split layout cost less in all five runs and **20.5% less overall**. It passed 14 of 15 edit evaluations, compared with 15 of 15 for the original guide. The results suggest that topic guides can lower costs in this workflow. The experiment used one repository and a fixed sequence of three edits, so savings and test outcomes may differ elsewhere.
 
 ## Experiment design
 
@@ -77,7 +81,7 @@ Costs and percentage differences are calculated before rounding. The overall per
 
 ## Results
 
-Run identifiers below use UTC timestamps. The table covers the five completed paired runs.
+Run identifiers below use UTC timestamps. The table covers the five completed paired runs on November 29, 2026.
 
 | Run | Layout A status | A cost | Layout B status | B cost | Cost difference (A − B) | B cost reduction |
 |---|---|---:|---|---:|---:|---:|
@@ -128,8 +132,10 @@ Layout B's only failed edit was the mobile edit in run 2. Its submitted Vitest s
 
 ## Interpretation
 
+In this experiment, splitting a large `AGENTS.md` into a short index and task-specific guides reduced estimated Codex CLI token costs by 20.5%. The five paired runs used one repository and the same three edits in the same sequence, so the size of the savings and the effect on test outcomes may differ in other repositories or workflows.
+
 The split guide used about 25% fewer input tokens and made 16 fewer model requests across the five pairs. The mobile edit accounted for about 74% of the estimated cost savings. In run 2, B used more total input tokens than A but still cost less because it used fewer uncached input and output tokens. The large price difference between cached and uncached input makes the token mix important when comparing costs.
 
-Among the four pairs where both layouts passed all three edits, B still cost 21.5% less in aggregate. The one submitted-suite failure leaves a quality difference in the observed results. Five pairs on one checkout, with a fixed layout order and three edits sharing a session, leave uncertainty about whether the savings or pass rates would carry over to other tasks. The sessions also chose different tool and verification paths, so the observed savings combine the guide layout with the behavior it elicited.
+Among the four pairs where both layouts passed all three edits, B still cost 21.5% less in aggregate. The one submitted-suite failure leaves a quality difference in the observed results. The runner always tested A before B, and the sessions chose different tool and verification paths. The experiment measures the cost of each layout and the work Codex performed with it.
 
 The scored exports contain 30 per-edit rows and 10 session totals. Use the `full` rows for session-level aggregation. [Scored CSV](litm/calm-hub-ui-guide-split-sequential-scored.csv) · [Scored JSONL](litm/calm-hub-ui-guide-split-sequential-scored.jsonl)
