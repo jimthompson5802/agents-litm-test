@@ -57,3 +57,7 @@ Six fresh sessions used the original copy and theme tasks and the revised mobile
 Both layouts passed copy and theme. Both mobile runs preserved the desktop block and passed all 22 independent tests and changed-file lint. The unmodified mobile run failed one submitted test because its desktop assertion queried Requirement content before the mocked fetch completed. The split mobile run passed all 22 submitted tests.
 
 [Rerun prompts, diffs, scores, and logs](litm/guide-split-pilot-artifacts/three-case-rerun/)
+
+## Long-context follow-up
+
+The [long-context results](litm-guide-split-long-context-results.md) contain the 40% and 80% target runs, raw phase-level counts, per-request API-equivalent costs, and pass scores.

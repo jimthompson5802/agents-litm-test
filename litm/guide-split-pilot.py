@@ -112,6 +112,11 @@ def test_panel(repo, log):
         ).returncode == 0
 
 
+def desktop_preserved(panel, original):
+    return (DESKTOP in panel
+            and panel.split(DESKTOP, 1)[1].startswith(original.split(DESKTOP, 1)[1]))
+
+
 def score(repo, folder, task, original, revised_mobile):
     if task == "copy":
         return {"exact_edit": (repo / COPY).read_text() == ORIGINAL.replace("avialable", "available")}
@@ -128,7 +133,7 @@ def score(repo, folder, task, original, revised_mobile):
     tests = (repo / TEST).read_text()
     checks = {
         "mobile_hook": "useIsMobile()" in panel,
-        "desktop_preserved": DESKTOP in panel and panel.split(DESKTOP, 1)[1] == original[PANEL].split(DESKTOP, 1)[1],
+        "desktop_preserved": desktop_preserved(panel, original[PANEL]),
         "viewport_tests_added": tests != original[TEST] and bool(re.search(r"matchMedia|mockViewport", tests)),
         "submitted_suite": test_panel(repo, folder / "submitted-tests.log"),
     }
@@ -173,7 +178,61 @@ def prepare(source, folder, task, variant, deps):
     return repo
 
 
-def run(folder, repo, task, variant, revised_mobile):
+def codex_turn(repo, stem, prompt, thread):
+    args = ["codex", "-a", "never", "-m", "gpt-6.2-sol", "-c",
+            'model_reasoning_effort="low"', "-s", "workspace-write", "exec"]
+    args += ["resume", "--json", thread] if thread else ["--json"]
+    with stem.with_suffix(".jsonl").open("w") as out, stem.with_suffix(".stderr.log").open("w") as err:
+        subprocess.run([*args, "-"], input=prompt, text=True, cwd=repo,
+                       stdout=out, stderr=err, check=True, timeout=300)
+    messages = [json.loads(line) for line in stem.with_suffix(".jsonl").read_text().splitlines()]
+    observed = next(message["thread_id"] for message in messages if message["type"] == "thread.started")
+    if thread and observed != thread:
+        raise ValueError("Codex resumed a different conversation")
+    if not any(message["type"] == "turn.completed" for message in messages):
+        raise ValueError("Codex turn did not complete")
+    return observed
+
+
+def read_rollout(thread):
+    path = next((Path.home() / ".codex/sessions").rglob(f"*{thread}.jsonl"))
+    events = [json.loads(line) for line in path.read_text().splitlines()]
+    return path, [dict(event["payload"], rollout_type=event["type"]) for event in events]
+
+
+def request_usage(entries):
+    seen = set()
+    requests = []
+    for entry in entries:
+        info = entry.get("info") if entry.get("type") == "token_count" else None
+        if info and info["total_token_usage"]["total_tokens"] not in seen:
+            seen.add(info["total_token_usage"]["total_tokens"])
+            requests.append(info["last_token_usage"])
+    return requests
+
+
+def summarize_usage(requests):
+    totals = dict(input_tokens=0, cached_input_tokens=0, uncached_input_tokens=0,
+                  cache_write_input_tokens=0, output_tokens=0, cost_usd=0, requests=len(requests),
+                  long_requests=0)
+    for request in requests:
+        inputs = request["input_tokens"]
+        cached = request["cached_input_tokens"]
+        writes = request.get("cache_write_input_tokens", 0)
+        output = request["output_tokens"]
+        long = inputs > 272_000
+        totals["input_tokens"] += inputs
+        totals["cached_input_tokens"] += cached
+        totals["uncached_input_tokens"] += inputs - cached
+        totals["cache_write_input_tokens"] += writes
+        totals["output_tokens"] += output
+        totals["long_requests"] += long
+        input_cost = 2 * (inputs - cached - writes) + .10 * cached + 2.50 * writes
+        totals["cost_usd"] += (input_cost * (2 if long else 1) + output * (15 if long else 10)) / 1_000_000
+    return totals
+
+
+def run(folder, repo, task, variant, revised_mobile, warmups=()):
     prompt, allowed = TASKS[task]
     if revised_mobile:
         prompt = REVISED_MOBILE
@@ -181,16 +240,17 @@ def run(folder, repo, task, variant, revised_mobile):
     (folder / "prompt.md").write_text(prompt + "\n")
     before = command(repo, "git", "rev-parse", "HEAD").strip()
     original = {path: (repo / path).read_text() for path in allowed}
-    with (folder / "events.jsonl").open("w") as out, (folder / "stderr.log").open("w") as err:
-        subprocess.run(
-            ["codex", "-a", "never", "-m", "gpt-6.2-sol", "-c", 'model_reasoning_effort="low"',
-             "-s", "workspace-write", "exec", "--json", "-"],
-            input=prompt, text=True, cwd=repo, stdout=out, stderr=err, check=True, timeout=300,
-        )
-    events = [json.loads(line) for line in (folder / "events.jsonl").read_text().splitlines()]
-    thread = next(event["thread_id"] for event in events if event["type"] == "thread.started")
-    rollout = next((Path.home() / ".codex/sessions").rglob(f"*{thread}.jsonl"))
-    entries = [json.loads(line)["payload"] for line in rollout.read_text().splitlines()]
+    thread = None
+    for index, warmup in enumerate(warmups):
+        thread = codex_turn(repo, folder / f"warmup-{index:02}", warmup, thread)
+    prior = read_rollout(thread)[1] if thread else []
+    if warmups:
+        if command(repo, "git", "status", "--porcelain"):
+            raise ValueError("Warm-up changed the checkout")
+        if any(entry.get("type") == "function_call" for entry in prior):
+            raise ValueError("Warm-up used tools")
+    thread = codex_turn(repo, folder / "events", prompt, thread)
+    rollout, entries = read_rollout(thread)
     usage = [entry["info"]["total_token_usage"] for entry in entries
              if entry.get("type") == "token_count" and entry.get("info")]
     last = usage[-1]
@@ -214,7 +274,25 @@ def run(folder, repo, task, variant, revised_mobile):
                 for entry in entries if entry.get("type") in
                 {"function_call_output", "custom_tool_call_output"}
             )
-    return dict(task=task, variant=variant, thread=thread, rollout=str(rollout), **counts,
+    phases = {}
+    if prior:
+        warmup_requests = request_usage(prior)
+        all_requests = request_usage(entries)
+        edit_requests = all_requests[len(warmup_requests):]
+        checkpoint = next(entry["info"] for entry in reversed(prior)
+                          if entry.get("type") == "token_count" and entry.get("info"))
+        phases = {
+            "checkpoint_input": warmup_requests[-1]["input_tokens"],
+            "checkpoint_window": checkpoint["model_context_window"],
+            "checkpoint_compactions": sum(
+                entry.get("type") == "context_compacted" or entry["rollout_type"] == "compacted"
+                for entry in prior
+            ),
+            "phases": {name: summarize_usage(requests) for name, requests in
+                       (("warmup", warmup_requests), ("edit", edit_requests), ("full", all_requests))},
+            "request_usage": {"warmup": warmup_requests, "edit": edit_requests},
+        }
+    return dict(task=task, variant=variant, thread=thread, rollout=str(rollout), **counts, **phases,
                 requests=len({item["total_tokens"] for item in usage}), checks=checks,
                 full_pass=all(checks.values()), guide_output_evidence=reads)
 
@@ -250,7 +328,15 @@ def main():
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--use-revised-mobile", action="store_true", help="Run all three tasks with the revised mobile rubric")
     modes.add_argument("--revised-mobile", action="store_true", help="Run only the revised mobile A/B pair")
+    parser.add_argument("--warmup-dir", type=Path)
+    parser.add_argument("--checkpoint", type=int, choices=(40, 80))
     args = parser.parse_args()
+    if bool(args.warmup_dir) != bool(args.checkpoint):
+        parser.error("--warmup-dir and --checkpoint are required together")
+    warmups = ()
+    if args.checkpoint:
+        indices = [*range(6), *(range(7, 13) if args.checkpoint == 80 else ())]
+        warmups = tuple((args.warmup_dir / f"turn-{index:02}.prompt").read_text() for index in indices)
     output = args.output.resolve()
     output.mkdir(parents=True)
     prepared = {}
@@ -278,13 +364,13 @@ def main():
                         repo = prepare(args.source.resolve(), folder, task, variant, args.deps.resolve())
                     print(f"Running {task} {variant} (attempt {attempt})", flush=True)
                     revised_mobile = task == "mobile" and (args.revised_mobile or args.use_revised_mobile)
-                    result = run(folder, repo, task, variant, revised_mobile)
+                    result = run(folder, repo, task, variant, revised_mobile, warmups)
                     (folder / "result.json").write_text(json.dumps(result, indent=2) + "\n")
                     results.append(result)
                 completed[task] = results
                 report(output, completed, schedule)
                 break
-            except (subprocess.SubprocessError, StopIteration, IndexError) as exc:
+            except (subprocess.SubprocessError, StopIteration, IndexError, ValueError) as exc:
                 (folder / "invalid.txt").write_text(str(exc) + "\n")
                 print(f"Invalid {task} {variant}: {exc}", flush=True)
 

@@ -1,0 +1,140 @@
+{
+  "task": "copy",
+  "variant": "A",
+  "thread": "01a22775-62f5-7e73-b5bf-e8860f45e42f",
+  "rollout": "/Users/jim/.codex/sessions/2026/11/29/rollout-2026-11-29T08-18-54-01a22775-62f5-7e73-b5bf-e8860f45e42f.jsonl",
+  "input_tokens": 1524747,
+  "cached_input_tokens": 1350912,
+  "output_tokens": 1069,
+  "uncached_input_tokens": 173835,
+  "checkpoint_input": 186092,
+  "checkpoint_window": 475000,
+  "checkpoint_compactions": 0,
+  "phases": {
+    "warmup": {
+      "input_tokens": 778906,
+      "cached_input_tokens": 606208,
+      "uncached_input_tokens": 172698,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 843,
+      "cost_usd": 0.4144468,
+      "requests": 6,
+      "long_requests": 0
+    },
+    "edit": {
+      "input_tokens": 745841,
+      "cached_input_tokens": 744704,
+      "uncached_input_tokens": 1137,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 226,
+      "cost_usd": 0.0790044,
+      "requests": 4,
+      "long_requests": 0
+    },
+    "full": {
+      "input_tokens": 1524747,
+      "cached_input_tokens": 1350912,
+      "uncached_input_tokens": 173835,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1069,
+      "cost_usd": 0.4934512,
+      "requests": 10,
+      "long_requests": 0
+    }
+  },
+  "request_usage": {
+    "warmup": [
+      {
+        "input_tokens": 52661,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 154,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 52815
+      },
+      {
+        "input_tokens": 87520,
+        "cached_input_tokens": 52608,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 158,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 87678
+      },
+      {
+        "input_tokens": 122745,
+        "cached_input_tokens": 87424,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 160,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 122905
+      },
+      {
+        "input_tokens": 154613,
+        "cached_input_tokens": 122496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 142,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 154755
+      },
+      {
+        "input_tokens": 175275,
+        "cached_input_tokens": 154496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 109,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 175384
+      },
+      {
+        "input_tokens": 186092,
+        "cached_input_tokens": 175232,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 120,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 186212
+      }
+    ],
+    "edit": [
+      {
+        "input_tokens": 186257,
+        "cached_input_tokens": 185984,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 58,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 186315
+      },
+      {
+        "input_tokens": 186398,
+        "cached_input_tokens": 186240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 56,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 186454
+      },
+      {
+        "input_tokens": 186478,
+        "cached_input_tokens": 186240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 43,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 186521
+      },
+      {
+        "input_tokens": 186708,
+        "cached_input_tokens": 186240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 69,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 186777
+      }
+    ]
+  },
+  "requests": 10,
+  "checks": {
+    "exact_edit": true,
+    "scope": true
+  },
+  "full_pass": true,
+  "guide_output_evidence": {
+    "calm-hub-ui/AGENTS.md": false
+  }
+}

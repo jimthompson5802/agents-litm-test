@@ -1,0 +1,150 @@
+{
+  "task": "theme",
+  "variant": "A",
+  "thread": "01a22777-7646-7ca1-a446-192da6ddd016",
+  "rollout": "/Users/jim/.codex/sessions/2026/11/29/rollout-2026-11-29T08-21-10-01a22777-7646-7ca1-a446-192da6ddd016.jsonl",
+  "input_tokens": 1758554,
+  "cached_input_tokens": 1572224,
+  "output_tokens": 1282,
+  "uncached_input_tokens": 186330,
+  "checkpoint_input": 186040,
+  "checkpoint_window": 475000,
+  "checkpoint_compactions": 0,
+  "phases": {
+    "warmup": {
+      "input_tokens": 778722,
+      "cached_input_tokens": 605952,
+      "uncached_input_tokens": 172770,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 797,
+      "cost_usd": 0.41410519999999995,
+      "requests": 6,
+      "long_requests": 0
+    },
+    "edit": {
+      "input_tokens": 979832,
+      "cached_input_tokens": 966272,
+      "uncached_input_tokens": 13560,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 485,
+      "cost_usd": 0.12859720000000002,
+      "requests": 5,
+      "long_requests": 0
+    },
+    "full": {
+      "input_tokens": 1758554,
+      "cached_input_tokens": 1572224,
+      "uncached_input_tokens": 186330,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1282,
+      "cost_usd": 0.5427023999999999,
+      "requests": 11,
+      "long_requests": 0
+    }
+  },
+  "request_usage": {
+    "warmup": [
+      {
+        "input_tokens": 52652,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 152,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 52804
+      },
+      {
+        "input_tokens": 87509,
+        "cached_input_tokens": 52608,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 147,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 87656
+      },
+      {
+        "input_tokens": 122723,
+        "cached_input_tokens": 87424,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 144,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 122867
+      },
+      {
+        "input_tokens": 154575,
+        "cached_input_tokens": 122496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 128,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 154703
+      },
+      {
+        "input_tokens": 175223,
+        "cached_input_tokens": 154496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 109,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 175332
+      },
+      {
+        "input_tokens": 186040,
+        "cached_input_tokens": 174976,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 117,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 186157
+      }
+    ],
+    "edit": [
+      {
+        "input_tokens": 186213,
+        "cached_input_tokens": 185984,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 91,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 186304
+      },
+      {
+        "input_tokens": 197906,
+        "cached_input_tokens": 185984,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 94,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 198000
+      },
+      {
+        "input_tokens": 198389,
+        "cached_input_tokens": 197760,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 48,
+        "reasoning_output_tokens": 18,
+        "total_tokens": 198437
+      },
+      {
+        "input_tokens": 198505,
+        "cached_input_tokens": 198272,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 189,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 198694
+      },
+      {
+        "input_tokens": 198819,
+        "cached_input_tokens": 198272,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 63,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 198882
+      }
+    ]
+  },
+  "requests": 11,
+  "checks": {
+    "shared_variable": true,
+    "light_value": true,
+    "dark_value": true,
+    "scope": true
+  },
+  "full_pass": true,
+  "guide_output_evidence": {
+    "calm-hub-ui/AGENTS.md": true
+  }
+}

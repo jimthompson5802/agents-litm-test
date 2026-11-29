@@ -1,0 +1,13 @@
+
+> calm-hub-ui@0.2.0 test
+> vitest run src/hub/components/control-detail-section/ControlDetailSection.test.tsx
+
+
+ RUN  v5.0.5 /private/tmp/calm-guide-pilot/long-80/mobile-B/repo/calm-hub-ui
+
+
+ Test Files  1 passed (1)
+      Tests  22 passed (22)
+   Start at  08:36:41
+   Duration  822ms (tests 58%, environment 28%, setup 7%, import 4%, transform 2%, worker 1%)
+
