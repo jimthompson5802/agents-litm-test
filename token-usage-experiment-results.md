@@ -39,18 +39,17 @@ Read the guides relevant to the task before editing.
 The Layout B example preserves the directory structure from the fifth run.
 
 ```text
-token-usage-artifacts/
-└── calm-hub-ui/
-    ├── AGENTS.md
-    └── docs/
-        └── agent-guides/
-            ├── diagrams.md
-            ├── extensions.md
-            ├── navigation.md
-            ├── responsive.md
-            ├── services.md
-            ├── testing.md
-            └── theming.md
+calm-hub-ui/
+├── AGENTS.md
+└── docs/
+    └── agent-guides/
+        ├── diagrams.md
+        ├── extensions.md
+        ├── navigation.md
+        ├── responsive.md
+        ├── services.md
+        ├── testing.md
+        └── theming.md
 ```
 
 The runner always executed A before B. Each layout started a new Codex session for the copy edit, then resumed that same session for the theme and mobile edits. The prompts were identical across layouts and runs. Each specified the files the agent could edit and asked it to leave changes uncommitted.
