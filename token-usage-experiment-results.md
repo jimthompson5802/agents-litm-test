@@ -150,3 +150,9 @@ The split guide used about 25% fewer input tokens and made 16 fewer model reques
 Among the four pairs where both layouts passed all three edits, B still cost 21.5% less in aggregate. The one submitted-suite failure leaves a quality difference in the observed results. The runner always tested A before B, and the sessions chose different tool and verification paths. The experiment measures the cost of each layout and the work Codex performed with it.
 
 The scored exports contain 30 per-edit rows and 10 session totals. Use the `full` rows for session-level aggregation. [Scored CSV](litm/calm-hub-ui-guide-split-sequential-scored.csv) · [Scored JSONL](litm/calm-hub-ui-guide-split-sequential-scored.jsonl)
+
+## Other Work
+
+- [Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?](https://arxiv.org/html/2602.11988v3)  The study finds that repository-level context files (`AGENTS.md`, `CLAUDE.md`) do not significantly improve coding agent task completion rates but increase inference costs by over 20% on average. The authors recommend avoiding automatically generated context files and limiting developer-written instructions to essential project-specific information not documented elsewhere.
+
+- [Configuration Smells in AGENTS.md Files](https://arxiv.org/html/2606.15828v3) — This paper identifies six configuration smells in coding agent instruction files (`AGENTS.md` and `CLAUDE.md`) that signal potential problems with their effectiveness and maintainability. The study examines their prevalence across 100 open-source repositories and recommends practices for improving agent configurations.
